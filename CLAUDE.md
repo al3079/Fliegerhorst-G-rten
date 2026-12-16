@@ -3,9 +3,11 @@
 ## Worum es geht
 Studentischer Entwurf im Kurs **New Natures · Stegreif Entwurf III** (Fallstudie Alexandra Daisy Ginsberg).
 Die Website überträgt die Idee von **Pollinator Pathmaker** (https://pollinator.art/about/how-it-works) auf einen
-konkreten Ort: **Areal D des ehemaligen Fliegerhorsts Oldenburg**.
+konkreten Ort: den **ganzen ehemaligen Fliegerhorst Oldenburg**. Kein einzelnes Teilareal erwähnen, Bezug ist immer das gesamte Gelände.
 
-- Areal D ist ein Raster aus **112 quadratischen Parzellen** (Spalten A–N, Reihen 1–8), je **4 × 4 m**.
+- Die Startseite besteht **nur** aus der Karte des ganzen Geländes mit Parzellenraster, Titel „Fliegerhorstgärten Oldenburg“, Text und Button „Garten erstellen“.
+- Das Raster überzieht alle freien Flächen: **Zelle 6 × 6 m = Garten 4 × 4 m + ringsum 1 m Weg** (2 m Weg zwischen zwei Gärten). 8 × 8 Zellen = ein Feld (48 m). 20.573 freie Parzellen.
+- Gesperrt: Gebäude, Wohn- und Gewerbegebiete, Wald, Gebüsch, Wasser, Straßen, Solarparks, Sportplätze, Schutzgebiete, Reste unter 16 Parzellen.
 - Jede Parzelle wird von einer anderen Person geplant, in **8 × 8 Feldern à 50 × 50 cm** (wie Ginsbergs Pflanzpläne).
 - Ein Algorithmus wählt und ordnet die Pflanzen für **Bestäuber** (Wildbienen, Hummeln, Schmetterlinge, Schwebfliegen),
   nicht nach menschlichem Geschmack.
@@ -18,7 +20,7 @@ Alle Texte auf der Seite sind **auf Deutsch**. Antworte der Nutzerin / dem Nutze
 - Reines HTML, CSS und JavaScript, **ohne Build und ohne Framework**. Kein npm nötig.
 - Ansehen: `index.html` im Browser öffnen, oder `python3 -m http.server 8000` und http://localhost:8000 aufrufen.
 - Die JS-Dateien sind **klassische Skripte mit globalen Variablen**. Die Reihenfolge in `index.html` ist wichtig:
-  `hilfen.js → daten.js → algorithmus.js → zeichnen.js → speicher.js → app.js`.
+  `hilfen.js → lageplan.js → daten.js → algorithmus.js → zeichnen.js → speicher.js → karte.js → app.js`.
   Eine Funktion aus einer späteren Datei darf in einer früheren nur zur Laufzeit (in Event-Handlern) benutzt werden,
   nicht beim ersten Ausführen.
 - Navigation über den Hash: `#start`, `#planen`, `#gesamtbild`, `#pflanzen`, `#projekt` (Funktion `show()` in `app.js`).
@@ -29,10 +31,12 @@ Alle Texte auf der Seite sind **auf Deutsch**. Antworte der Nutzerin / dem Nutze
 | `index.html` | Gerüst aller fünf Ansichten (Sections `#v-start`, `#v-planen`, …) |
 | `css/style.css` | Gesamtes Styling, nach Ansichten gegliedert |
 | `js/hilfen.js` | `$`, `hash`, `rng` (Zufall mit Startwert), `nz` (Rauschen), `esc` (HTML-Escaping) |
-| `js/daten.js` | Bestäubergruppen `GR`, Pflanzenpalette `RAW`/`P`/`K`, Parzellen `PARC`/`PI`, Standortzonen `zone()` |
-| `js/algorithmus.js` | `candidates`, `choose`, `arrange`, `generate`, `stats`, Beispielgärten `EX` |
-| `js/zeichnen.js` | Farben + Bienenblick (`beeCol`), `drawPlan`, `drawScene` (Gartenansicht), `drawMap` (Areal D), `mapHit` |
+| `js/daten.js` | Bestäubergruppen `GR`, Pflanzenpalette `RAW`/`P`/`K`, Parzellenraster `RA`, `parz(id)`, `parzAn`, `parzNahe`, Standorte `ZONEN` |
+| `js/algorithmus.js` | `candidates`, `choose`, `arrange`, `generate`, `stats`, Beispielgärten `beispiel()` |
+| `js/zeichnen.js` | Farben + Bienenblick (`beeCol`), `drawPlan`, `drawScene` (Gartenansicht) |
 | `js/speicher.js` | Gepflanzte Gärten laden/speichern (`planted`, `gardenAt`) |
+| `js/lageplan.js` | Vektordaten aus OpenStreetMap und Parzellenraster (nur Daten, 1 Einheit = 1 m) |
+| `js/karte.js` | Zoombare Karte `karte(canvas, optionen)` für Startseite, Planer und Gesamtbild |
 | `js/app.js` | Oberfläche: Planer, Gesamtbild, Startseite, Pflanzen-Lexikon, Projekt-Seite, Ansichtswechsel |
 | `img/` | `panorama.jpg` (Bienenblick), `closeup.jpg` (Imkerblick) – eigene Bilder des Projekts |
 
@@ -61,7 +65,7 @@ Alles ist **deterministisch** über Startwerte (`rng(hash(...))`): gleiche Einga
 - Auf claude.ai lief die Seite als Artifact mit `window.claude.use("db")` (gemeinsame Karte für alle Besucher).
 - **Lokal gibt es das nicht** → es wird nur im eigenen Browser gespeichert (`localStorage`, Schlüssel `fliegerhorst-gaerten-v1`).
 - Für eine echte gemeinsame Karte ein Backend anbinden (z. B. Supabase oder Firebase) und nur `speicher.js` austauschen.
-  Datenformat eines Gartens: `{v:1, p:"C5", name, by, t, sun, soil, cells:"k1,k2,…"}` (64 Kürzel, Zeile für Zeile von Nord nach Süd).
+  Datenformat eines Gartens: `{v:1, p:"AK21-c5", name, by, t, sun, soil, cells:"k1,k2,…"}` (64 Kürzel, Zeile für Zeile von Nord nach Süd).
 - Werte aus dem Speicher oder von anderen Menschen sind **immer Text**: mit `textContent` oder `esc()` einsetzen, nie als HTML.
 
 ## Gestaltung
@@ -70,16 +74,17 @@ Alles ist **deterministisch** über Startwerte (`rng(hash(...))`): gleiche Einga
 - Schriften: **Bebas Neue** für Überschriften, **Inter** für Text (Google Fonts).
 - Weit gesperrte Großbuchstaben („F L I E G E R H O R S T") **nur für Logo und Startbild** – wie auf den Postkarten des Projekts.
 - Muss auf dem Handy ab 360 px funktionieren: kein seitliches Scrollen, Tippziele mindestens 44 px.
+- **Eine Farbe je Pflanze** (`PF` in `daten.js`, `p.f`) mit Nummer `p.nr`, in Pflanzplänen und Karten wie bei Pollinator Pathmaker. Karte in drei Stufen: Feld einfarbig → Parzelle einfarbig → 8 × 8-Pflanzraster; es zählt immer die häufigste Pflanze. `p.c` ist die natürliche Blütenfarbe für Gartenansicht und Lexikon.
 - Canvas-Farben aus CSS-Variablen über `css('--name')` holen (löst `light-dark()` richtig auf).
 
 ## Annahmen, die man kennen sollte
-- Die **Standortzonen auf Areal D** (`zone()` in `daten.js`) sind Entwurfsannahmen: Nordrand am Hangar halbschattig,
-  alte Rasenflächen lehmig, Sandflächen an der alten Rollbahn, feuchte Senke am Graben im Osten, Baumgruppe im Südwesten.
-  Mit einem echten Lageplan anpassen.
-- **Beispielgärten** (`EX`) füllen etwa zwei Drittel der Parzellen, damit das Gesamtbild nicht leer ist. Sie sind als solche gekennzeichnet.
+- **Umriss des Geländes**: nur die Stadtteilgrenze „Fliegerhorst“ aus OpenStreetMap (Relation 3677216, 259 ha), auf allen Karten gestrichelt. Flächen westlich davon gehören nicht dazu (Vorgabe der Nutzerin / des Nutzers).
+- **Standorte je Parzelle** (`ZONEN`, Klassen in `raster`): aus Abständen zu Wald, Gebäuden, Wasser, Landebahn und Alexanderheide abgeleitet, keine Bodenkartierung.
+- **Beispielgärten** sind 40 Vorlagen je Standort und auf Startseite und im Gesamtbild als Simulation zu sehen; nur im Planer erscheinen freie Parzellen leer. Auf den Karten sollen **nur die Parzellen farbig auffallen**: Landebahn, Gebäude und Umgebung bleiben neutral.
 - Der **Bienenblick** ist eine vereinfachte Falschfarben-Simulation (Rot = Bienen-Grün, Grün = Blau, Blau = UV).
 
 ## Quellen
+- Kartendaten Lageplan: © OpenStreetMap-Mitwirkende, ODbL. Der Hinweis auf der Karte muss sichtbar bleiben.
 - Pollinator Pathmaker – How it works: https://pollinator.art/about/how-it-works
 - NLWKN, Naturschutzgebiet „Alexanderheide": https://www.nlwkn.niedersachsen.de/naturschutzgebiete/naturschutzgebiet-alexanderheide-127104.html
 - Stadt Oldenburg, Fliegerhorst: https://www.oldenburg.de/fliegerhorst

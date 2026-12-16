@@ -30,23 +30,25 @@ header nav{display:flex;gap:2px;overflow-x:auto;margin-left:auto;max-width:100%}
 header nav a{flex:none;display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:999px;color:var(--ink);text-decoration:none;white-space:nowrap;font-weight:500}
 header nav a[aria-current=page]{background:var(--soft);color:var(--plum)}
 
-/* ===== Start ===== */
-.hero{text-align:center;padding-top:clamp(28px,5vw,60px)}
-.hero h1{margin:0;color:var(--lila)}
-.hero h1 span{display:block;font-size:clamp(34px,7.4vw,84px);letter-spacing:.42em;margin-left:.42em}
-.hero h1 .s{font-size:clamp(17px,2.4vw,28px);letter-spacing:.6em;margin:.5em 0 0 .6em}
-.hero img{display:block;width:100%;height:auto;margin-top:clamp(-4px,-1vw,0px)}
-.intro{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:start}
-.intro p{font-size:18px}
+/* ===== Karte (Start, Planer, Gesamtbild) ===== */
+:root{--k-grund:light-dark(#f6f6f8,#18161f);--k-wiese:light-dark(#eff3ea,#1d2520);--k-wald:light-dark(#d3e0ca,#26362a);--k-nsg:light-dark(#c3d6b7,#2d4431);--k-haus:light-dark(#8d8a96,#7d7a8a);--k-bahn:light-dark(#c9c8d0,#4a4856);--k-um:light-dark(#e0dfe5,#2f2c39);--k-weg:light-dark(#ffffff,#3b324f);--k-wasser:light-dark(#b5d4f0,#26415c);--k-solar:light-dark(#e1e4ea,#282d38);--k-feld:light-dark(#b9a3f8,#8068c4);--k-frei:light-dark(#cbb9fd,#5d4b96)}
 .acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
-.figs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:22px}
-.figs div{border-top:2px solid var(--lila);padding-top:8px}
-.figs b{display:block;font:400 44px/1 'Bebas Neue',Impact,sans-serif;color:var(--plum)}
-.figs span{font-size:14px;color:var(--mut)}
-@media(max-width:760px){.intro{grid-template-columns:minmax(0,1fr)}}
-.teaser{background:var(--soft)}
-.teaser .head{display:flex;flex-wrap:wrap;gap:12px;align-items:end;justify-content:space-between}
-.teaser canvas{display:block;width:100%;margin-top:14px;cursor:pointer}
+.kbox{position:relative;overflow:hidden;border-radius:12px;border:1px solid var(--line)}
+.kzoom{position:absolute;right:12px;top:12px;display:grid;gap:6px}
+.kzoom button{width:44px;height:44px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--plum);font:600 22px/1 Inter,Arial,sans-serif;cursor:pointer;padding:0}
+
+/* ===== Start ===== */
+.hero{position:relative;height:calc(100vh - 57px);height:calc(100dvh - 57px);min-height:600px;overflow:hidden}
+#startMap{display:block;width:100%;height:100%}
+.herotext{position:absolute;left:max(3vw,16px);top:50%;transform:translateY(-50%);width:min(400px,40vw);background:var(--bg);padding:28px 30px 30px;border-radius:14px}
+.hero h1{font-size:clamp(44px,4.8vw,64px);line-height:.95;margin:0 0 .3em;letter-spacing:.02em}
+.hero h1 span{display:block;color:var(--lila)}
+.hero .claim{font-size:20px;line-height:1.4;font-weight:600;color:var(--plum)}
+.wahl{background:var(--soft);border-radius:10px;padding:10px 14px;font-size:15px;min-height:68px;display:block}
+.lp-fuss{position:absolute;right:0;bottom:0;display:flex;align-items:center;gap:14px;background:var(--bg);padding:5px 10px;font-size:12px;color:var(--mut);border-top-left-radius:8px}
+.lp-fuss i{display:block;height:5px;border:1.5px solid currentColor;border-top:0}
+.lp-fuss span{display:flex;align-items:center;gap:6px}
+@media(max-width:900px){.hero{height:auto;min-height:0}#startMap{height:clamp(230px,35vh,460px)}.hero .kzoom{position:absolute;top:calc(clamp(230px,35vh,460px) - 52px);right:auto;left:8px;grid-auto-flow:column}.wahl{min-height:0;margin-bottom:12px}.lp-fuss{position:static;justify-content:flex-end;border-radius:0}.herotext{position:static;transform:none;width:auto;border-radius:0;padding:12px 16px 28px}.hero .claim{font-size:18px;margin-bottom:.6em}.herotext .btn{width:100%;max-width:420px}}
 
 /* ===== Garten planen ===== */
 .planer{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:clamp(18px,3vw,40px);align-items:start}
@@ -63,7 +65,7 @@ header nav a[aria-current=page]{background:var(--soft);color:var(--plum)}
 input[type=range]{width:100%;accent-color:#4E3D80;min-height:44px;margin:0}
 .ends{display:flex;justify-content:space-between;font-size:14px;color:var(--mut);margin-top:-6px}
 select,input[type=text]{width:100%;min-height:44px;font:16px Inter,Arial,sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:0 12px}
-#miniMap{display:block;width:100%;cursor:pointer;border-radius:8px}
+#miniMap{display:block;width:100%;height:300px}
 .parcelinfo{margin-top:8px;font-size:15px}
 .stage{display:grid;gap:14px}
 .bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
@@ -100,7 +102,7 @@ td .dot{display:inline-block;width:12px;height:12px;border-radius:50%;margin-rig
 /* ===== Gesamtbild ===== */
 .ges{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,320px);gap:clamp(16px,3vw,36px);align-items:start}
 @media(max-width:980px){.ges{grid-template-columns:minmax(0,1fr)}}
-#bigMap{display:block;width:100%;cursor:pointer;touch-action:manipulation}
+#bigMap{display:block;width:100%;height:min(68vh,640px)}
 .info{border:1px solid var(--line);border-radius:14px;padding:16px}
 .info canvas{display:block;width:100%;max-width:280px;aspect-ratio:1;margin:8px 0}
 .gfigs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:10px 0 18px}

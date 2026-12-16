@@ -1,6 +1,6 @@
 // Fliegerhorst Gärten – Algorithmus: Arten wählen und anordnen (nach dem Vorbild von Pollinator Pathmaker), Kennzahlen, Beispielgärten
 // Klassisches Skript ohne Build: Variablen sind global und werden von den folgenden Dateien genutzt.
-// Reihenfolge in index.html: hilfen → daten → algorithmus → zeichnen → speicher → app
+// Reihenfolge in index.html: hilfen → lageplan → daten → algorithmus → zeichnen → speicher → karte → app
 
 // ---------- Algorithmus ----------
 const MW=[.3,.4,1.4,1.4,1.1,.9,.9,.9,1.2,1.2,.4,.3];
@@ -52,10 +52,10 @@ function arrange(sel,o,R,tag){
   }
   const seeds=[];
   for(const p of fl){
-    const share=.7+val(p)/7,cnt=1+Math.round(o.muster*(1.2+R()*2.3)),t=Math.max(0,Math.min(1,(p.h-25)/90));
+    const share=(.7+val(p)/7)*(o.dom===p.k?3:1),cnt=1+Math.round(o.muster*(1.2+R()*2.3)),t=Math.max(0,Math.min(1,(p.h-25)/90));
     for(let j=0;j<cnt;j++)seeds.push({k:p.k,w:share/Math.sqrt(cnt),x:R()*n,y:n*(R()*.72+.28*(1-t)),id:seeds.length});
   }
-  if(gr){const early=fl.filter(p=>p.b1<=6);const m=1+Math.round(o.muster*2);for(let j=0;j<m;j++){const ref=early.length?seeds.find(s=>s.k===early[j%early.length].k):null;seeds.push({k:gr.k,w:.4,x:ref?ref.x+R()-.5:R()*n,y:ref?ref.y+R()-.5:R()*n,id:seeds.length})}}
+  if(gr){const early=fl.filter(p=>p.b1<=6);const m=1+Math.round(o.muster*2);for(let j=0;j<m;j++){const ref=early.length?seeds.find(s=>s.k===early[j%early.length].k):null;seeds.push({k:gr.k,w:o.dom==='gras'?2.4:.4,x:ref?ref.x+R()-.5:R()*n,y:ref?ref.y+R()-.5:R()*n,id:seeds.length})}}
   for(let y=0;y<n;y++)for(let x=0;x<n;x++){
     const i=y*n+x;if(cells[i])continue;let best=null,bd=1e9;
     for(const s of seeds){const d=Math.hypot(s.x-(x+.5),s.y-(y+.5))/Math.sqrt(s.w)+(nz(i,s.id,tag)-.5)*1.1;if(d<bd){bd=d;best=s}}
@@ -77,6 +77,17 @@ function stats(cells){
 }
 const dens=p=>p.t==='gras'?7:p.h<=30?9:p.h<=80?6:4;
 
-// Beispielgärten
-const EX={};
-PARC.forEach(pc=>{const R=rng(hash('ex'+pc.id));if(R()<.68){const o={sun:pc.sun,soil:pc.soil,arten:4+Math.floor(R()*7),muster:R(),pfade:Math.floor(R()*3),fav:''};EX[pc.id]={...generate(o,hash('g'+pc.id)),ex:1,p:pc.id,name:'Beispielgarten',sun:pc.sun,soil:pc.soil}}});
+// Beispielgärten für das simulierte Gesamtbild: je Standort 40 Vorlagen, zufällig über das Gelände verteilt.
+// Jede Vorlage hat eine andere Lieblingspflanze, damit die Gärten verschieden aussehen.
+const VORL={};
+function vorlage(kl,v){
+  const key='ex'+kl+'-'+v;if(VORL[key])return VORL[key];
+  const z=ZONEN[kl],R=rng(hash(key)),o={sun:z.sun,soil:z.soil,arten:4+Math.floor(R()*7),muster:R(),pfade:Math.floor(R()*3),fav:''};
+  const l=candidates(o.sun,o.soil,99).list.filter(p=>p.t!=='gras');o.fav=l[(v*7+3)%l.length].k;o.dom=v%7===0?'gras':o.fav; // eine Art prägt den Garten
+  return VORL[key]={...generate(o,hash('g'+key)),key,ex:1,name:'Beispielgarten',sun:z.sun,soil:z.soil};
+}
+// Leitvorlage je Feld: gut die Hälfte der Gärten eines Feldes folgt ihr, manche Felder übernehmen sie vom Nachbarn.
+// So hat jedes Feld eine eigene vorherrschende Farbe, und es entstehen zusammenhängende Farbinseln wie im Pflanzplan.
+const LEIT=new Map();
+function leit(a,b){const k=a*512+b;let v=LEIT.get(k);if(v===undefined){const r=nz(a,b,5);v=r<.22&&a>0?leit(a-1,b):r<.44&&b>0?leit(a,b-1):Math.floor(nz(a,b,9)*40);LEIT.set(k,v)}return v}
+function beispiel(i,j,kl){return vorlage(kl,nz(i,j,4)<.55?leit(i>>3,j>>3):Math.floor(nz(i,j,3)*40))}

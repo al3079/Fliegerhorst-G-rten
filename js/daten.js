@@ -1,6 +1,6 @@
-// Fliegerhorst Gärten – Daten: Bestäubergruppen, Pflanzenpalette, Parzellen und Standortzonen von Areal D
+// Fliegerhorst Gärten – Daten: Bestäubergruppen, Pflanzenpalette, Parzellen und Standorte auf dem ganzen Fliegerhorst
 // Klassisches Skript ohne Build: Variablen sind global und werden von den folgenden Dateien genutzt.
-// Reihenfolge in index.html: hilfen → daten → algorithmus → zeichnen → speicher → app
+// Reihenfolge in index.html: hilfen → lageplan → daten → algorithmus → zeichnen → speicher → karte → app
 
 const MON=['Jan','Feb','Mär','Apr','Mai','Jun','Jul','Aug','Sep','Okt','Nov','Dez'];
 const MONL=['Januar','Februar','März','April','Mai','Juni','Juli','August','September','Oktober','November','Dezember'];
@@ -56,19 +56,37 @@ const RAW=[
 const LEAVES=['#5d8c44','#6c9b4e','#557f3e','#77a458','#4f7a47','#6a9256'];
 const P=RAW.map(a=>({k:a[0],n:a[1],l:a[2],b0:a[3],b1:a[4],h:a[5],c:a[6],c2:a[7],s:a[8],bo:a[9],t:a[10],p:a[11],sp:a[12],nat:a[13],lok:a[14],w:a[15],uv:a[16],x:a[17]}));
 const K=Object.fromEntries(P.map(p=>[p.k,p]));
+// Planfarbe f: genau eine, klar unterscheidbare Farbe je Art für Pflanzpläne und Karten (angelehnt an die Blütenfarbe,
+// kräftiger als in echt). Nummer nr: Position in der Palette. Neue Arten brauchen hier auch einen Eintrag.
+const PF={ne:'#4b35ff',wi:'#a98bff',rg:'#7a86ff',pg:'#a9c2ff',ws:'#5a22c4',sg:'#f3e6bd',rf:'#ffcb00',wf:'#b81fd1',hk:'#ff9d00',hn:'#ff2f6d',kn:'#d6007f',hs:'#ffc2d9',sf:'#f6f58a',mp:'#e2ff00',lk:'#ffe94a',bh:'#dd8ce8',th:'#c45cff',sd:'#5c9dff',wm:'#dfe8c6',wg:'#38b6ff',mg:'#fbf4dc',fk:'#ffb300',do:'#e77ad0',bw:'#ff1fb4',wd:'#eaa6d6',gw:'#ffd91f',ms:'#ead9a0',gu:'#2b2fd6',lu:'#8d4bea',tn:'#cf4f9f',hl:'#ffdf00',sb:'#fff05c',mm:'#ff9ccc',jk:'#f5b800',ba:'#8f6bff',fh:'#ef6bff',ak:'#4a2d9c',wz:'#9c1f6b',sh:'#ff5f93',rb:'#ff7a1a',sz:'#b9f5c0',fo:'#97f584',rs:'#b4ea3c'};
+P.forEach((p,i)=>{p.f=PF[p.k]||p.c;p.nr=i+1});
 P.forEach(p=>{p.leaf=p.t==='gras'?'#94a98d':LEAVES[hash(p.k)%LEAVES.length]});
 
 const blooms=(p,m)=>m>=p.b0&&m<=p.b1;
 const val=p=>p.p[0]+p.p[1]+p.p[2]+p.p[3]+(p.sp?2:0);
 
 // ---------- Parzellen ----------
-const N=8,COLS='ABCDEFGHIJKLMN'.split(''),ROWS=8;
-function zone(ci,ri){
-  if(ri===0)return{sun:'H',soil:'l',z:'Nordrand am Hangar'};
-  if(ri>=4&&ci>=11)return{sun:'S',soil:'f',z:'Senke am Graben'};
-  if(ri===7&&ci<=2)return{sun:'T',soil:'l',z:'Baumgruppe'};
-  if(ri>=4)return{sun:'S',soil:'s',z:'Sandfläche an der Rollbahn'};
-  return{sun:'S',soil:'l',z:'Alte Rasenfläche'};
+// Raster über dem ganzen Fliegerhorst (Daten in lageplan.js): Zelle 6 × 6 m = Garten 4 × 4 m + ringsum 1 m Weg,
+// zwischen zwei Gärten liegen also 2 m. 8 × 8 Zellen bilden ein Feld (48 × 48 m).
+// Parzellen-Name: Feld + Platz, z. B. "AK21-c5" = Feld AK21, Spalte c, Reihe 5.
+const N=8;
+const ZONEN=[null,{sun:'S',soil:'s',z:'Sandige Freifläche'},{sun:'S',soil:'l',z:'Offene Wiese'},{sun:'H',soil:'s',z:'Sandiger Rand an Wald oder Gebäude'},{sun:'H',soil:'l',z:'Rand an Wald oder Gebäude'},{sun:'S',soil:'f',z:'Feuchte Stelle am Wasser'}];
+const RA=(()=>{
+  const r=LAGEPLAN.raster,k=new Uint8Array(r.nx*r.ny);let p=0;
+  for(const t of r.rle.split(' ')){const l=parseInt(t.slice(1),36);k.fill(+t[0],p,p+l);p+=l}
+  const F=new Map(),anz=[0,0,0,0,0,0];
+  for(let j=0;j<r.ny;j++)for(let i=0;i<r.nx;i++){const c=k[j*r.nx+i];if(!c)continue;anz[c]++;
+    const ci=i>>3,ri=j>>3,id=ci+','+ri;if(!F.has(id))F.set(id,{ci,ri,x:r.x0+ci*48,y:r.y0+ri*48,n:0,z:[]});const f=F.get(id);f.n++;f.z.push([i&7,j&7,c])}
+  return{s:r.s,x0:r.x0,y0:r.y0,nx:r.nx,ny:r.ny,k,felder:[...F.values()],anz,frei:anz.reduce((a,b)=>a+b),box:[1382,607,3494,2674]}; // box: Ausdehnung der Fliegerhorst-Grenze in Metern
+})();
+const spalte=c=>(c>=26?String.fromCharCode(64+Math.floor(c/26)):'')+String.fromCharCode(65+c%26);
+const parzId=(i,j)=>`${spalte(i>>3)}${(j>>3)+1}-${'abcdefgh'[i&7]}${(j&7)+1}`;
+// Name → Parzelle mit Standort und Mittelpunkt in Metern; null, wenn es sie nicht gibt oder die Fläche gesperrt ist
+function parz(id){
+  const t=/^([A-Z]{1,2})(\d{1,2})-([a-h])([1-8])$/.exec(String(id));if(!t)return null;
+  const c=t[1].length===2?(t[1].charCodeAt(0)-64)*26+t[1].charCodeAt(1)-65:t[1].charCodeAt(0)-65;
+  const i=c*8+t[3].charCodeAt(0)-97,j=(t[2]-1)*8+(+t[4])-1;if(i>=RA.nx||j<0||j>=RA.ny)return null;
+  const z=RA.k[j*RA.nx+i];return z?{id,i,j,kl:z,x:RA.x0+i*6+3,y:RA.y0+j*6+3,...ZONEN[z]}:null;
 }
-const PARC=[];COLS.forEach((c,ci)=>{for(let ri=0;ri<ROWS;ri++)PARC.push({id:c+(ri+1),ci,ri,...zone(ci,ri)})});
-const PI=Object.fromEntries(PARC.map(p=>[p.id,p]));
+function parzAn(X,Y){const i=Math.floor((X-RA.x0)/6),j=Math.floor((Y-RA.y0)/6);return i>=0&&j>=0&&i<RA.nx&&j<RA.ny&&RA.k[j*RA.nx+i]?parzId(i,j):null}
+function parzNahe(X,Y,rad){let b=null,bd=rad;for(const f of RA.felder){if(Math.abs(f.x+24-X)>rad+24||Math.abs(f.y+24-Y)>rad+24)continue;for(const[i,j]of f.z){const d=Math.hypot(f.x+i*6+3-X,f.y+j*6+3-Y);if(d<bd){bd=d;b=parzId(f.ci*8+i,f.ri*8+j)}}}return b}

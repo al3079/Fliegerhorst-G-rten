@@ -1,6 +1,6 @@
 // Fliegerhorst Gärten – Oberfläche: Planer, Gesamtbild, Start, Pflanzen-Lexikon, Projekt, Navigation
 // Klassisches Skript ohne Build: Variablen sind global und werden von den folgenden Dateien genutzt.
-// Reihenfolge in index.html: hilfen → daten → algorithmus → zeichnen → speicher → app
+// Reihenfolge in index.html: hilfen → lageplan → daten → algorithmus → zeichnen → speicher → karte → app
 
 // Tabellen auf dem Handy: Zellen bekommen ihre Spaltenüberschrift als Beschriftung (.stack)
 new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})
@@ -9,8 +9,8 @@ new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:no
 const st={p:null,sun:'S',soil:'s',arten:8,muster:.4,pfade:1,fav:'',seed:1};
 let cur=null,hist=[],brush=null,view='plan',painting=false,hlCell=-1;
 try{const s=JSON.parse(localStorage.getItem('fg-planer')||'null');if(s){['arten','muster','pfade'].forEach(k=>{if(typeof s[k]==='number')st[k]=s[k]})}}catch(e){}
-st.p=(PARC.find(p=>!EX[p.id]&&!planted[p.id]&&p.soil==='s')||PARC.find(p=>!planted[p.id])||PARC[0]).id;
-Object.assign(st,{sun:PI[st.p].sun,soil:PI[st.p].soil});
+st.p=parzNahe(3060,1560,900);
+{const p=parz(st.p);Object.assign(st,{sun:p.sun,soil:p.soil})}
 function syncInputs(){
   $('#sun-'+st.sun).checked=true;$('#soil-'+st.soil).checked=true;
   $('#arten').value=st.arten;$('#artenOut').textContent=st.arten;$('#muster').value=Math.round(st.muster*100);$('#pfade').value=st.pfade;$('#pfadeOut').textContent=st.pfade;
@@ -26,12 +26,13 @@ function regen(){
   try{localStorage.setItem('fg-planer',JSON.stringify({arten:st.arten,muster:st.muster,pfade:st.pfade}))}catch(e){}
   renderPlanner();
 }
-function parcelText(id){const pc=PI[id];return`${pc.z} · ${SUN[pc.sun]}, ${SOIL[pc.soil]}`}
+let miniP=null;
+const kMini=karte($('#miniMap'),{klein:true,rad:true,m:()=>+$('#mon').value,sel:()=>st.p,wahl:id=>{if(id){miniP=id;pickParcel(id)}else $('#msg').textContent=''}});
+function parcelText(id){const pc=parz(id);return`${pc.z} · ${SUN[pc.sun]}, ${SOIL[pc.soil]}`}
 function renderPlanner(){
-  const g=gardenAt(st.p),pi=$('#parcelInfo');
-  const state=planted[st.p]?'schon bepflanzt':EX[st.p]?'Beispielgarten, kann neu geplant werden':'frei';
+  const pi=$('#parcelInfo'),state=planted[st.p]?'schon bepflanzt':'frei';
   pi.innerHTML=`<b>Parzelle ${esc(st.p)}</b> · ${esc(state)}<br><span class="mut">${esc(parcelText(st.p))}</span>`;
-  drawMap($('#miniMap'),{m:+$('#mon').value,bee:false,sel:st.p,mini:true});
+  if(miniP!==st.p){miniP=st.p;kMini.zu(st.p,3.4)}else kMini.draw();
   const rel=cur.relaxed;
   $('#relaxNote').hidden=!rel.length;
   $('#relaxNote').textContent=rel.length?`Für diesen Standort hat die Palette wenige passende Arten. Der Algorithmus hat deshalb Arten ähnlicher Standorte ergänzt: ${rel.map(k=>K[k].n).join(', ')}.`:'';
@@ -43,7 +44,7 @@ function drawStage(){
 }
 function renderPalette(){
   const ks=[...new Set([...cur.sel,...cur.cells])];
-  $('#palette').innerHTML=ks.map(k=>`<button type="button" class="chip" data-k="${k}" aria-pressed="${brush===k}"><i style="background:${K[k].c}"></i>${esc(K[k].n)}</button>`).join('');
+  $('#palette').innerHTML=ks.map(k=>`<button type="button" class="chip" data-k="${k}" aria-pressed="${brush===k}"><i style="background:${K[k].f}"></i>${K[k].nr} · ${esc(K[k].n)}</button>`).join('');
   const others=P.filter(p=>!ks.includes(p.k)).sort((a,b)=>a.n.localeCompare(b.n,'de'));
   $('#addSp').innerHTML='<option value="">Art wählen …</option>'+others.map(p=>`<option value="${p.k}">${esc(p.n)}${p.s.includes(st.sun)&&p.bo.includes(st.soil)?'':' (passt nicht ideal)'}</option>`).join('');
 }
@@ -51,7 +52,7 @@ function renderStats(){
   const s=stats(cur.cells);$('#emp').textContent=s.emp;
   $('#kal').innerHTML='<span></span>'+MON.map(m=>`<span class="m">${m[0]}</span>`).join('')+GR.map((g,i)=>`<span>${g.n}</span>`+s.cov[i].map((v,m)=>`<i title="${g.n} im ${MONL[m]}" style="background:${v>0?g.c:''};opacity:${v>0?.25+.75*Math.min(1,v/3):1}"></i>`).join('')).join('');
   $('#specLine').innerHTML=s.spec.length?`<b>Spezialistinnen im Garten:</b> ${s.spec.map(p=>esc(p.sp)).join(' · ')}`:'Noch keine Pflanze für spezialisierte Wildbienen dabei.';
-  const rows=s.sp.sort((a,b)=>s.cnt[b.k]-s.cnt[a.k]).map(p=>`<tr><td><span class="dot" style="background:${p.c}"></span>${esc(p.n)}</td><td>${s.cnt[p.k]}</td><td>${Math.ceil(s.cnt[p.k]*.25*dens(p))}</td><td>${MON[p.b0-1]}–${MON[p.b1-1]}</td><td>${p.h} cm</td></tr>`);
+  const rows=s.sp.sort((a,b)=>s.cnt[b.k]-s.cnt[a.k]).map(p=>`<tr><td><span class="dot" style="background:${p.f}"></span>${esc(p.n)}</td><td>${p.nr}</td><td>${s.cnt[p.k]}</td><td>${Math.ceil(s.cnt[p.k]*.25*dens(p))}</td><td>${MON[p.b0-1]}–${MON[p.b1-1]}</td><td>${p.h} cm</td></tr>`);
   $('#liste').innerHTML=rows.join('');
 }
 function cellAt(ev){
@@ -63,7 +64,7 @@ function paint(i){if(i<0||!brush||cur.cells[i]===brush)return;cur.cells[i]=brush
 $('#plan').addEventListener('pointerdown',ev=>{
   const i=cellAt(ev);if(i<0)return;
   if(brush){hist.push(cur.cells.slice());if(hist.length>60)hist.shift();$('#undo').disabled=false;painting=true;$('#plan').setPointerCapture(ev.pointerId);paint(i)}
-  else{hlCell=i;const p=K[cur.cells[i]];$('#cellinfo').textContent=`Feld ${String.fromCharCode(97+i%N)}${Math.floor(i/N)+1}: ${p.n} (${p.l}) · blüht ${MON[p.b0-1]}–${MON[p.b1-1]} · ${p.h} cm`;drawStage()}
+  else{hlCell=i;const p=K[cur.cells[i]];$('#cellinfo').textContent=`Feld ${String.fromCharCode(97+i%N)}${Math.floor(i/N)+1}: ${p.nr} · ${p.n} (${p.l}) · blüht ${MON[p.b0-1]}–${MON[p.b1-1]} · ${p.h} cm`;drawStage()}
 });
 $('#plan').addEventListener('pointermove',ev=>{if(painting)paint(cellAt(ev))});
 const endPaint=()=>{if(painting){painting=false;renderStats();renderPalette()}};
@@ -78,13 +79,12 @@ $('#arten').addEventListener('input',e=>{st.arten=+e.target.value;$('#artenOut')
 $('#muster').addEventListener('change',e=>{st.muster=e.target.value/100;regen()});
 $('#pfade').addEventListener('input',e=>{st.pfade=+e.target.value;$('#pfadeOut').textContent=st.pfade});$('#pfade').addEventListener('change',regen);
 $('#fav').addEventListener('change',e=>{st.fav=e.target.value;regen()});
-function setView(v){view=v;$('#tabPlan').setAttribute('aria-pressed',v==='plan');$('#tabScene').setAttribute('aria-pressed',v==='scene');$('#plan').style.display=v==='plan'?'block':'none';$('#scene').style.display=v==='scene'?'block':'none';$('#cellinfo').hidden=v!=='plan';drawStage()}
+function setView(v){view=v;$('#tabPlan').setAttribute('aria-pressed',v==='plan');$('#tabScene').setAttribute('aria-pressed',v==='scene');$('#plan').style.display=v==='plan'?'block':'none';$('#scene').style.display=v==='scene'?'block':'none';$('#cellinfo').hidden=v!=='plan';$('#monBar').style.display=v==='scene'?'':'none';drawStage()}
 $('#tabPlan').addEventListener('click',()=>setView('plan'));$('#tabScene').addEventListener('click',()=>setView('scene'));
 $('#mon').addEventListener('input',e=>{$('#monOut').textContent=MONL[e.target.value-1];drawStage()});
 $('#bee').addEventListener('change',e=>{$('#beeNote').hidden=!e.target.checked;drawStage()});
 $('#showPaths').addEventListener('change',drawStage);
-function pickParcel(id){if(!PI[id])return;if(planted[id]){$('#msg').textContent=`Parzelle ${id} ist schon bepflanzt („${planted[id].name}“). Wähle eine andere.`;return}st.p=id;st.sun=PI[id].sun;st.soil=PI[id].soil;syncInputs();favOptions();$('#msg').textContent='';regen()}
-$('#miniMap').addEventListener('click',ev=>{const id=mapHit($('#miniMap'),ev,true);if(id)pickParcel(id)});
+function pickParcel(id){const pc=parz(id);if(!pc)return;if(planted[id]){$('#msg').textContent=`Parzelle ${id} ist schon bepflanzt („${planted[id].name}“). Wähle eine andere.`;return}st.p=id;st.sun=pc.sun;st.soil=pc.soil;syncInputs();favOptions();$('#msg').textContent='';regen()}
 function saveLocal(doc){try{const o=loadOwn();o[doc.p]=doc;localStorage.setItem(LS,JSON.stringify(o))}catch(e){}planted[doc.p]=clean(doc)}
 $('#plantForm').addEventListener('submit',async ev=>{
   ev.preventDefault();const msg=$('#msg');
@@ -100,37 +100,40 @@ $('#plantForm').addEventListener('submit',async ev=>{
 });
 
 // ---------- Gesamtbild ----------
-let gSel=null,gHov=null,playT=null;
-function gOpts(){return{m:+$('#gMon').value,bee:$('#gBee').checked,sel:gSel,hov:gHov}}
+let gSel=null,playT=null;
+const gVoll=()=>!$('#gNur').checked;
+const kBig=karte($('#bigMap'),{rad:false,m:()=>+$('#gMon').value,bee:()=>$('#gBee').checked,bild:gVoll,sel:()=>gSel,wahl:id=>{gSel=id;renderGes()}});
+let bluehRaster=null; // wie oft jede Vorlage im Gesamtbild vorkommt
+function bluehAnteil(m){
+  if(!bluehRaster){bluehRaster=new Map();for(const f of RA.felder)for(const[i,j,c]of f.z){const t=beispiel(f.ci*8+i,f.ri*8+j,c);bluehRaster.set(t,(bluehRaster.get(t)||0)+1)}}
+  let b=0,a=0;const z=(cells,n)=>{a+=n*64;b+=n*cells.filter(k=>blooms(K[k],m)).length};
+  if(gVoll())bluehRaster.forEach((n,t)=>z(t.cells,n));else Object.values(planted).forEach(g=>z(g.cells,1));
+  return a?Math.round(100*b/a)+' %':'–';
+}
 function renderGes(){
-  drawMap($('#bigMap'),gOpts());
-  const m=+$('#gMon').value,ids=PARC.map(p=>p.id);
-  const real=ids.filter(id=>planted[id]).length,ex=ids.filter(id=>!planted[id]&&EX[id]).length;
-  let bl=0,all=0;const sp=new Set();ids.forEach(id=>{const g=gardenAt(id);if(!g)return;g.cells.forEach(k=>{all++;sp.add(k);if(blooms(K[k],m))bl++})});
-  $('#gFigs').innerHTML=[[real,'gepflanzte Gärten'],[ex,'Beispielgärten'],[ids.length-real-ex,'freie Parzellen'],[all?Math.round(100*bl/all)+' %':'–',`der Fläche blüht im ${MONL[m-1]}`]].map(a=>`<div><b>${a[0]}</b><span>${a[1]}</span></div>`).join('');
+  kBig.draw();
+  const m=+$('#gMon').value,real=Object.keys(planted).length,z=v=>v.toLocaleString('de-DE');
+  $('#gFigs').innerHTML=[[z(RA.frei),'Parzellen auf dem Gelände'],[z(real),'gepflanzte Gärten'],[z(RA.frei-real),'freie Parzellen'],[bluehAnteil(m),`der Gartenfläche blüht im ${MONL[m-1]}`]].map(a=>`<div><b>${a[0]}</b><span>${a[1]}</span></div>`).join('');
   renderInfo();
 }
 function renderInfo(){
   const el=$('#info');
-  if(!gSel){el.innerHTML='<h3>Parzelle wählen</h3><p class="mut">Tippe auf eine Parzelle, um ihren Garten zu sehen.</p><p class="small mut">Kräftig umrandet: von Menschen gepflanzt. Gestrichelt: frei.</p>';return}
-  const g=gardenAt(gSel),pc=PI[gSel];
+  if(!gSel){el.innerHTML='<h3>Parzelle wählen</h3><p class="mut">Tippe auf die Karte, um näher heranzugehen. Danach kannst du einzelne Gärten antippen.</p><p class="small mut">Kräftig umrandet: von Menschen gepflanzt.</p>';return}
+  const g=gardenAt(gSel,gVoll());
   let h=`<h3>Parzelle ${esc(gSel)}</h3><p class="mut small" style="margin-bottom:6px">${esc(parcelText(gSel))}</p>`;
   if(!g){h+='<p>Diese Parzelle ist noch frei.</p>'}
   else{
     const s=stats(g.cells),top=s.sp.sort((a,b)=>s.cnt[b.k]-s.cnt[a.k]).slice(0,6);
-    h+=g.ex?'<p class="small">Beispielgarten, vom Algorithmus erzeugt.</p>':`<p><b>„${esc(g.name)}“</b>${g.by?' von '+esc(g.by):''}${g.t?'<br><span class="small mut">gepflanzt am '+esc(new Date(g.t).toLocaleDateString('de-DE'))+'</span>':''}</p>`;
-    h+=`<canvas id="infoPlan" role="img" aria-label="Pflanzplan der Parzelle ${esc(gSel)}"></canvas><p class="small"><b>Empathie-Wert ${s.emp}</b> · ${s.sp.length} Arten</p><div class="tags">${top.map(p=>`<span class="tag"><i style="background:${p.c}"></i>${esc(p.n)}</span>`).join('')}</div>`;
+    h+=g.ex?'<p class="small">Noch frei. Gezeigt wird ein Beispielgarten, vom Algorithmus erzeugt.</p>':`<p><b>„${esc(g.name)}“</b>${g.by?' von '+esc(g.by):''}${g.t?'<br><span class="small mut">gepflanzt am '+esc(new Date(g.t).toLocaleDateString('de-DE'))+'</span>':''}</p>`;
+    h+=`<canvas id="infoPlan" role="img" aria-label="Pflanzplan der Parzelle ${esc(gSel)}"></canvas><p class="small"><b>Empathie-Wert ${s.emp}</b> · ${s.sp.length} Arten</p><div class="tags">${top.map(p=>`<span class="tag"><i style="background:${p.f}"></i>${p.nr} · ${esc(p.n)}</span>`).join('')}</div>`;
   }
-  if(!planted[gSel])h+=`<button class="btn" type="button" id="planHere">Diese Parzelle planen</button>`;
+  if(!planted[gSel])h+=`<button class="btn" type="button" id="planHere">Garten hier erstellen</button>`;
   el.innerHTML=h;
   if(g)drawPlan($('#infoPlan'),g.cells,{m:+$('#gMon').value,bee:$('#gBee').checked,mini:true,hl:-1});
   const b=$('#planHere');if(b)b.addEventListener('click',()=>{pickParcel(gSel);location.hash='planen'});
 }
-$('#bigMap').addEventListener('pointermove',ev=>{const id=mapHit($('#bigMap'),ev);if(id!==gHov){gHov=id;drawMap($('#bigMap'),gOpts())}});
-$('#bigMap').addEventListener('pointerleave',()=>{gHov=null;drawMap($('#bigMap'),gOpts())});
-$('#bigMap').addEventListener('click',ev=>{const id=mapHit($('#bigMap'),ev);if(id){gSel=id;renderGes()}});
 $('#gMon').addEventListener('input',e=>{$('#gMonOut').textContent=MONL[e.target.value-1];renderGes()});
-$('#gBee').addEventListener('change',renderGes);
+$('#gBee').addEventListener('change',renderGes);$('#gNur').addEventListener('change',renderGes);
 $('#play').addEventListener('click',()=>{
   const b=$('#play');if(playT){clearInterval(playT);playT=null;b.setAttribute('aria-pressed','false');b.textContent='Jahr abspielen';return}
   b.setAttribute('aria-pressed','true');b.textContent='Anhalten';
@@ -138,14 +141,16 @@ $('#play').addEventListener('click',()=>{
 });
 
 // ---------- Start ----------
-function renderStart(){
-  const m=new Date().getMonth()+1,mm=m<4||m>10?6:m;
-  $('#teaserTitle').textContent=`Areal D im ${MONL[mm-1]}`;
-  drawMap($('#teaserMap'),{m:mm,bee:false});
-  const real=PARC.filter(p=>planted[p.id]).length;
-  $('#startFigs').innerHTML=[[PARC.length,'Parzellen à 4 × 4 m'],[real,'gepflanzte Gärten'],[P.length,'Arten in der Palette']].map(a=>`<div><b>${a[0]}</b><span>${a[1]}</span></div>`).join('');
-}
-$('#teaserMap').addEventListener('click',ev=>{const id=mapHit($('#teaserMap'),ev);if(id)gSel=id;location.hash='gesamtbild'});
+let sSel=null;
+const kStart=karte($('#startMap'),{rad:true,bild:()=>true,sel:()=>sSel,
+  rand:(w,h)=>w>900?{l:$('.herotext').getBoundingClientRect().right+24,r:70,o:24,u:40}:{l:8,r:8,o:8,u:30},
+  massstab:k=>{const m=[500,200,100,50,20,10,5].find(v=>v*k<=110)||5;$('#mst').style.width=Math.round(m*k)+'px';$('#mstT').textContent=m+' m'},
+  naeher:()=>{sSel=null;wahlText('Jeder Garten misst 4 × 4 m, dazwischen liegen 2 m Weg. Tippe jetzt auf deine Parzelle.')},
+  wahl:id=>{sSel=id;if(!id){wahlText('Diese Fläche ist gesperrt. Wähle eine freie Parzelle im Raster.');return}
+    wahlText(`<b>Parzelle ${esc(id)}</b> · ${planted[id]?`bepflanzt: „${esc(planted[id].name)}“`:'frei'}<br><span class="mut">${esc(parcelText(id))}</span>`)}});
+function wahlText(h){$('#startWahl').innerHTML=h}
+function renderStart(){if(!sSel)wahlText(`${RA.frei.toLocaleString('de-DE')} Parzellen. Die bunten Gärten sind simuliert. Tippe auf die Karte und such dir eine Parzelle aus.`);kStart.draw()}
+$('#startBtn').addEventListener('click',()=>{if(sSel&&!planted[sSel])pickParcel(sSel)});
 
 // ---------- Pflanzen ----------
 $('#groups').innerHTML=GR.map(g=>`<div style="--g:${g.c}"><h3>${g.n}</h3><p>${g.d}</p></div>`).join('');
@@ -188,7 +193,7 @@ function redraw(){
   else if(current==='gesamtbild')renderGes();
   else if(current==='pflanzen')drawIcons();
 }
-syncInputs();favOptions();
+syncInputs();favOptions();$('#monBar').style.display='none'; // der Pflanzplan gilt das ganze Jahr
 cur=generate(st,hash(st.p+'|'+st.seed+'|'+st.sun+st.soil+st.arten+'|'+Math.round(st.muster*100)+'|'+st.pfade+'|'));
 renderCards();
 window.addEventListener('hashchange',show);

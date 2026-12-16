@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Fliegerhorst Gärten</title>
-<meta name="description" content="Fliegerhorst Gärten: Gartenraster auf Areal D des ehemaligen Fliegerhorsts Oldenburg. Parzelle wählen, Algorithmus erzeugt einen bestäuberfreundlichen Pflanzplan, alle Gärten ergeben von oben ein gemeinsames Bild.">
+<title>Fliegerhorstgärten Oldenburg</title>
+<meta name="description" content="Fliegerhorstgärten Oldenburg: Erstelle deinen eigenen Garten und werde Teil eines Kunstwerks. Parzelle wählen, Algorithmus erzeugt einen bestäuberfreundlichen Pflanzplan, alle Gärten ergeben von oben ein gemeinsames Bild.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -13,9 +13,9 @@
 <body>
 
 <header class="top">
-  <a class="brand" href="#start">Fliegerhorst <b>Gärten</b></a>
+  <a class="brand" href="#start">Fliegerhorst<b>gärten</b></a>
   <nav aria-label="Hauptnavigation">
-    <a href="#planen">Garten planen</a>
+    <a href="#planen">Garten erstellen</a>
     <a href="#gesamtbild">Gesamtbild</a>
     <a href="#pflanzen">Pflanzen &amp; Bestäuber</a>
     <a href="#projekt">Projekt</a>
@@ -26,34 +26,29 @@
 <!-- ============ START ============ -->
 <section id="v-start" class="view on" aria-labelledby="t-start">
   <div class="hero">
-    <h1 id="t-start"><span>Fliegerhorst</span><span class="s">Gärten · Areal D</span></h1>
-    <img src="img/panorama.jpg" width="2165" height="721" alt="Panorama aus Bienensicht: ein futuristisches Raster aus quadratischen Blumenbeeten mit Glaswänden, leuchtenden Wegen und Gärtnerinnen auf dem Fliegerhorst Oldenburg">
-  </div>
-  <div class="band"><div class="wrap intro">
-    <div>
-      <p>Auf Areal D des ehemaligen Fliegerhorsts Oldenburg entsteht ein Raster aus quadratischen Gärten. Jede und jeder plant eine eigene Parzelle von 4 × 4 Metern. Ein Algorithmus wählt und ordnet die Pflanzen so, dass möglichst viele Bestäuber das ganze Jahr über Nahrung finden – Wildbienen, Hummeln, Schmetterlinge und Schwebfliegen.</p>
-      <p>Von oben ergeben alle Gärten zusammen ein einziges Bild, das sich mit jedem Monat verändert.</p>
-      <div class="acts"><a class="btn" href="#planen">Garten planen</a><a class="btn alt" href="#gesamtbild">Gesamtbild ansehen</a></div>
+    <canvas id="startMap" role="application" aria-label="Lageplan des ehemaligen Fliegerhorsts Oldenburg mit Parzellenraster. Mit Pfeiltasten verschieben, mit Plus und Minus zoomen, mit Enter die Parzelle in der Mitte wählen."></canvas>
+    <div class="lp-fuss"><span>N ↑</span><span><i id="mst"></i><span id="mstT"></span></span><span>© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a></span></div>
+    <div class="herotext">
+      <h1 id="t-start">Fliegerhorst&shy;gärten <span>Oldenburg</span></h1>
+      <p class="claim">Erstelle deinen eigenen Garten und werde Teil eines Kunstwerks.</p>
+      <p>Auf dem ehemaligen Fliegerhorst wächst ein Garten aus vielen Gärten. Du gestaltest eine Parzelle, ein Algorithmus wählt die Pflanzen: nicht nach unserem Geschmack, sondern für Wildbienen, Hummeln, Schmetterlinge und Schwebfliegen.</p>
+      <p class="wahl" id="startWahl" role="status"></p>
+      <a class="btn" id="startBtn" href="#planen">Garten erstellen</a>
     </div>
-    <div class="figs" id="startFigs"></div>
-  </div></div>
-  <div class="band teaser"><div class="wrap">
-    <div class="head"><h2 id="teaserTitle">Areal D im Juni</h2><a class="btn alt" href="#gesamtbild">Zum Gesamtbild</a></div>
-    <canvas id="teaserMap" role="img" aria-label="Areal D von oben: alle Gärten als Farbraster"></canvas>
-    <p class="small mut" style="margin-top:10px">Parzellen ohne Namen sind Beispielgärten, die der Algorithmus erzeugt hat. Sie werden ersetzt, sobald jemand dort pflanzt.</p>
-  </div></div>
+  </div>
 </section>
 
 <!-- ============ PLANEN ============ -->
 <section id="v-planen" class="view" aria-labelledby="t-planen">
 <div class="band"><div class="wrap">
-  <h2 id="t-planen">Garten planen</h2>
+  <h2 id="t-planen">Garten erstellen</h2>
   <p class="mut">Wähle eine Parzelle, stelle den Standort ein und lass den Algorithmus einen Pflanzplan erzeugen. Danach kannst du selbst weitermalen und den Garten pflanzen.</p>
   <div class="planer">
     <div class="ctl">
       <div>
         <h3>Parzelle</h3>
-        <canvas id="miniMap" role="img" aria-label="Karte von Areal D zur Auswahl der Parzelle"></canvas>
+        <div class="kbox"><canvas id="miniMap" role="application" aria-label="Karte zur Auswahl der Parzelle"></canvas></div>
+        <p class="small mut" style="margin:6px 0 0">Karte ziehen und zoomen, dann eine Parzelle antippen. © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a></p>
         <div class="parcelinfo" id="parcelInfo"></div>
       </div>
       <div>
@@ -100,7 +95,7 @@
         <label class="tog"><input type="checkbox" id="bee"> Bienenblick</label>
         <label class="tog"><input type="checkbox" id="showPaths" checked> Flugbahnen</label>
       </div>
-      <div class="bar month"><label for="mon" class="small mut">Monat</label><input type="range" id="mon" min="1" max="12" value="6"><output id="monOut" for="mon">Juni</output></div>
+      <div class="bar month" id="monBar"><label for="mon" class="small mut">Monat</label><input type="range" id="mon" min="1" max="12" value="6"><output id="monOut" for="mon">Juni</output></div>
       <div class="canvasbox">
         <canvas id="plan" role="img" aria-label="Pflanzplan der Parzelle, 8 mal 8 Felder"></canvas>
         <canvas id="scene" role="img" aria-label="Gartenansicht in Perspektive"></canvas>
@@ -124,7 +119,7 @@
       </div>
       <div>
         <h3>Pflanzliste</h3>
-        <div class="scroll"><table class="stack"><thead><tr><th>Art</th><th>Felder</th><th>Stück ca.</th><th>Blüte</th><th>Höhe</th></tr></thead><tbody id="liste"></tbody></table></div>
+        <div class="scroll"><table class="stack"><thead><tr><th>Art</th><th>Nr.</th><th>Felder</th><th>Stück ca.</th><th>Blüte</th><th>Höhe</th></tr></thead><tbody id="liste"></tbody></table></div>
         <p class="small mut" style="margin-top:6px">Ein Feld misst 50 × 50 cm. Stückzahlen nach üblicher Pflanzdichte, gerundet.</p>
       </div>
       <form id="plantForm" class="plantform">
@@ -142,17 +137,18 @@
 <section id="v-gesamtbild" class="view" aria-labelledby="t-ges">
 <div class="band"><div class="wrap">
   <h2 id="t-ges">Das Gesamtbild</h2>
-  <p class="mut">Alle Parzellen von Areal D von oben. Jedes Feld zeigt, was in diesem Monat blüht. Schiebe durch das Jahr oder schalte den Bienenblick ein.</p>
+  <p class="mut">So könnte der ganze Fliegerhorst aussehen, wenn jede freie Parzelle bepflanzt ist. Die Beispielgärten hat der Algorithmus erzeugt, gepflanzte Gärten ersetzen sie. Jedes Feld hat die Farbe der Pflanze, die dort in diesem Monat am häufigsten blüht. Zoome hinein bis zum einzelnen Pflanzplan.</p>
   <div class="gfigs" id="gFigs"></div>
   <div class="bar" style="margin-bottom:12px">
     <div class="bar month"><label for="gMon" class="small mut">Monat</label><input type="range" id="gMon" min="1" max="12" value="6"><output id="gMonOut" for="gMon">Juni</output></div>
     <button class="btn alt" type="button" id="play" aria-pressed="false">Jahr abspielen</button>
     <label class="tog"><input type="checkbox" id="gBee"> Bienenblick</label>
+    <label class="tog"><input type="checkbox" id="gNur"> Nur gepflanzte</label>
   </div>
   <div class="ges">
     <div>
-      <canvas id="bigMap" role="img" aria-label="Areal D: 112 Parzellen von oben"></canvas>
-      <p class="small mut" style="margin-top:8px">Standorte der Zonen sind Entwurfsannahmen: Nordrand am Hangar halbschattig, alte Rasenflächen lehmig, Sandflächen an der alten Rollbahn, eine feuchte Senke am Graben im Osten und eine Baumgruppe im Südwesten.</p>
+      <div class="kbox"><canvas id="bigMap" role="application" aria-label="Der Fliegerhorst von oben mit allen Gärten"></canvas></div>
+      <p class="small mut" style="margin-top:8px">Gesperrt sind Gebäude, Wohngebiete, Wald, Wasser, Straßen, Solarparks und die Schutzgebiete. Licht und Boden je Parzelle sind Entwurfsannahmen. Kartendaten © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap-Mitwirkende</a>.</p>
       <p id="status" class="mut"></p>
     </div>
     <aside class="info" id="info" aria-live="polite"></aside>
@@ -184,8 +180,8 @@
   <h2 id="t-proj">Ein Garten aus vielen Gärten</h2>
   <div class="two">
     <div>
-      <p>Fliegerhorst Gärten überträgt die Idee von <a href="https://pollinator.art/about/how-it-works">Pollinator Pathmaker</a> der Künstlerin Alexandra Daisy Ginsberg auf einen konkreten Ort: Areal D des ehemaligen Fliegerhorsts in Oldenburg. Wie bei Pathmaker entscheidet nicht der menschliche Geschmack, sondern das, was Bestäuber brauchen.</p>
-      <p>Neu ist das Raster: Jede Parzelle wird von einer anderen Person geplant, in 64 quadratischen Feldern wie bei Ginsbergs Pflanzplänen. Erst von oben wird sichtbar, dass alle Gärten zusammen ein gemeinsames, lebendes Bild ergeben, das sich mit den Jahreszeiten verändert.</p>
+      <p>Fliegerhorstgärten überträgt die Idee von <a href="https://pollinator.art/about/how-it-works">Pollinator Pathmaker</a> der Künstlerin Alexandra Daisy Ginsberg auf einen konkreten Ort: den ehemaligen Fliegerhorst in Oldenburg. Wie bei Pathmaker entscheidet nicht der menschliche Geschmack, sondern das, was Bestäuber brauchen.</p>
+      <p>Neu ist das Raster: Es überzieht alle freien Flächen des Geländes. Bebauung, Wald und Schutzgebiete bleiben ausgespart. Jeder Garten misst 4 × 4 Meter, dazwischen liegen 2 Meter breite Wege. Jede Parzelle wird von einer anderen Person geplant, in 64 quadratischen Feldern wie bei Ginsbergs Pflanzplänen. Erst von oben wird sichtbar, dass alle Gärten zusammen ein gemeinsames, lebendes Bild ergeben, das sich mit den Jahreszeiten verändert.</p>
       <div class="facts">
         <div><b>308 ha</b><span>Gesamtfläche des Fliegerhorsts, davon 192 ha im Stadtgebiet Oldenburg</span></div>
         <div><b>39 ha</b><span>Naturschutzgebiet Alexanderheide auf dem Gelände</span></div>
@@ -212,6 +208,7 @@
     <li><a href="https://pollinator.art/about/how-it-works">Pollinator Pathmaker – How it works</a> (Regeln des Algorithmus, Regler, Pflanzpaletten)</li>
     <li><a href="https://www.nlwkn.niedersachsen.de/naturschutzgebiete/naturschutzgebiet-alexanderheide-127104.html">NLWKN: Naturschutzgebiet „Alexanderheide“</a> (Boden, Lebensräume, Arten)</li>
     <li><a href="https://www.oldenburg.de/fliegerhorst">Stadt Oldenburg: Fliegerhorst</a> (Broschüre 2024: Fläche, Geschichte, frühere Namen)</li>
+    <li><a href="https://www.openstreetmap.org/copyright">OpenStreetMap-Mitwirkende</a> (Kartendaten des Lageplans, Lizenz ODbL)</li>
     <li><a href="https://dorfbienen.biozentrum.uni-wuerzburg.de/App_Themes/assets/files/Spezialisten_f%C3%B6rdern.pdf">Uni Würzburg: Spezialisten fördern</a> und <a href="https://www.wildbienen.info/downloads/Stauden-fuer-Wildbienen-2025-8.pdf">wildbienen.info: Stauden für Wildbienen</a> (spezialisierte Wildbienen, nach Westrich)</li>
   </ul>
   <p class="small mut">Studentischer Entwurf im Kurs New Natures · Stegreif Entwurf III. Inspiriert von Pollinator Pathmaker; kein Projekt von Alexandra Daisy Ginsberg oder der Stadt Oldenburg. Pflanzen-, Standort- und Bestäuberdaten sind für den Prototyp vereinfacht.</p>
@@ -219,13 +216,15 @@
 </section>
 </main>
 
-<footer><b>Fliegerhorst Gärten</b><span>Ein Entwurf für Areal D · Fliegerhorst Oldenburg</span></footer>
+<footer><b>Fliegerhorstgärten</b><span>Ein Entwurf für den Fliegerhorst Oldenburg</span></footer>
 
 <script src="js/hilfen.js"></script>
+<script src="js/lageplan.js"></script>
 <script src="js/daten.js"></script>
 <script src="js/algorithmus.js"></script>
 <script src="js/zeichnen.js"></script>
 <script src="js/speicher.js"></script>
+<script src="js/karte.js"></script>
 <script src="js/app.js"></script>
 </body>
 </html>

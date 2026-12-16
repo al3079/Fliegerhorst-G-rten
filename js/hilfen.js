@@ -1,6 +1,6 @@
 // Fliegerhorst Gärten – Hilfsfunktionen (DOM, Zufall mit Startwert, Escaping)
 // Klassisches Skript ohne Build: Variablen sind global und werden von den folgenden Dateien genutzt.
-// Reihenfolge in index.html: hilfen → daten → algorithmus → zeichnen → speicher → app
+// Reihenfolge in index.html: hilfen → lageplan → daten → algorithmus → zeichnen → speicher → karte → app
 
 const $=s=>document.querySelector(s);
 function hash(s){let h=2166136261;for(const ch of String(s)){h^=ch.charCodeAt(0);h=Math.imul(h,16777619)}return h>>>0}
