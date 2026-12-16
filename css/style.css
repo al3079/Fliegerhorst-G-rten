@@ -1,0 +1,157 @@
+/* Fliegerhorst Gärten – Stylesheet
+   Farben: Flieder #B49CFC, Pflaume #4E3D80, Weiß. Schriften: Bebas Neue (Überschriften), Inter (Text).
+   Hell- und Dunkelmodus über light-dark() in :root. */
+
+/* ===== Grundlagen, Farben, Schrift ===== */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#14111c);--ink:light-dark(#1f1a2e,#eeeaf8);--mut:light-dark(#615a75,#b4abc9);--lila:#B49CFC;--plum:light-dark(#4E3D80,#cdbdfd);--line:light-dark(#e6dffa,#30283f);--soft:light-dark(#f5f1ff,#1d1828);--leaf:light-dark(#3d6a33,#9fcb86)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,Arial,Helvetica,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:'Bebas Neue',Impact,'Arial Narrow',sans-serif;font-weight:400;line-height:1.05;color:var(--plum);margin:0 0 .4em}
+h2{font-size:clamp(34px,4.6vw,52px);letter-spacing:.02em}h3{font-size:26px;letter-spacing:.02em}
+p{margin:0 0 1em;max-width:68ch}a{color:var(--plum)}
+.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.mut{color:var(--mut)}.small{font-size:14px}
+.view{display:none}.view.on{display:block}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 20px;border-radius:999px;border:2px solid var(--plum);background:var(--plum);color:var(--bg);font:600 16px Inter,Arial,sans-serif;cursor:pointer;text-decoration:none}
+.btn.alt{background:transparent;color:var(--plum)}
+:focus-visible{outline:3px solid var(--lila);outline-offset:2px}
+.scroll{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;color:var(--mut)}.stack td:empty{display:none}}
+
+/* ===== Kopfzeile ===== */
+header.top{position:sticky;top:0;z-index:9;background:var(--bg);border-bottom:1px solid var(--line);display:flex;align-items:center;gap:12px;padding:6px max(16px,4vw);flex-wrap:wrap}
+.brand{font:400 22px/1 'Bebas Neue',Impact,sans-serif;letter-spacing:.3em;color:var(--plum);text-decoration:none;white-space:nowrap;padding:10px 0}
+.brand b{font-weight:400;color:var(--lila)}
+header nav{display:flex;gap:2px;overflow-x:auto;margin-left:auto;max-width:100%}
+header nav a{flex:none;display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:999px;color:var(--ink);text-decoration:none;white-space:nowrap;font-weight:500}
+header nav a[aria-current=page]{background:var(--soft);color:var(--plum)}
+
+/* ===== Start ===== */
+.hero{text-align:center;padding-top:clamp(28px,5vw,60px)}
+.hero h1{margin:0;color:var(--lila)}
+.hero h1 span{display:block;font-size:clamp(34px,7.4vw,84px);letter-spacing:.42em;margin-left:.42em}
+.hero h1 .s{font-size:clamp(17px,2.4vw,28px);letter-spacing:.6em;margin:.5em 0 0 .6em}
+.hero img{display:block;width:100%;height:auto;margin-top:clamp(-4px,-1vw,0px)}
+.intro{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:start}
+.intro p{font-size:18px}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
+.figs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:22px}
+.figs div{border-top:2px solid var(--lila);padding-top:8px}
+.figs b{display:block;font:400 44px/1 'Bebas Neue',Impact,sans-serif;color:var(--plum)}
+.figs span{font-size:14px;color:var(--mut)}
+@media(max-width:760px){.intro{grid-template-columns:minmax(0,1fr)}}
+.teaser{background:var(--soft)}
+.teaser .head{display:flex;flex-wrap:wrap;gap:12px;align-items:end;justify-content:space-between}
+.teaser canvas{display:block;width:100%;margin-top:14px;cursor:pointer}
+
+/* ===== Garten planen ===== */
+.planer{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:clamp(18px,3vw,40px);align-items:start}
+@media(max-width:900px){.planer{grid-template-columns:minmax(0,1fr)}}
+.ctl{display:grid;gap:22px}
+.ctl h3{margin:0 0 6px;font-size:24px}
+.ctl label.t{display:block;font-weight:600;margin-bottom:6px}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg label{position:relative}
+.seg input{position:absolute;opacity:0;inset:0;margin:0}
+.seg span{display:inline-flex;min-height:44px;align-items:center;padding:0 14px;border:1px solid var(--line);border-radius:999px;cursor:pointer;background:var(--bg)}
+.seg input:checked+span{background:var(--plum);color:var(--bg);border-color:var(--plum)}
+.seg input:focus-visible+span{outline:3px solid var(--lila);outline-offset:2px}
+input[type=range]{width:100%;accent-color:#4E3D80;min-height:44px;margin:0}
+.ends{display:flex;justify-content:space-between;font-size:14px;color:var(--mut);margin-top:-6px}
+select,input[type=text]{width:100%;min-height:44px;font:16px Inter,Arial,sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:0 12px}
+#miniMap{display:block;width:100%;cursor:pointer;border-radius:8px}
+.parcelinfo{margin-top:8px;font-size:15px}
+.stage{display:grid;gap:14px}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.tabs{display:inline-flex;border:1px solid var(--line);border-radius:999px;padding:3px}
+.tabs button{min-height:40px;padding:0 16px;border:0;border-radius:999px;background:none;color:var(--ink);font:500 15px Inter,Arial,sans-serif;cursor:pointer}
+.tabs button[aria-pressed=true]{background:var(--plum);color:var(--bg)}
+.tog{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:999px;cursor:pointer;user-select:none}
+.tog input{width:18px;height:18px;accent-color:#4E3D80;margin:0}
+.month{display:flex;align-items:center;gap:10px;flex:1 1 220px}
+.month input{flex:1 1 140px;width:auto}.month output{min-width:5.5em;font-weight:600;color:var(--plum)}
+.canvasbox{position:relative;background:var(--soft);border-radius:14px;padding:clamp(8px,1.5vw,16px)}
+#plan{display:block;width:100%;max-width:640px;aspect-ratio:1;margin:0 auto;touch-action:none}
+#scene{display:none;width:100%;aspect-ratio:16/9}
+#cellinfo{min-height:1.6em;text-align:center;margin:6px 0 0;font-size:15px}
+.palette{display:flex;flex-wrap:wrap;gap:6px}
+.chip{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 12px 0 8px;border:1px solid var(--line);border-radius:999px;background:var(--bg);color:var(--ink);font:500 14px Inter,Arial,sans-serif;cursor:pointer}
+.chip i{width:18px;height:18px;border-radius:50%;flex:none;border:1px solid rgba(0,0,0,.12)}
+.chip[aria-pressed=true]{border-color:var(--plum);box-shadow:inset 0 0 0 2px var(--plum)}
+.res{display:grid;grid-template-columns:minmax(0,200px) minmax(0,1fr);gap:20px;align-items:start}
+@media(max-width:640px){.res{grid-template-columns:minmax(0,1fr)}}
+.emp b{display:block;font:400 80px/0.9 'Bebas Neue',Impact,sans-serif;color:var(--plum)}
+.kal{display:grid;grid-template-columns:7.5em repeat(12,minmax(0,1fr));gap:3px;align-items:center;font-size:13px}
+.kal i{display:block;height:22px;border-radius:3px;background:var(--line)}
+.kal .m{text-align:center;color:var(--mut)}
+table{width:100%;border-collapse:collapse}
+th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:middle}
+th{font-size:14px;color:var(--mut);font-weight:500}
+td .dot{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:8px;vertical-align:-1px}
+.note{background:var(--soft);border-radius:10px;padding:10px 14px;font-size:15px}
+.plantform{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;gap:10px;align-items:end}
+@media(max-width:640px){.plantform{grid-template-columns:minmax(0,1fr)}}
+#msg{min-height:1.5em;font-weight:500;color:var(--plum)}
+
+/* ===== Gesamtbild ===== */
+.ges{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,320px);gap:clamp(16px,3vw,36px);align-items:start}
+@media(max-width:980px){.ges{grid-template-columns:minmax(0,1fr)}}
+#bigMap{display:block;width:100%;cursor:pointer;touch-action:manipulation}
+.info{border:1px solid var(--line);border-radius:14px;padding:16px}
+.info canvas{display:block;width:100%;max-width:280px;aspect-ratio:1;margin:8px 0}
+.gfigs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:10px 0 18px}
+@media(max-width:640px){.gfigs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.gfigs div{border-top:2px solid var(--lila);padding-top:6px}
+.gfigs b{display:block;font:400 40px/1 'Bebas Neue',Impact,sans-serif;color:var(--plum)}
+.gfigs span{font-size:14px;color:var(--mut)}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.tag{display:inline-flex;align-items:center;gap:6px;font-size:14px;padding:3px 10px;border-radius:999px;background:var(--soft)}
+.tag i{width:10px;height:10px;border-radius:50%}
+#status{font-size:14px}
+
+/* ===== Pflanzen & Bestäuber ===== */
+.groups{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:28px}
+@media(max-width:900px){.groups{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.groups{grid-template-columns:minmax(0,1fr)}}
+.groups div{border-top:4px solid var(--g);padding-top:10px}
+.groups h3{margin-bottom:4px}
+.groups p{font-size:15px;margin:0}
+.filters{display:grid;grid-template-columns:minmax(0,2fr) repeat(4,minmax(0,1fr));gap:10px;margin-bottom:18px}
+@media(max-width:900px){.filters{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px}
+.card{border:1px solid var(--line);border-radius:14px;padding:14px;display:grid;gap:8px;align-content:start}
+.card canvas{width:100%;aspect-ratio:16/10;display:block;background:var(--soft);border-radius:10px}
+.card h3{margin:0;font-size:25px}
+.card .lat{font-style:italic;color:var(--mut);font-size:14px;margin-top:-6px}
+.bl{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:2px}
+.bl i{height:10px;border-radius:2px;background:var(--line)}
+.bl+.ms{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));font-size:13px;color:var(--mut);text-align:center}
+.pv{display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:4px 8px;align-items:center;font-size:14px}
+.pv span:nth-child(even){height:8px;border-radius:4px;background:var(--line);position:relative;overflow:hidden}
+.pv span:nth-child(even) i{position:absolute;inset:0 auto 0 0;border-radius:4px}
+.card .sp{font-size:14px;color:var(--plum)}
+#count{margin:-6px 0 14px}
+
+/* ===== Projekt ===== */
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(18px,3vw,40px);align-items:start}
+@media(max-width:800px){.two{grid-template-columns:minmax(0,1fr)}}
+.steps{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.steps li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;align-items:start;padding:12px 0;border-top:1px solid var(--line)}
+.steps svg{width:44px;height:44px}
+.steps b{display:block;color:var(--plum)}
+figure{margin:0}figure img{width:100%;height:auto;display:block;border-radius:12px}
+figcaption{font-size:14px;color:var(--mut);margin-top:6px}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:12px 0 20px}
+@media(max-width:600px){.facts{grid-template-columns:minmax(0,1fr)}}
+.facts div{border-top:2px solid var(--lila);padding-top:6px}
+.facts b{display:block;font:400 40px/1 'Bebas Neue',Impact,sans-serif;color:var(--plum)}
+.facts span{font-size:14px;color:var(--mut)}
+.src li{margin-bottom:6px;font-size:15px}
+
+/* ===== Fußzeile ===== */
+footer{border-top:1px solid var(--line);padding:22px max(5vw,16px);display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-between;color:var(--mut);font-size:14px}
+footer b{font:400 20px/1 'Bebas Neue',Impact,sans-serif;letter-spacing:.3em;color:var(--lila)}

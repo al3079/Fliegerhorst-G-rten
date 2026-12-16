@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fliegerhorst Gärten</title>
+<meta name="description" content="Fliegerhorst Gärten: Gartenraster auf Areal D des ehemaligen Fliegerhorsts Oldenburg. Parzelle wählen, Algorithmus erzeugt einen bestäuberfreundlichen Pflanzplan, alle Gärten ergeben von oben ein gemeinsames Bild.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="top">
+  <a class="brand" href="#start">Fliegerhorst <b>Gärten</b></a>
+  <nav aria-label="Hauptnavigation">
+    <a href="#planen">Garten planen</a>
+    <a href="#gesamtbild">Gesamtbild</a>
+    <a href="#pflanzen">Pflanzen &amp; Bestäuber</a>
+    <a href="#projekt">Projekt</a>
+  </nav>
+</header>
+
+<main>
+<!-- ============ START ============ -->
+<section id="v-start" class="view on" aria-labelledby="t-start">
+  <div class="hero">
+    <h1 id="t-start"><span>Fliegerhorst</span><span class="s">Gärten · Areal D</span></h1>
+    <img src="img/panorama.jpg" width="2165" height="721" alt="Panorama aus Bienensicht: ein futuristisches Raster aus quadratischen Blumenbeeten mit Glaswänden, leuchtenden Wegen und Gärtnerinnen auf dem Fliegerhorst Oldenburg">
+  </div>
+  <div class="band"><div class="wrap intro">
+    <div>
+      <p>Auf Areal D des ehemaligen Fliegerhorsts Oldenburg entsteht ein Raster aus quadratischen Gärten. Jede und jeder plant eine eigene Parzelle von 4 × 4 Metern. Ein Algorithmus wählt und ordnet die Pflanzen so, dass möglichst viele Bestäuber das ganze Jahr über Nahrung finden – Wildbienen, Hummeln, Schmetterlinge und Schwebfliegen.</p>
+      <p>Von oben ergeben alle Gärten zusammen ein einziges Bild, das sich mit jedem Monat verändert.</p>
+      <div class="acts"><a class="btn" href="#planen">Garten planen</a><a class="btn alt" href="#gesamtbild">Gesamtbild ansehen</a></div>
+    </div>
+    <div class="figs" id="startFigs"></div>
+  </div></div>
+  <div class="band teaser"><div class="wrap">
+    <div class="head"><h2 id="teaserTitle">Areal D im Juni</h2><a class="btn alt" href="#gesamtbild">Zum Gesamtbild</a></div>
+    <canvas id="teaserMap" role="img" aria-label="Areal D von oben: alle Gärten als Farbraster"></canvas>
+    <p class="small mut" style="margin-top:10px">Parzellen ohne Namen sind Beispielgärten, die der Algorithmus erzeugt hat. Sie werden ersetzt, sobald jemand dort pflanzt.</p>
+  </div></div>
+</section>
+
+<!-- ============ PLANEN ============ -->
+<section id="v-planen" class="view" aria-labelledby="t-planen">
+<div class="band"><div class="wrap">
+  <h2 id="t-planen">Garten planen</h2>
+  <p class="mut">Wähle eine Parzelle, stelle den Standort ein und lass den Algorithmus einen Pflanzplan erzeugen. Danach kannst du selbst weitermalen und den Garten pflanzen.</p>
+  <div class="planer">
+    <div class="ctl">
+      <div>
+        <h3>Parzelle</h3>
+        <canvas id="miniMap" role="img" aria-label="Karte von Areal D zur Auswahl der Parzelle"></canvas>
+        <div class="parcelinfo" id="parcelInfo"></div>
+      </div>
+      <div>
+        <label class="t" id="l-sun">Licht</label>
+        <div class="seg" role="radiogroup" aria-labelledby="l-sun">
+          <label><input type="radio" name="sun" id="sun-S" value="S"><span>Sonnig</span></label>
+          <label><input type="radio" name="sun" id="sun-H" value="H"><span>Halbschattig</span></label>
+          <label><input type="radio" name="sun" id="sun-T" value="T"><span>Schattig</span></label>
+        </div>
+      </div>
+      <div>
+        <label class="t" id="l-soil">Boden</label>
+        <div class="seg" role="radiogroup" aria-labelledby="l-soil">
+          <label><input type="radio" name="soil" id="soil-s" value="s"><span>Sandig &amp; mager</span></label>
+          <label><input type="radio" name="soil" id="soil-l" value="l"><span>Lehmig</span></label>
+          <label><input type="radio" name="soil" id="soil-f" value="f"><span>Feucht</span></label>
+        </div>
+      </div>
+      <div>
+        <label class="t" for="arten">Artenzahl: <span id="artenOut">8</span></label>
+        <input type="range" id="arten" min="4" max="12" step="1" value="8">
+        <div class="ends"><span>Weniger Arten</span><span>Mehr Arten</span></div>
+      </div>
+      <div>
+        <label class="t" for="muster">Muster</label>
+        <input type="range" id="muster" min="0" max="100" step="1" value="40">
+        <div class="ends"><span>Mutige Flächen</span><span>Kleinteilig</span></div>
+      </div>
+      <div>
+        <label class="t" for="pfade">Flugbahnen: <span id="pfadeOut">1</span></label>
+        <input type="range" id="pfade" min="0" max="3" step="1" value="1">
+        <div class="ends"><span>Keine</span><span>Drei</span></div>
+      </div>
+      <div>
+        <label class="t" for="fav">Deine Lieblingspflanze (optional)</label>
+        <select id="fav"></select>
+      </div>
+      <div class="acts"><button class="btn" id="reroll" type="button">Neu würfeln</button><button class="btn alt" id="undo" type="button" disabled>Rückgängig</button></div>
+    </div>
+
+    <div class="stage">
+      <div class="bar">
+        <div class="tabs" role="group" aria-label="Ansicht"><button type="button" id="tabPlan" aria-pressed="true">Pflanzplan</button><button type="button" id="tabScene" aria-pressed="false">Gartenansicht</button></div>
+        <label class="tog"><input type="checkbox" id="bee"> Bienenblick</label>
+        <label class="tog"><input type="checkbox" id="showPaths" checked> Flugbahnen</label>
+      </div>
+      <div class="bar month"><label for="mon" class="small mut">Monat</label><input type="range" id="mon" min="1" max="12" value="6"><output id="monOut" for="mon">Juni</output></div>
+      <div class="canvasbox">
+        <canvas id="plan" role="img" aria-label="Pflanzplan der Parzelle, 8 mal 8 Felder"></canvas>
+        <canvas id="scene" role="img" aria-label="Gartenansicht in Perspektive"></canvas>
+        <p id="cellinfo" class="mut">Tippe auf ein Feld, um die Pflanze zu sehen.</p>
+      </div>
+      <p id="beeNote" class="small mut" hidden>Bienenblick ist eine vereinfachte Falschfarben-Simulation: Rot zeigt, was Bienen als Grün sehen, Grün ihr Blau und Blau ihr Ultraviolett. Rote Blüten wirken dunkel, viele gelbe leuchten im UV.</p>
+      <div>
+        <h3>Selbst gestalten</h3>
+        <p class="small mut" style="margin-bottom:8px">Wähle eine Pflanze als Pinsel und male auf den Plan. Noch einmal tippen legt den Pinsel weg.</p>
+        <div class="palette" id="palette"></div>
+        <div style="max-width:340px;margin-top:8px"><label class="small mut" for="addSp">Weitere Art als Pinsel</label><select id="addSp"></select></div>
+      </div>
+      <p class="note" id="relaxNote" hidden></p>
+      <div class="res">
+        <div class="emp"><b id="emp">0</b><span class="mut small">Empathie-Wert: wie gut der Garten die vier Bestäubergruppen von März bis Oktober versorgt (0–100).</span></div>
+        <div>
+          <h3 style="margin-bottom:8px">Bestäuber-Kalender</h3>
+          <div class="kal" id="kal"></div>
+          <p class="small" id="specLine" style="margin-top:10px"></p>
+        </div>
+      </div>
+      <div>
+        <h3>Pflanzliste</h3>
+        <div class="scroll"><table class="stack"><thead><tr><th>Art</th><th>Felder</th><th>Stück ca.</th><th>Blüte</th><th>Höhe</th></tr></thead><tbody id="liste"></tbody></table></div>
+        <p class="small mut" style="margin-top:6px">Ein Feld misst 50 × 50 cm. Stückzahlen nach üblicher Pflanzdichte, gerundet.</p>
+      </div>
+      <form id="plantForm" class="plantform">
+        <div><label class="t" for="gName">Name des Gartens</label><input type="text" id="gName" maxlength="40" placeholder="z. B. Sandbienen-Insel" autocomplete="off"></div>
+        <div><label class="t" for="gBy">Dein Name (optional)</label><input type="text" id="gBy" maxlength="40" autocomplete="nickname"></div>
+        <button class="btn" type="submit" id="plantBtn">Garten pflanzen</button>
+      </form>
+      <p id="msg" role="status"></p>
+    </div>
+  </div>
+</div></div>
+</section>
+
+<!-- ============ GESAMTBILD ============ -->
+<section id="v-gesamtbild" class="view" aria-labelledby="t-ges">
+<div class="band"><div class="wrap">
+  <h2 id="t-ges">Das Gesamtbild</h2>
+  <p class="mut">Alle Parzellen von Areal D von oben. Jedes Feld zeigt, was in diesem Monat blüht. Schiebe durch das Jahr oder schalte den Bienenblick ein.</p>
+  <div class="gfigs" id="gFigs"></div>
+  <div class="bar" style="margin-bottom:12px">
+    <div class="bar month"><label for="gMon" class="small mut">Monat</label><input type="range" id="gMon" min="1" max="12" value="6"><output id="gMonOut" for="gMon">Juni</output></div>
+    <button class="btn alt" type="button" id="play" aria-pressed="false">Jahr abspielen</button>
+    <label class="tog"><input type="checkbox" id="gBee"> Bienenblick</label>
+  </div>
+  <div class="ges">
+    <div>
+      <canvas id="bigMap" role="img" aria-label="Areal D: 112 Parzellen von oben"></canvas>
+      <p class="small mut" style="margin-top:8px">Standorte der Zonen sind Entwurfsannahmen: Nordrand am Hangar halbschattig, alte Rasenflächen lehmig, Sandflächen an der alten Rollbahn, eine feuchte Senke am Graben im Osten und eine Baumgruppe im Südwesten.</p>
+      <p id="status" class="mut"></p>
+    </div>
+    <aside class="info" id="info" aria-live="polite"></aside>
+  </div>
+</div></div>
+</section>
+
+<!-- ============ PFLANZEN ============ -->
+<section id="v-pflanzen" class="view" aria-labelledby="t-pfl">
+<div class="band"><div class="wrap">
+  <h2 id="t-pfl">Pflanzen &amp; Bestäuber</h2>
+  <p class="mut">Die Pflanzenpalette für den Fliegerhorst: überwiegend heimische Arten für sandige, magere Böden – dazu Arten für Lehm, feuchte Senken und Schatten. Die Bestäuber-Werte sind eine vereinfachte Einschätzung.</p>
+  <div class="groups" id="groups"></div>
+  <div class="filters">
+    <div><label class="small mut" for="q">Suche</label><input type="text" id="q" placeholder="Name oder lateinisch" autocomplete="off"></div>
+    <div><label class="small mut" for="fG">Bestäuber</label><select id="fG"></select></div>
+    <div><label class="small mut" for="fS">Licht</label><select id="fS"><option value="">Alle</option><option value="S">Sonnig</option><option value="H">Halbschattig</option><option value="T">Schattig</option></select></div>
+    <div><label class="small mut" for="fB">Boden</label><select id="fB"><option value="">Alle</option><option value="s">Sandig &amp; mager</option><option value="l">Lehmig</option><option value="f">Feucht</option></select></div>
+    <div><label class="small mut" for="fM">Blüht im</label><select id="fM"></select></div>
+  </div>
+  <p id="count" class="mut small"></p>
+  <div class="cards" id="cards"></div>
+</div></div>
+</section>
+
+<!-- ============ PROJEKT ============ -->
+<section id="v-projekt" class="view" aria-labelledby="t-proj">
+<div class="band"><div class="wrap">
+  <h2 id="t-proj">Ein Garten aus vielen Gärten</h2>
+  <div class="two">
+    <div>
+      <p>Fliegerhorst Gärten überträgt die Idee von <a href="https://pollinator.art/about/how-it-works">Pollinator Pathmaker</a> der Künstlerin Alexandra Daisy Ginsberg auf einen konkreten Ort: Areal D des ehemaligen Fliegerhorsts in Oldenburg. Wie bei Pathmaker entscheidet nicht der menschliche Geschmack, sondern das, was Bestäuber brauchen.</p>
+      <p>Neu ist das Raster: Jede Parzelle wird von einer anderen Person geplant, in 64 quadratischen Feldern wie bei Ginsbergs Pflanzplänen. Erst von oben wird sichtbar, dass alle Gärten zusammen ein gemeinsames, lebendes Bild ergeben, das sich mit den Jahreszeiten verändert.</p>
+      <div class="facts">
+        <div><b>308 ha</b><span>Gesamtfläche des Fliegerhorsts, davon 192 ha im Stadtgebiet Oldenburg</span></div>
+        <div><b>39 ha</b><span>Naturschutzgebiet Alexanderheide auf dem Gelände</span></div>
+        <div><b>43</b><span>Arten in der Pflanzenpalette dieses Prototyps</span></div>
+      </div>
+      <p>Der Boden ist vielerorts sandig und nährstoffarm: Die Alexanderheide ist auf ehemaligen Flugsanddünen entstanden und hat einen Sandmagerrasen, der im Stadtgebiet einzigartig ist. Heide-Nelke, Hasen-Klee, Silber-Fingerkraut, Scharfer Mauerpfeffer und Kartäuser-Nelke wachsen dort – sie sind deshalb Teil der Palette. Frühere Namen des Areals erzählen davon: Heidfeld, Schafjücken, Alexanderheide.</p>
+    </div>
+    <div>
+      <h3>So entscheidet der Algorithmus</h3>
+      <ol class="steps" id="steps"></ol>
+    </div>
+  </div>
+</div></div>
+<div class="band" style="background:var(--soft)"><div class="wrap">
+  <h2>Zwei Blicke auf den Garten</h2>
+  <div class="two">
+    <figure><img src="img/panorama.jpg" width="2165" height="721" alt="Panorama der Gärten aus der gewölbten Sicht einer Biene" loading="lazy"><figcaption>Bienenblick: das Raster als Ganzes, gewölbt wie durch ein Facettenauge.</figcaption></figure>
+    <figure><img src="img/closeup.jpg" width="1672" height="941" alt="Blick durch einen Imkerschleier auf Sonnenhut, Schafgarbe und Astern, Hände mit Handschuhen und Gartenschere" loading="lazy"><figcaption>Imkerblick: ganz nah an Blüten, Werkzeug und Pflege.</figcaption></figure>
+  </div>
+</div></div>
+<div class="band"><div class="wrap">
+  <h3>Quellen</h3>
+  <ul class="src">
+    <li><a href="https://pollinator.art/about/how-it-works">Pollinator Pathmaker – How it works</a> (Regeln des Algorithmus, Regler, Pflanzpaletten)</li>
+    <li><a href="https://www.nlwkn.niedersachsen.de/naturschutzgebiete/naturschutzgebiet-alexanderheide-127104.html">NLWKN: Naturschutzgebiet „Alexanderheide“</a> (Boden, Lebensräume, Arten)</li>
+    <li><a href="https://www.oldenburg.de/fliegerhorst">Stadt Oldenburg: Fliegerhorst</a> (Broschüre 2024: Fläche, Geschichte, frühere Namen)</li>
+    <li><a href="https://dorfbienen.biozentrum.uni-wuerzburg.de/App_Themes/assets/files/Spezialisten_f%C3%B6rdern.pdf">Uni Würzburg: Spezialisten fördern</a> und <a href="https://www.wildbienen.info/downloads/Stauden-fuer-Wildbienen-2025-8.pdf">wildbienen.info: Stauden für Wildbienen</a> (spezialisierte Wildbienen, nach Westrich)</li>
+  </ul>
+  <p class="small mut">Studentischer Entwurf im Kurs New Natures · Stegreif Entwurf III. Inspiriert von Pollinator Pathmaker; kein Projekt von Alexandra Daisy Ginsberg oder der Stadt Oldenburg. Pflanzen-, Standort- und Bestäuberdaten sind für den Prototyp vereinfacht.</p>
+</div></div>
+</section>
+</main>
+
+<footer><b>Fliegerhorst Gärten</b><span>Ein Entwurf für Areal D · Fliegerhorst Oldenburg</span></footer>
+
+<script src="js/hilfen.js"></script>
+<script src="js/daten.js"></script>
+<script src="js/algorithmus.js"></script>
+<script src="js/zeichnen.js"></script>
+<script src="js/speicher.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
