@@ -18,8 +18,9 @@ function clean(v){
 }
 function localPlanted(){const o=loadOwn(),r={};for(const k in o){const v=clean(o[k]);if(v)r[v.p]=v}return r}
 planted=localPlanted();
-// Gepflanzter Garten, sonst (im simulierten Gesamtbild) der Beispielgarten dieser Parzelle
-function gardenAt(id,sim){if(planted[id])return planted[id];const p=sim&&parz(id);return p?beispiel(p.i,p.j,p.kl):null}
+// Garten einer Parzelle: gepflanzt, sonst (mit sim) der belegte Garten aus dem Szenario; null = Parzelle ist frei
+function gardenAt(id,sim){if(planted[id])return planted[id];const p=sim&&parz(id);return p&&simBelegt(p.i,p.j)?simGarten(p.i,p.j,p.kl):null}
+const istFrei=id=>!!parz(id)&&!gardenAt(id,true);
 function setStatus(t){$('#status').textContent=t}
 setStatus('Gemeinsame Karte wird geladen …');
 const dbTimer=setTimeout(()=>{if(!db)setStatus('Die gemeinsame Karte antwortet gerade nicht. Gepflanzte Gärten werden in diesem Browser gespeichert.')},10000);

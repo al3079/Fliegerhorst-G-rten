@@ -79,12 +79,13 @@ Alles ist **deterministisch** über Startwerte (`rng(hash(...))`): gleiche Einga
 
 ## Annahmen, die man kennen sollte
 - **Umriss des Geländes**: nur die Stadtteilgrenze „Fliegerhorst“ aus OpenStreetMap (Relation 3677216, 259 ha), auf allen Karten gestrichelt. Flächen westlich davon gehören nicht dazu (Vorgabe der Nutzerin / des Nutzers).
-- **Standorte je Parzelle** (`ZONEN`, Klassen in `raster`): aus Abständen zu Wald, Gebäuden, Wasser, Landebahn und Alexanderheide abgeleitet, keine Bodenkartierung.
-- **Beispielgärten** sind 40 Vorlagen je Standort und auf Startseite und im Gesamtbild als Simulation zu sehen; nur im Planer erscheinen freie Parzellen leer. Auf den Karten sollen **nur die Parzellen farbig auffallen**: Landebahn, Gebäude und Umgebung bleiben neutral.
+- **Standorte je Parzelle** (`BODEN`/`ZONEN`, Klassen in `raster`): **Licht** = mögliche Sonnenstunden (Mitte April bis Mitte September, klarer Himmel), berechnet aus DOM1/DGM1 des LGLN von April 2021; ab 6 h sonnig, 3–6 h halbschattig, darunter schattig. Bäume gelten als undurchsichtig, spätere Bauten und Fällungen fehlen. **Boden** = Bodentyp der BK50 (LBEG, 1 : 50 000): Podsole und Plaggenesch → sandig & mager, Gleye → feucht; `l` (lehmig) kommt nicht vor, weil Lehm nur im Untergrund liegt. Im Planer fest vorgegeben und nicht änderbar.
+- **Szenario**: Ein Teil der Parzellen ist von erfundenen Menschen belegt (`BEL`, `simBelegt`, `simGarten` in `algorithmus.js`), je Feld unterschiedlich viele, aber **immer mindestens eine**, damit jedes große Feld eine Farbe hat. Die Gärten sind 40 Vorlagen je Standort, überall als erfunden gekennzeichnet. Freie Parzellen sind hell mit lila Rand und Plus; nur sie lassen sich auswählen (`istFrei`). Auf den Karten sollen **nur die Parzellen farbig auffallen**: Landebahn, Gebäude und Umgebung bleiben neutral.
 - Der **Bienenblick** ist eine vereinfachte Falschfarben-Simulation (Rot = Bienen-Grün, Grün = Blau, Blau = UV).
 
 ## Quellen
 - Kartendaten Lageplan: © OpenStreetMap-Mitwirkende, ODbL. Der Hinweis auf der Karte muss sichtbar bleiben.
+- Licht: © GeoBasis-DE/LGLN 2026, DOM1/DGM1, CC BY 4.0, Daten verändert. Boden: NIBIS® Kartenserver (2026), BK50, © LBEG Hannover. Beide Hinweise müssen auf der Website bleiben; eine kommerzielle Veröffentlichung braucht eine Genehmigung des LBEG.
 - Pollinator Pathmaker – How it works: https://pollinator.art/about/how-it-works
 - NLWKN, Naturschutzgebiet „Alexanderheide": https://www.nlwkn.niedersachsen.de/naturschutzgebiete/naturschutzgebiet-alexanderheide-127104.html
 - Stadt Oldenburg, Fliegerhorst: https://www.oldenburg.de/fliegerhorst

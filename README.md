@@ -36,7 +36,7 @@ Anleitung: https://code.claude.com/docs/en/quickstart
 ## Wichtig
 - Auf claude.ai wurden gepflanzte Gärten für alle gemeinsam gespeichert. Hier lokal speichert die Seite
   nur in deinem eigenen Browser. Für eine gemeinsame Karte braucht es ein Backend (siehe Prompt-Idee oben).
-- Die Standorte der Parzellen sind Entwurfsannahmen, die Pflanzen- und Bestäuberdaten sind vereinfacht.
+- Licht und Boden der Parzellen stammen aus amtlichen Daten (LGLN, LBEG) und sind Näherungswerte, die Pflanzen- und Bestäuberdaten sind vereinfacht.
 - Studentischer Entwurf im Kurs New Natures · Stegreif Entwurf III – kein Projekt von Alexandra Daisy Ginsberg
   oder der Stadt Oldenburg.
 

@@ -70,11 +70,14 @@ const val=p=>p.p[0]+p.p[1]+p.p[2]+p.p[3]+(p.sp?2:0);
 // zwischen zwei Gärten liegen also 2 m. 8 × 8 Zellen bilden ein Feld (48 × 48 m).
 // Parzellen-Name: Feld + Platz, z. B. "AK21-c5" = Feld AK21, Spalte c, Reihe 5.
 const N=8;
-const ZONEN=[null,{sun:'S',soil:'s',z:'Sandige Freifläche'},{sun:'S',soil:'l',z:'Offene Wiese'},{sun:'H',soil:'s',z:'Sandiger Rand an Wald oder Gebäude'},{sun:'H',soil:'l',z:'Rand an Wald oder Gebäude'},{sun:'S',soil:'f',z:'Feuchte Stelle am Wasser'}];
+// Standort je Parzelle aus amtlichen Daten: Licht = Sonnenstunden am Tag (Mitte April bis Mitte September) aus den Höhendaten des LGLN,
+// ab 6 sonnig, 3–6 halbschattig, darunter schattig. Boden = Bodentyp der Bodenkarte BK50 des LBEG, hier den drei Bodenarten zugeordnet.
+const BODEN=[['Gley-Podsol','s'],['Pseudogley-Podsol','s'],['Plaggenesch über Podsol','s'],['Gley','f'],['Podsol-Gley','f'],['Gley mit Niedermoor','f']];
+const ZONEN=[null,...BODEN.flatMap(([z,soil])=>['S','H','T'].map(sun=>({sun,soil,z})))];
 const RA=(()=>{
   const r=LAGEPLAN.raster,k=new Uint8Array(r.nx*r.ny);let p=0;
-  for(const t of r.rle.split(' ')){const l=parseInt(t.slice(1),36);k.fill(+t[0],p,p+l);p+=l}
-  const F=new Map(),anz=[0,0,0,0,0,0];
+  for(const t of r.rle.split(' ')){const l=parseInt(t.slice(1),36);k.fill(parseInt(t[0],36),p,p+l);p+=l}
+  const F=new Map(),anz=ZONEN.map(()=>0);
   for(let j=0;j<r.ny;j++)for(let i=0;i<r.nx;i++){const c=k[j*r.nx+i];if(!c)continue;anz[c]++;
     const ci=i>>3,ri=j>>3,id=ci+','+ri;if(!F.has(id))F.set(id,{ci,ri,x:r.x0+ci*48,y:r.y0+ri*48,n:0,z:[]});const f=F.get(id);f.n++;f.z.push([i&7,j&7,c])}
   return{s:r.s,x0:r.x0,y0:r.y0,nx:r.nx,ny:r.ny,k,felder:[...F.values()],anz,frei:anz.reduce((a,b)=>a+b),box:[1382,607,3494,2674]}; // box: Ausdehnung der Fliegerhorst-Grenze in Metern
@@ -89,4 +92,4 @@ function parz(id){
   const z=RA.k[j*RA.nx+i];return z?{id,i,j,kl:z,x:RA.x0+i*6+3,y:RA.y0+j*6+3,...ZONEN[z]}:null;
 }
 function parzAn(X,Y){const i=Math.floor((X-RA.x0)/6),j=Math.floor((Y-RA.y0)/6);return i>=0&&j>=0&&i<RA.nx&&j<RA.ny&&RA.k[j*RA.nx+i]?parzId(i,j):null}
-function parzNahe(X,Y,rad){let b=null,bd=rad;for(const f of RA.felder){if(Math.abs(f.x+24-X)>rad+24||Math.abs(f.y+24-Y)>rad+24)continue;for(const[i,j]of f.z){const d=Math.hypot(f.x+i*6+3-X,f.y+j*6+3-Y);if(d<bd){bd=d;b=parzId(f.ci*8+i,f.ri*8+j)}}}return b}
+function parzNahe(X,Y,rad,ok){let b=null,bd=rad;for(const f of RA.felder){if(Math.abs(f.x+24-X)>rad+24||Math.abs(f.y+24-Y)>rad+24)continue;for(const[i,j]of f.z){const d=Math.hypot(f.x+i*6+3-X,f.y+j*6+3-Y);if(d<bd&&(!ok||ok(parzId(f.ci*8+i,f.ri*8+j)))){bd=d;b=parzId(f.ci*8+i,f.ri*8+j)}}}return b}

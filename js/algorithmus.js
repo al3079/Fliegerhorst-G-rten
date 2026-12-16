@@ -81,8 +81,8 @@ const dens=p=>p.t==='gras'?7:p.h<=30?9:p.h<=80?6:4;
 // Jede Vorlage hat eine andere Lieblingspflanze, damit die Gärten verschieden aussehen.
 const VORL={};
 function vorlage(kl,v){
-  const key='ex'+kl+'-'+v;if(VORL[key])return VORL[key];
-  const z=ZONEN[kl],R=rng(hash(key)),o={sun:z.sun,soil:z.soil,arten:4+Math.floor(R()*7),muster:R(),pfade:Math.floor(R()*3),fav:''};
+  const z=ZONEN[kl],key='ex'+z.sun+z.soil+'-'+v;if(VORL[key])return VORL[key];
+  const R=rng(hash(key)),o={sun:z.sun,soil:z.soil,arten:4+Math.floor(R()*7),muster:R(),pfade:Math.floor(R()*3),fav:''};
   const l=candidates(o.sun,o.soil,99).list.filter(p=>p.t!=='gras');o.fav=l[(v*7+3)%l.length].k;o.dom=v%7===0?'gras':o.fav; // eine Art prägt den Garten
   return VORL[key]={...generate(o,hash('g'+key)),key,ex:1,name:'Beispielgarten',sun:z.sun,soil:z.soil};
 }
@@ -91,3 +91,20 @@ function vorlage(kl,v){
 const LEIT=new Map();
 function leit(a,b){const k=a*512+b;let v=LEIT.get(k);if(v===undefined){const r=nz(a,b,5);v=r<.22&&a>0?leit(a-1,b):r<.44&&b>0?leit(a,b-1):Math.floor(nz(a,b,9)*40);LEIT.set(k,v)}return v}
 function beispiel(i,j,kl){return vorlage(kl,nz(i,j,4)<.55?leit(i>>3,j>>3):Math.floor(nz(i,j,3)*40))}
+
+// Szenario: Ein Teil der Parzellen ist schon von (erfundenen) Menschen belegt, der Rest ist frei.
+// Je Feld unterschiedlich viele, aber immer mindestens eine, damit jedes Feld auf der Karte eine Farbe bekommt.
+const BEL=(()=>{
+  const b=new Uint8Array(RA.nx*RA.ny);b.anz=0;
+  for(const F of RA.felder){
+    const teil=.08+.65*(.6*nz(F.ci>>2,F.ri>>2,21)+.4*nz(F.ci,F.ri,22));let min=2,erste=0;
+    for(const[i,j]of F.z){const q=(F.ri*8+j)*RA.nx+F.ci*8+i,v=nz(F.ci*8+i,F.ri*8+j,23);if(v<teil){b[q]=1;b.anz++}if(v<min){min=v;erste=q}}
+    if(!b[erste]){b[erste]=1;b.anz++}
+  }
+  return b;
+})();
+const simBelegt=(i,j)=>BEL[j*RA.nx+i]===1;
+const SIM_VON=['Mila','Jonte','Familie Aydın','Henrike','Tarek','Wiebke','Lotta und Emil','Olena','Fenja','Karim','Grundschulklasse 3b','Ingrid','Noah','Hausgemeinschaft Nord','Paula','Deniz','Swantje','Minh','Greta','Theo','Amira','Onno','Kita-Gruppe Hummel','Rosa'];
+const SIM_NAME=['Summwiese','Heidetraum','Sandbienen-Insel','Falterzimmer','Wilde Ecke','Hummelhof','Nektarbar','Blütenraster','Kleine Landebahn','Abendduft','Bienenblick','Flugpause','Sommerteppich','Distelglück','Silberheide','Landeplatz','Violette Stunde','Pollenpost','Stille Wiese','Blauer Faden'];
+// Belegter Garten des Szenarios mit erfundenem Namen; ex kennzeichnet ihn als Simulation
+function simGarten(i,j,kl){return{...beispiel(i,j,kl),name:SIM_NAME[Math.floor(nz(i,j,31)*SIM_NAME.length)],by:SIM_VON[Math.floor(nz(i,j,32)*SIM_VON.length)]}}

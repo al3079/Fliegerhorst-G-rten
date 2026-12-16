@@ -31,7 +31,7 @@ header nav a{flex:none;display:inline-flex;align-items:center;min-height:44px;pa
 header nav a[aria-current=page]{background:var(--soft);color:var(--plum)}
 
 /* ===== Karte (Start, Planer, Gesamtbild) ===== */
-:root{--k-grund:light-dark(#f6f6f8,#18161f);--k-wiese:light-dark(#eff3ea,#1d2520);--k-wald:light-dark(#d3e0ca,#26362a);--k-nsg:light-dark(#c3d6b7,#2d4431);--k-haus:light-dark(#8d8a96,#7d7a8a);--k-bahn:light-dark(#c9c8d0,#4a4856);--k-um:light-dark(#e0dfe5,#2f2c39);--k-weg:light-dark(#ffffff,#3b324f);--k-wasser:light-dark(#b5d4f0,#26415c);--k-solar:light-dark(#e1e4ea,#282d38);--k-feld:light-dark(#b9a3f8,#8068c4);--k-frei:light-dark(#cbb9fd,#5d4b96)}
+:root{--k-grund:light-dark(#f6f6f8,#18161f);--k-wiese:light-dark(#eff3ea,#1d2520);--k-wald:light-dark(#d3e0ca,#26362a);--k-nsg:light-dark(#c3d6b7,#2d4431);--k-haus:light-dark(#8d8a96,#7d7a8a);--k-bahn:light-dark(#c9c8d0,#4a4856);--k-um:light-dark(#e0dfe5,#2f2c39);--k-weg:light-dark(#ffffff,#3b324f);--k-wasser:light-dark(#b5d4f0,#26415c);--k-solar:light-dark(#e1e4ea,#282d38);--k-feld:light-dark(#b9a3f8,#8068c4);--k-frei:light-dark(#f4f0ff,#2a2440)}
 .acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
 .kbox{position:relative;overflow:hidden;border-radius:12px;border:1px solid var(--line)}
 .kzoom{position:absolute;right:12px;top:12px;display:grid;gap:6px}
@@ -56,12 +56,6 @@ header nav a[aria-current=page]{background:var(--soft);color:var(--plum)}
 .ctl{display:grid;gap:22px}
 .ctl h3{margin:0 0 6px;font-size:24px}
 .ctl label.t{display:block;font-weight:600;margin-bottom:6px}
-.seg{display:flex;flex-wrap:wrap;gap:6px}
-.seg label{position:relative}
-.seg input{position:absolute;opacity:0;inset:0;margin:0}
-.seg span{display:inline-flex;min-height:44px;align-items:center;padding:0 14px;border:1px solid var(--line);border-radius:999px;cursor:pointer;background:var(--bg)}
-.seg input:checked+span{background:var(--plum);color:var(--bg);border-color:var(--plum)}
-.seg input:focus-visible+span{outline:3px solid var(--lila);outline-offset:2px}
 input[type=range]{width:100%;accent-color:#4E3D80;min-height:44px;margin:0}
 .ends{display:flex;justify-content:space-between;font-size:14px;color:var(--mut);margin-top:-6px}
 select,input[type=text]{width:100%;min-height:44px;font:16px Inter,Arial,sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:0 12px}
@@ -157,3 +151,13 @@ figcaption{font-size:14px;color:var(--mut);margin-top:6px}
 /* ===== Fußzeile ===== */
 footer{border-top:1px solid var(--line);padding:22px max(5vw,16px);display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-between;color:var(--mut);font-size:14px}
 footer b{font:400 20px/1 'Bebas Neue',Impact,sans-serif;letter-spacing:.3em;color:var(--lila)}
+/* Legende: belegte und freie Parzellen */
+.lg{display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:6px;font-size:14px}
+.lg span{display:inline-flex;align-items:center;gap:7px}
+.lg i{width:16px;height:16px;flex:none;border:1.5px solid var(--lila);background:var(--k-frei);display:grid;place-items:center;font:600 13px/1 Inter,Arial,sans-serif;color:var(--plum)}
+.lg i.b{border:0;background:conic-gradient(#ffcb00 25%,#4b35ff 0 50%,#ff2f6d 0 75%,#dd8ce8 0)}
+/* feste Standortangaben je Parzelle */
+.ort{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0}
+.ort div{background:var(--fl,var(--k-frei));border-radius:10px;padding:10px 12px}
+.ort dt{font-size:13px;color:var(--mut)}
+.ort dd{margin:0;font-weight:600}

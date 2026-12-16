@@ -20,14 +20,14 @@ function gartenBild(key,cells,m,bee){
   if(bildCache.size>3000)bildCache.clear();
   bildCache.set(k,b);return b;
 }
-// Garten einer Zelle: gepflanzt, sonst Beispielgarten
-function zellGarten(F,i,j,c){const id=parzId(F.ci*8+i,F.ri*8+j),g=planted[id];return g?{key:id+g.t,cells:g.cells}:beispiel(F.ci*8+i,F.ri*8+j,c)}
-// Eine Farbe für das ganze Feld: alle Pflanzfelder seiner Parzellen zusammengezählt
+// Garten einer Zelle: gepflanzt, sonst aus dem Szenario, null = frei
+function zellGarten(F,i,j,c){const id=parzId(F.ci*8+i,F.ri*8+j),g=planted[id];return g?{key:id+g.t,cells:g.cells}:simBelegt(F.ci*8+i,F.ri*8+j)?beispiel(F.ci*8+i,F.ri*8+j,c):null}
+// Eine Farbe für das ganze Feld: alle Pflanzfelder seiner belegten Parzellen zusammengezählt (mindestens eine ist immer belegt)
 const feldCache=new Map();let feldStand='';
 function feldFarbe(F,m,bee){
   const st=Object.values(planted).map(g=>g.p+g.t).join();if(st!==feldStand){feldStand=st;feldCache.clear()}
   const k=F.ci+','+F.ri;let z=feldCache.get(k);
-  if(!z){z={};for(const[i,j,c]of F.z){const t=zellGarten(F,i,j,c);for(const p of t.cells)z[p]=(z[p]||0)+1}feldCache.set(k,z)}
+  if(!z){z={};for(const[i,j,c]of F.z){const t=zellGarten(F,i,j,c);if(t)for(const p of t.cells)z[p]=(z[p]||0)+1}feldCache.set(k,z)}
   return cellCol(dominant(z,m),m,bee);
 }
 
@@ -83,11 +83,14 @@ function karte(cv,o){
         const X=fx+i*z,Y=fy+j*z;
         if(X>w||Y>h||X+z<0||Y+z<0)continue;
         const a=X+k,b=Y+k;
-        if(voll){const t=zellGarten(F,i,j,c),q=gartenBild(t.key,t.cells,m,bee);
+        const t=voll?zellGarten(F,i,j,c):null;
+        if(t){const q=gartenBild(t.key,t.cells,m,bee);
           if(g>=15){x.drawImage(q.cv,a,b,g,g);if(g>=48){x.strokeStyle='rgba(31,26,46,.18)';x.lineWidth=1;x.beginPath();for(let e=0;e<=8;e++){const s=g*e/8;x.moveTo(a+s,b);x.lineTo(a+s,b+g);x.moveTo(a,b+s);x.lineTo(a+g,b+s)}x.stroke()}} // Stufe 3
           else{x.fillStyle=q.c;x.fillRect(a,b,g,g)} // Stufe 2
           x.strokeStyle='rgba(31,26,46,.22)';x.lineWidth=.75;x.strokeRect(a,b,g,g)}
-        else{x.fillStyle=f['--k-frei'];x.fillRect(a,b,g,g);if(g>=9){x.strokeStyle=f['--lila'];x.lineWidth=1;x.strokeRect(a+.5,b+.5,g-1,g-1)}}
+        else{ // frei: helle Fläche mit lila Rand, nah dran mit einem Plus
+          const l=Math.max(1,Math.min(2.5,g*.07));x.fillStyle=f['--k-frei'];x.fillRect(a,b,g,g);x.strokeStyle=f['--lila'];x.lineWidth=l;x.strokeRect(a+l/2,b+l/2,g-l,g-l);
+          if(g>=12){const e=g*.2,X0=a+g/2,Y0=b+g/2;x.strokeStyle=f['--plum'];x.lineWidth=Math.max(1.2,g*.06);x.beginPath();x.moveTo(X0-e,Y0);x.lineTo(X0+e,Y0);x.moveTo(X0,Y0-e);x.lineTo(X0,Y0+e);x.stroke()}}
       }
     }
     // Grenze des Fliegerhorsts (OpenStreetMap), gestrichelt mit heller Kontur

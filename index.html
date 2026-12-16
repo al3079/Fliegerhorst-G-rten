@@ -42,30 +42,20 @@
 <section id="v-planen" class="view" aria-labelledby="t-planen">
 <div class="band"><div class="wrap">
   <h2 id="t-planen">Garten erstellen</h2>
-  <p class="mut">Wähle eine Parzelle, stelle den Standort ein und lass den Algorithmus einen Pflanzplan erzeugen. Danach kannst du selbst weitermalen und den Garten pflanzen.</p>
+  <p class="mut">Wähle eine freie Parzelle und lass den Algorithmus einen Pflanzplan erzeugen, der zu Licht und Boden dort passt. Danach kannst du selbst weitermalen und den Garten pflanzen.</p>
   <div class="planer">
     <div class="ctl">
       <div>
         <h3>Parzelle</h3>
         <div class="kbox"><canvas id="miniMap" role="application" aria-label="Karte zur Auswahl der Parzelle"></canvas></div>
-        <p class="small mut" style="margin:6px 0 0">Karte ziehen und zoomen, dann eine Parzelle antippen. © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a></p>
+        <p class="small mut" style="margin:6px 0 0">Karte ziehen und zoomen, dann eine freie Parzelle antippen. © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a></p>
+        <div class="lg"><span><i class="b"></i>belegt</span><span><i>+</i>frei</span></div>
         <div class="parcelinfo" id="parcelInfo"></div>
+        <p class="small" id="pMsg" role="status"></p>
       </div>
       <div>
-        <label class="t" id="l-sun">Licht</label>
-        <div class="seg" role="radiogroup" aria-labelledby="l-sun">
-          <label><input type="radio" name="sun" id="sun-S" value="S"><span>Sonnig</span></label>
-          <label><input type="radio" name="sun" id="sun-H" value="H"><span>Halbschattig</span></label>
-          <label><input type="radio" name="sun" id="sun-T" value="T"><span>Schattig</span></label>
-        </div>
-      </div>
-      <div>
-        <label class="t" id="l-soil">Boden</label>
-        <div class="seg" role="radiogroup" aria-labelledby="l-soil">
-          <label><input type="radio" name="soil" id="soil-s" value="s"><span>Sandig &amp; mager</span></label>
-          <label><input type="radio" name="soil" id="soil-l" value="l"><span>Lehmig</span></label>
-          <label><input type="radio" name="soil" id="soil-f" value="f"><span>Feucht</span></label>
-        </div>
+        <dl class="ort"><div><dt>Licht</dt><dd id="ortLicht"></dd></div><div><dt>Boden</dt><dd id="ortBoden"></dd></div></dl>
+        <p class="small mut" style="margin:6px 0 0">Durch die Lage der Parzelle vorgegeben, nach amtlichen Daten. <a href="#projekt">Quellen</a></p>
       </div>
       <div>
         <label class="t" for="arten">Artenzahl: <span id="artenOut">8</span></label>
@@ -137,18 +127,19 @@
 <section id="v-gesamtbild" class="view" aria-labelledby="t-ges">
 <div class="band"><div class="wrap">
   <h2 id="t-ges">Das Gesamtbild</h2>
-  <p class="mut">So könnte der ganze Fliegerhorst aussehen, wenn jede freie Parzelle bepflanzt ist. Die Beispielgärten hat der Algorithmus erzeugt, gepflanzte Gärten ersetzen sie. Jedes Feld hat die Farbe der Pflanze, die dort in diesem Monat am häufigsten blüht. Zoome hinein bis zum einzelnen Pflanzplan.</p>
+  <p class="mut">Ein Szenario: So könnte der Fliegerhorst aussehen, wenn schon viele Menschen mitgemacht haben. Belegte Parzellen sind bunt, freie hell mit Plus. Die belegten Gärten und ihre Namen sind erfunden, dein eigener kommt dazu. Jedes große Feld hat die Farbe der Pflanze, die dort in diesem Monat am häufigsten blüht. Zoome hinein bis zum einzelnen Pflanzplan.</p>
   <div class="gfigs" id="gFigs"></div>
   <div class="bar" style="margin-bottom:12px">
     <div class="bar month"><label for="gMon" class="small mut">Monat</label><input type="range" id="gMon" min="1" max="12" value="6"><output id="gMonOut" for="gMon">Juni</output></div>
     <button class="btn alt" type="button" id="play" aria-pressed="false">Jahr abspielen</button>
     <label class="tog"><input type="checkbox" id="gBee"> Bienenblick</label>
-    <label class="tog"><input type="checkbox" id="gNur"> Nur gepflanzte</label>
+    <label class="tog"><input type="checkbox" id="gNur"> Ohne Szenario</label>
   </div>
   <div class="ges">
     <div>
-      <div class="kbox"><canvas id="bigMap" role="application" aria-label="Der Fliegerhorst von oben mit allen Gärten"></canvas></div>
-      <p class="small mut" style="margin-top:8px">Gesperrt sind Gebäude, Wohngebiete, Wald, Wasser, Straßen, Solarparks und die Schutzgebiete. Licht und Boden je Parzelle sind Entwurfsannahmen. Kartendaten © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap-Mitwirkende</a>.</p>
+      <div class="kbox"><canvas id="bigMap" role="application" aria-label="Der Fliegerhorst von oben mit belegten und freien Parzellen"></canvas></div>
+      <div class="lg"><span><i class="b"></i>belegt</span><span><i>+</i>frei</span></div>
+      <p class="small mut" style="margin-top:8px">Gesperrt sind Gebäude, Wohngebiete, Wald, Wasser, Straßen, Solarparks und die Schutzgebiete. Licht berechnet aus Höhendaten © GeoBasis-DE/LGLN 2026 (<a href="https://creativecommons.org/licenses/by/4.0/deed.de">CC BY 4.0</a>, verändert), Boden nach BK50, © LBEG, Hannover. Kartendaten © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap-Mitwirkende</a>.</p>
       <p id="status" class="mut"></p>
     </div>
     <aside class="info" id="info" aria-live="polite"></aside>
@@ -209,6 +200,8 @@
     <li><a href="https://www.nlwkn.niedersachsen.de/naturschutzgebiete/naturschutzgebiet-alexanderheide-127104.html">NLWKN: Naturschutzgebiet „Alexanderheide“</a> (Boden, Lebensräume, Arten)</li>
     <li><a href="https://www.oldenburg.de/fliegerhorst">Stadt Oldenburg: Fliegerhorst</a> (Broschüre 2024: Fläche, Geschichte, frühere Namen)</li>
     <li><a href="https://www.openstreetmap.org/copyright">OpenStreetMap-Mitwirkende</a> (Kartendaten des Lageplans, Lizenz ODbL)</li>
+    <li><a href="https://nibis.lbeg.de/cardomap3/">NIBIS® Kartenserver</a> (2026): Bodenkarte von Niedersachsen 1 : 50 000 (BK50). © Landesamt für Bergbau, Energie und Geologie (LBEG), Hannover. Die Bodentypen sind den Bodenarten des Planers zugeordnet: Podsole und Plaggenesch als sandig und mager, Gleye als feucht. Lehm liegt laut Karte nur im Untergrund. Der Maßstab ist grob, und Bauarbeiten können den Boden verändert haben.</li>
+    <li>Digitales Oberflächen- und Geländemodell <a href="https://dom.stac.lgln.niedersachsen.de/">DOM1</a> und <a href="https://dgm.stac.lgln.niedersachsen.de/">DGM1</a>, Befliegung April 2021. © GeoBasis-DE/LGLN 2026, <a href="https://creativecommons.org/licenses/by/4.0/deed.de">CC BY 4.0</a>, Daten verändert. Daraus sind die möglichen Sonnenstunden jeder Parzelle berechnet, gemittelt von Mitte April bis Mitte September: ab 6 Stunden sonnig, 3 bis 6 halbschattig, darunter schattig.</li>
     <li><a href="https://dorfbienen.biozentrum.uni-wuerzburg.de/App_Themes/assets/files/Spezialisten_f%C3%B6rdern.pdf">Uni Würzburg: Spezialisten fördern</a> und <a href="https://www.wildbienen.info/downloads/Stauden-fuer-Wildbienen-2025-8.pdf">wildbienen.info: Stauden für Wildbienen</a> (spezialisierte Wildbienen, nach Westrich)</li>
   </ul>
   <p class="small mut">Studentischer Entwurf im Kurs New Natures · Stegreif Entwurf III. Inspiriert von Pollinator Pathmaker; kein Projekt von Alexandra Daisy Ginsberg oder der Stadt Oldenburg. Pflanzen-, Standort- und Bestäuberdaten sind für den Prototyp vereinfacht.</p>
