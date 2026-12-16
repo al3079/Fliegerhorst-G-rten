@@ -63,6 +63,8 @@ function karte(cv,o){
     x.strokeStyle=f['--k-bahn'];x.lineWidth=14;x.stroke(lpPfad('rollbahn'));x.lineWidth=44;x.stroke(lpPfad('landebahn'));
     x.strokeStyle=f['--k-weg'];x.lineWidth=4;x.setLineDash([50,40]);x.stroke(lpPfad('landebahn'));x.setLineDash([]);
     x.fillStyle=f['--k-haus'];x.fill(lpPfad('haus'));
+    // Schleier über allem außerhalb der Grenze, damit das Gelände hervortritt
+    const au=new Path2D();au.rect(-9000,-9000,24000,24000);au.addPath(lpPfad('grenze'));x.globalAlpha=.65;x.fillStyle=f['--bg'];x.fill(au,'evenodd');x.globalAlpha=1;
     x.setTransform(d,0,0,d,0,0);
     // Parzellen
     const z=S*k,g=4*k,[L,O]=welt(0,0),[Re,U]=welt(w,h),einzeln=z>=7;
