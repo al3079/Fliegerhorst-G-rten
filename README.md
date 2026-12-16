@@ -39,3 +39,6 @@ Anleitung: https://code.claude.com/docs/en/quickstart
 - Die Standortzonen auf Areal D sind Entwurfsannahmen, die Pflanzen- und Bestäuberdaten sind vereinfacht.
 - Studentischer Entwurf im Kurs New Natures · Stegreif Entwurf III – kein Projekt von Alexandra Daisy Ginsberg
   oder der Stadt Oldenburg.
+
+## Copyright
+© 2026 Alison Hausfeld. Alle Rechte vorbehalten.
