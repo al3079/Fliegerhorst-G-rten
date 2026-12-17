@@ -25,6 +25,11 @@ function choose(cand,o,R){
   const add=p=>{sel.push(p);forms.add(p.t);for(let g=0;g<GR.length;g++)for(let m=p.b0;m<=p.b1;m++)cov[g][m-1]+=p.p[g]};
   if(o.fav&&fl.includes(K[o.fav]))add(K[o.fav]);
   const want=Math.min(o.arten,fl.length);
+  // Vielfalt zwischen den Gärten: Jeder Garten hat eigene Vorlieben (Faktor 0,5–1,5 je Art, fest für diesen Garten),
+  // und von den Fliegerhorst-Arten, die hier voll passen, werden zwei zufällig als „Ortsarten“ bevorzugt.
+  // So kommen nicht in jeden Garten dieselben Arten, und alle Fliegerhorst-Arten tauchen im Gesamtbild auf.
+  const vor={};for(const p of fl)vor[p.k]=.5+R();
+  const orte=fl.filter(p=>p.lok&&!cand.relaxed.has(p.k)).map(p=>[p,R()]).sort((a,b)=>a[1]-b[1]).slice(0,2).map(x=>x[0]);
   while(sel.length<want){
     let best=null,bv=-1e9;
     for(const p of fl){
@@ -33,9 +38,9 @@ function choose(cand,o,R){
       // Anlage: klar bevorzugt Generalisten (viele Bestäubergruppen), komplex Spezialistinnen und Blüten für wenige Gruppen
       const k=o.komplex===undefined?.5:o.komplex,breit=p.p.filter(v=>v>=2).length;g0+=(1-k)*.4*breit+(breit<=2?k*.9:0);
       if(p.sp)g0+=.2+2.5*k;if(!forms.has(p.t))g0+=.35;if(p.w&&!sel.some(q=>q.w))g0+=.3;if(p.fr&&!sel.some(q=>q.fr))g0+=.7; // Winter: Samenstände und Früchte
-      g0+=p.nat?.15:-.35;if(p.lok)g0+=sel.filter(q=>q.lok).length<2?2.5:.6;if(p.sand)g0+=.3; // Alexanderheide-Arten: mindestens zwei, wo sie wachsen können; typische Sandmagerrasen-Arten leicht bevorzugt
+      g0+=p.nat?.15:-.35;if(p.lok)g0+=orte.includes(p)?2.5:.4;if(p.sand)g0+=.3; // Fliegerhorst-Arten: die beiden Ortsarten stark, die übrigen leicht bevorzugt; typische Sandmagerrasen-Arten leicht bevorzugt
       if(cand.relaxed.has(p.k))g0-=.6;if(pmOrt(o).includes(p.k))g0+=.8; // Vorbild schlägt Pathmaker an diesem Standorttyp vor
-      g0*=1+(R()-.5)*.4;
+      g0*=vor[p.k]*(1+(R()-.5)*.2);
       if(g0>bv){bv=g0;best=p}
     }
     add(best);
