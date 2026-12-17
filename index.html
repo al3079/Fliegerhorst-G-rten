@@ -17,6 +17,7 @@
   <nav aria-label="Hauptnavigation">
     <a href="#planen">Garten erstellen</a>
     <a href="#gesamtbild">Gesamtbild</a>
+    <a href="#rangliste">Rangliste</a>
     <a href="#pflanzen">Pflanzen &amp; Bestäuber</a>
     <a href="#projekt">Projekt</a>
   </nav>
@@ -26,6 +27,8 @@
 <!-- ============ START ============ -->
 <section id="v-start" class="view on" aria-labelledby="t-start">
   <div class="hero">
+    <svg class="bienenspur" id="bSpur" aria-hidden="true"><path id="bSpurP"/></svg>
+    <svg class="biene" id="biene" viewBox="-20 -20 40 40" aria-hidden="true"><g class="fl"><ellipse class="f1" cx="-3" cy="-8" rx="6" ry="9" transform="rotate(-25 -3 -2)"/><ellipse class="f2" cx="-3" cy="8" rx="6" ry="9" transform="rotate(25 -3 2)"/></g><ellipse cx="0" cy="0" rx="11" ry="7" fill="#f2b632"/><path d="M-4 -6.6v13.2M2 -6.9v13.8" stroke="#2b2433" stroke-width="2.6"/><path d="M-11 0l-4 0" stroke="#2b2433" stroke-width="1.6" stroke-linecap="round"/><circle cx="10" cy="0" r="4.6" fill="#2b2433"/><path d="M13 -2q4 -4 6 -3M13 2q4 4 6 3" stroke="#2b2433" stroke-width="1" fill="none" stroke-linecap="round"/></svg>
     <canvas id="startMap" role="application" aria-label="Lageplan des ehemaligen Fliegerhorsts Oldenburg mit Parzellenraster. Mit Pfeiltasten verschieben, mit Plus und Minus zoomen, mit Enter die Parzelle in der Mitte wählen."></canvas>
     <div class="lp-fuss"><span>N ↑</span><span><i id="mst"></i><span id="mstT"></span></span><span>© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a></span></div>
     <div class="herotext">
@@ -33,6 +36,7 @@
       <p class="claim">Erstelle deinen eigenen Garten und werde Teil eines Kunstwerks.</p>
       <p>Auf dem ehemaligen Fliegerhorst wächst ein Garten aus vielen Gärten. Du gestaltest eine Parzelle, ein Algorithmus wählt die Pflanzen: nicht nach unserem Geschmack, sondern für Wildbienen, Hummeln, Schmetterlinge und Schwebfliegen.</p>
       <p class="wahl" id="startWahl" role="status"></p>
+      <div class="podest" id="podest" role="group" aria-label="Die empathischsten Gärten"></div>
       <a class="btn" id="startBtn" href="#planen">Garten erstellen</a>
     </div>
   </div>
@@ -61,6 +65,7 @@
       <div class="werkzeuge">
         <h3>Empathie-Werkzeuge</h3>
         <div class="emprow"><div class="empbig" id="skala" aria-live="polite"></div><button type="button" class="hilfe" aria-expanded="false" aria-controls="h-emp" aria-label="Wie der Empathie-Wert entsteht">?</button></div>
+        <p class="rangz" id="planRang" aria-live="polite"></p>
         <div class="blase" id="h-emp" hidden>
           <p style="margin:0 0 6px"><b>So entsteht der Empathie-Wert.</b> Er zeigt, wie viele verschiedene Bestäuber dein Garten versorgt, besonders die, die es schwer haben. Auch selbst gemalte Felder verändern ihn. So setzt er sich gerade zusammen:</p>
           <div class="teile" id="teile"></div>
@@ -107,7 +112,7 @@
       </div>
       <div class="bar">
         <div class="tabs" role="group" aria-label="Ansicht"><button type="button" id="tabScene" aria-pressed="true">Gartenansicht</button><button type="button" id="tabPlan" aria-pressed="false">Pflanzplan</button></div>
-        <label class="tog"><input type="checkbox" id="bee"> Bienenblick</label>
+        <div class="tabs" role="group" aria-label="Blick"><button type="button" id="blickImker" aria-pressed="true">Imkerblick</button><button type="button" id="blickBiene" aria-pressed="false">Bienenblick</button></div><input type="checkbox" id="bee" hidden>
         <label class="tog"><input type="checkbox" id="showPaths" checked> Flugbahnen</label>
       </div>
       <div class="bar month" id="monBar"><label for="mon" class="small mut">Monat</label><input type="range" id="mon" min="1" max="12" value="6"><output id="monOut" for="mon">Juni</output></div>
@@ -152,7 +157,7 @@
 <section id="v-gesamtbild" class="view" aria-labelledby="t-ges">
 <div class="band"><div class="wrap">
   <h2 id="t-ges">Das Gesamtbild</h2>
-  <p class="mut">Ein Szenario: So könnte der Fliegerhorst aussehen, wenn schon viele Menschen mitgemacht haben. Belegte Parzellen sind bunt, freie hell mit Plus. Die belegten Gärten und ihre Namen sind erfunden, dein eigener kommt dazu. Jedes große Feld hat die Farbe der Pflanze, die dort in diesem Monat am häufigsten blüht. Zoome hinein bis zum einzelnen Pflanzplan.</p>
+  <p class="mut">Ein Szenario: So könnte der Fliegerhorst aussehen, wenn schon viele Menschen mitgemacht haben. Belegte Parzellen sind bunt, freie hell mit Plus. Die belegten Gärten und ihre Namen sind erfunden, dein eigener kommt dazu. Jedes große Feld hat die Farbe der Pflanze, die dort in diesem Monat am häufigsten blüht. Zoome mit + und − oder dem Mausrad hinein bis zum einzelnen Pflanzplan. Tippst du einen Garten an, siehst du ihn in 3D, mit seinem Empathie-Wert und als PDF zum Herunterladen.</p>
   <div class="gfigs" id="gFigs"></div>
   <div class="bar" style="margin-bottom:12px">
     <div class="bar month"><label for="gMon" class="small mut">Monat</label><input type="range" id="gMon" min="1" max="12" value="6"><output id="gMonOut" for="gMon">Juni</output></div>
@@ -166,7 +171,8 @@
       <p class="small mut" style="margin-top:8px">Gesperrt sind Gebäude, Wohngebiete, Wald, Wasser, Straßen, Solarparks und die Schutzgebiete. Licht berechnet aus Höhendaten © GeoBasis-DE/LGLN 2026 (<a href="https://creativecommons.org/licenses/by/4.0/deed.de">CC BY 4.0</a>, verändert), Boden nach BK50, © LBEG, Hannover. Kartendaten © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap-Mitwirkende</a>.</p>
       <p id="status" class="mut"></p>
     </div>
-    <aside class="info" id="info" aria-live="polite"></aside>
+    <div><div class="podest gpod" id="gPodest" role="group" aria-label="Die empathischsten Gärten"></div>
+    <aside class="info" id="info" aria-live="polite"></aside></div>
   </div>
 </div></div>
 </section>
@@ -190,6 +196,20 @@
 </section>
 
 <!-- ============ PROJEKT ============ -->
+<section id="v-rangliste" class="view" aria-labelledby="t-rang">
+<div class="band"><div class="wrap">
+  <h2 id="t-rang">Rangliste</h2>
+  <p class="mut">Wer zeigt am meisten Empathie? Alle Gärten auf dem Fliegerhorst, geordnet nach ihrem Empathie-Wert. Je mehr Bestäuber ein Garten übers Jahr versorgt, desto weiter oben steht er. Gleicher Wert heißt gleicher Platz. Tippe einen Garten an, um ihn im Gesamtbild in 3D zu sehen und als PDF herunterzuladen.</p>
+  <p class="small mut">Die meisten Gärten gehören zum Szenario: Gärten und Namen sind erfunden. Auf dieser Website gepflanzte Gärten sind markiert.</p>
+  <div class="rbar">
+    <label class="rsuch"><span class="vh">Suchen</span><input type="search" id="rSuche" placeholder="Garten, Name oder Parzelle suchen" autocomplete="off"></label>
+    <label class="tog"><input type="checkbox" id="rEcht"> Nur gepflanzte Gärten</label>
+    <span class="small mut" id="rAnz" role="status"></span>
+  </div>
+  <ol class="rliste" id="rListe"></ol>
+  <button class="btn alt" type="button" id="rMehr">Weitere 50 zeigen</button>
+</div></div>
+</section>
 <section id="v-projekt" class="view" aria-labelledby="t-proj">
 <div class="band"><div class="wrap">
   <h2 id="t-proj">Ein Garten aus vielen Gärten</h2>

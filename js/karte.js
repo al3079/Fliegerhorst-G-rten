@@ -36,7 +36,7 @@ function karte(cv,o){
   const maxK=24,px=(X,Y)=>[(X-T.cx)*T.k+T.w/2,(Y-T.cy)*T.k+T.h/2],welt=(x,y)=>[(x-T.w/2)/T.k+T.cx,(y-T.h/2)/T.k+T.cy];
   // ganzes Gelände in den freien Bereich der Fläche einpassen (o.rand: verdeckte Ränder in Pixeln)
   const ziel=()=>{const r=(o.rand&&o.rand(T.w,T.h))||{l:10,r:10,o:10,u:10},[x0,y0,x1,y1]=RA.box;const k=Math.min((T.w-r.l-r.r)/(x1-x0),(T.h-r.o-r.u)/(y1-y0));return{k,cx:(x0+x1)/2-(r.l-r.r)/2/k,cy:(y0+y1)/2-(r.o-r.u)/2/k}};
-  const klemm=()=>{const z=ziel();T.k=Math.max(z.k*.9,Math.min(maxK,T.k));T.cx=Math.max(RA.box[0]-900,Math.min(RA.box[2]+300,T.cx));T.cy=Math.max(RA.box[1]-100,Math.min(RA.box[3]+100,T.cy))};
+  const klemm=()=>{const z=ziel();T.k=Math.max(z.k*.55,Math.min(maxK,T.k));T.cx=Math.max(RA.box[0]-900,Math.min(RA.box[2]+300,T.cx));T.cy=Math.max(RA.box[1]-100,Math.min(RA.box[3]+100,T.cy))};
   function ganz(sanft){const z=ziel();sanft?fahr(z):(Object.assign(T,z),soon());T.ganz=true}
   function zu(id,k,sanft){const p=parz(id);if(!p)return;const z={cx:p.x,cy:p.y,k:k||T.k};if(sanft)fahr(z);else{Object.assign(T,z);T.init=true;T.ganz=false;soon()}}
   function fahr(z){T.ganz=false;
@@ -136,5 +136,7 @@ function karte(cv,o){
   b.innerHTML='<button type="button" aria-label="Vergrößern">+</button><button type="button" aria-label="Verkleinern">−</button><button type="button" class="ganz" aria-label="Ganzen Fliegerhorst zeigen">⤢</button>';
   cv.after(b);const[p1,p2,p3]=b.children;p1.onclick=()=>zoom(2);p2.onclick=()=>zoom(.5);p3.onclick=()=>ganz(true);
   cv.tabIndex=0;cv.style.touchAction='none';cv.style.cursor='grab';
-  return{draw,ganz,zu,zoom};
+  // nah: wie weit über die Gesamtansicht hinaus gezoomt ist (1 = ganzes Gelände)
+  const nah=()=>T.k/ziel().k;
+  return{draw,ganz,zu,zoom,nah};
 }

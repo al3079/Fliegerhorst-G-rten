@@ -124,7 +124,7 @@ const dens=p=>p.t==='gras'?7:p.h<=30?9:p.h<=80?6:4;
 const VORL={};
 function vorlage(o,v){
   const key='ex'+ortKey(o)+'-'+v;if(VORL[key])return VORL[key];
-  const R=rng(hash(key)),g={sun:o.sun,tex:o.tex,ph:o.ph,fe:o.fe,wind:o.wind,arten:4+Math.floor(R()*7),komplex:R(),muster:R(),pfade:Math.floor(R()*3),fav:''};
+  const R=rng(hash(key)),g={sun:o.sun,tex:o.tex,ph:o.ph,fe:o.fe,wind:o.wind,arten:4+Math.floor(R()*7),komplex:R(),muster:R(),pfade:Math.max(1,Math.floor(R()*3)),fav:''};
   const l=candidates(g,99).list.filter(p=>p.t!=='gras');g.fav=l[(v*7+3)%l.length].k;g.dom=v%7===0?'gras':g.fav; // eine Art prägt den Garten
   return VORL[key]={...generate(g,hash('g'+key)),key,ex:1,name:'Beispielgarten',sun:o.sun,soil:o.soil};
 }

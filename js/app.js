@@ -26,7 +26,7 @@ function favOptions(){
   $('#fav').innerHTML='<option value="">Keine – der Algorithmus entscheidet</option>'+c.map(p=>`<option value="${p.k}"${p.k===st.fav?' selected':''}>${esc(p.n)}</option>`).join('');
 }
 // Regler → Anordnung: komplex und Flugrouten machen das Muster kleinteiliger, Flugrouten legt bis zu drei Bänder, Terrains große Flächen
-function abgeleitet(){st.muster=Math.min(1,.85*st.komplex+.15*st.routen);st.pfade=Math.round(st.routen*3)}
+function abgeleitet(){st.muster=Math.min(1,.85*st.komplex+.15*st.routen);st.pfade=Math.max(1,Math.round(st.routen*3))} // mindestens eine Flugbahn, auch ganz bei Terrains
 function regen(){abgeleitet();
   abgeleitet();cur=generate(st,hash(st.p+'|'+st.seed+'|'+ortKey(st)+st.aus.join('')+st.arten+'|'+Math.round(st.komplex*100)+'|'+Math.round(st.routen*100)+'|'+st.fav));basis={st:{arten:st.arten,komplex:st.komplex,routen:st.routen},m:messe(cur.cells)};
   hist=[];$('#undo').disabled=true;brush=null;
@@ -73,6 +73,7 @@ function renderStats(){
   const s=stats(cur.cells,st);
   const d=lastEmp===null||lastEmp===s.emp?'':(s.emp>lastEmp?'+':'−')+Math.abs(s.emp-lastEmp);lastEmp=s.emp;
   $('#skala').innerHTML=`<b>${s.emp}</b><span class="empr"><span class="small mut">Empathie-Wert von 100</span><span class="skbar"><i style="width:${s.emp}%"></i></span></span><span class="delta${d?' zeig':''}" key="${Date.now()}">${d}</span>`;
+  {const r=platzFuer(s.emp,st.p);$('#planRang').innerHTML=`Damit wärst du auf <b>Platz ${r.platz.toLocaleString('de-DE')}</b> von ${r.von.toLocaleString('de-DE')} in der <a href="#rangliste">Rangliste</a>.`}
   $('#teile').innerHTML=s.teile.map(t=>`<div><span>${t[0]}</span><span class="skbar"><i style="width:${Math.round(t[1]*100)}%"></i></span><span class="mut">${Math.round(t[1]*t[2])}/${t[2]}</span></div>`).join('');
   $('#kalLeg').innerHTML=STUFE_N.map((n,i)=>`<span><i style="background:${i?'var(--plum)':''};opacity:${STUFE_A[i]}"></i>${n}</span>`).join('');
   $('#kal').innerHTML='<span></span>'+MON.map(m=>`<span class="m">${m[0]}</span>`).join('')+GR.map((g,i)=>`<span>${g.n}</span>`+s.cov[i].map((v,m)=>`<i style="background:${v>0?'var(--plum)':''};opacity:${STUFE_A[stufe(v)]}" title="${g.n} im ${MONL[m]}: ${STUFE_N[stufe(v)]}"></i>`).join('')).join('');
@@ -82,9 +83,10 @@ function renderStats(){
 // PDF zum Herunterladen: Druckansicht mit Pflanzplan, Gartenansicht, Pflanzliste, Bestäuber-Kalender und den Insektenarten im Detail.
 // Der Browser speichert sie über „Als PDF speichern“ im Druckdialog; so braucht die Seite keine Zusatzbibliothek.
 function bildVon(zeichne,w,h){const cv=document.createElement('canvas');cv.style.cssText=`position:fixed;left:-99999px;top:0;width:${w}px;height:${h}px`;document.body.appendChild(cv);zeichne(cv);const u=cv.toDataURL('image/png');cv.remove();return u}
-function pdfErstellen(){
-  const s=stats(cur.cells,st),pc=parz(st.p),name=$('#gName').value.trim()||'Garten '+st.p,von=$('#gBy').value.trim(),o={m:+$('#mon').value,bee:false,paths:true,pathList:cur.paths,hl:-1,soil:st.soil};
-  const plan=bildVon(cv=>drawPlan(cv,cur.cells,o),900,900),szene=bildVon(cv=>drawScene(cv,cur.cells,{...o,m:7,cam:CAM0}),1400,788);
+// d = {cells, paths, name, von, id, ort}: der eigene Garten im Planer oder ein Garten aus dem Gesamtbild
+function pdfErstellen(d){
+  const pc=parz(d.id),s=stats(d.cells,d.ort||pc),name=d.name||'Garten '+d.id,von=d.von||'',o={m:7,bee:false,paths:true,pathList:d.paths||[],hl:-1,soil:pc.soil};
+  const plan=bildVon(cv=>drawPlan(cv,d.cells,o),900,900),szene=bildVon(cv=>drawScene(cv,d.cells,{...o,cam:CAM0}),1400,788);
   const mon=MON.map(m=>`<th>${m[0]}</th>`).join(''),zelle=(c,a)=>`<td style="background:${c};opacity:${a}"></td>`;
   const kal=GR.map((g,i)=>`<tr><th class="l">${g.n}</th>${s.cov[i].map(v=>v>0?zelle('#4E3D80',STUFE_A[stufe(v)]):'<td></td>').join('')}</tr>`).join('');
   const liste=s.sp.slice().sort((a,b)=>s.cnt[b.k]-s.cnt[a.k]).map(p=>`<tr><td><span class="dot" style="background:${p.f}"></span>${esc(p.n)} <i>${esc(p.l)}</i></td><td>${p.nr}</td><td>${s.cnt[p.k]}</td><td>${Math.ceil(s.cnt[p.k]*.25*dens(p))}</td><td>${MON[p.b0-1]}–${MON[p.b1-1]}</td><td>${p.h} cm</td></tr>`).join('');
@@ -97,7 +99,7 @@ function pdfErstellen(){
 @page{size:A4;margin:14mm}*{-webkit-print-color-adjust:exact;print-color-adjust:exact;box-sizing:border-box}
 body{font:10.5pt/1.4 Inter,Arial,sans-serif;color:#2a2340;margin:0}h1{font:400 30pt/1 'Bebas Neue',Impact,sans-serif;color:#4E3D80;margin:0 0 4px}h2{font:400 16pt/1 'Bebas Neue',Impact,sans-serif;color:#4E3D80;margin:18px 0 6px}
 .kopf{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:2px solid #B49CFC;padding-bottom:8px;margin-bottom:10px}.mut{color:#6b6480}
-.bilder{display:grid;grid-template-columns:1fr 1.55fr;gap:10px;align-items:center}.bilder img{width:100%;border-radius:6px;background:#f4f0ff}
+.rahmen{width:150mm;margin:4px auto 6px;padding:9mm;background:#fbf8f1;border:5mm solid #2b2433;box-shadow:inset 0 0 0 .3mm rgba(0,0,0,.1)}.rahmen img{display:block;width:100%}.szene{width:100%;border-radius:6px;background:#f4f0ff}
 table{width:100%;border-collapse:collapse}td,th{padding:3px 5px;text-align:left;vertical-align:middle}.liste td{border-bottom:1px solid #e4def2}
 .kal td,.ins td{border:1px solid #fff;height:14px;background:#efeaf8}.kal th,.ins th{font-size:8pt;color:#6b6480;text-align:center;font-weight:600}.kal th.l,.ins td.l{text-align:left;width:auto}
 .kal td{width:6.5%}.ins td:not(.l):not(.st){width:3.6%}.ins td.l{width:44%}.ins td.st{font-size:8.5pt;font-weight:600;text-align:center;background:none;width:9%}
@@ -105,11 +107,12 @@ table{width:100%;border-collapse:collapse}td,th{padding:3px 5px;text-align:left;
 .dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px}.teile{display:grid;grid-template-columns:repeat(3,1fr);gap:2px 14px;font-size:9pt}
 .seite{break-before:page}footer{margin-top:14px;font-size:8pt;color:#6b6480}
 </style></head><body>
-<div class="kopf"><div><h1>${esc(name)}</h1><div>${von?'von '+esc(von)+' · ':''}Parzelle ${st.p} · ${new Date().toLocaleDateString('de-DE')}</div></div><div style="text-align:right"><b style="font:400 28pt/1 'Bebas Neue',Impact,sans-serif;color:#4E3D80">${s.emp}</b><br><span class="mut">Empathie-Wert von 100</span></div></div>
+<div class="kopf"><div><h1>${esc(name)}</h1><div>${von?'von '+esc(von)+' · ':''}Parzelle ${d.id} · ${new Date().toLocaleDateString('de-DE')}${d.ex?' · Szenario, Garten und Name erfunden':''}</div></div><div style="text-align:right"><b style="font:400 28pt/1 'Bebas Neue',Impact,sans-serif;color:#4E3D80">${s.emp}</b><br><span class="mut">Empathie-Wert von 100</span></div></div>
 <p style="margin:0 0 6px"><b>Standort:</b> ${esc(ort)}</p>
 <div class="teile">${s.teile.map(t=>`<span>${t[0]}: <b>${Math.round(t[1]*t[2])}/${t[2]}</b></span>`).join('')}</div>
-<h2>Pflanzplan und Gartenansicht</h2><div class="bilder"><img src="${plan}" alt="Pflanzplan"><img src="${szene}" alt="Gartenansicht im Juli"></div>
-<p class="mut" style="font-size:9pt">Parzelle 4 × 4 m in 8 × 8 Feldern zu je 50 × 50 cm. Die Zahlen im Plan sind die Nummern der Pflanzliste. Norden ist oben.</p>
+<h2>Pflanzplan</h2><div class="rahmen"><img src="${plan}" alt="Pflanzplan"></div>
+<p class="mut" style="font-size:9pt;text-align:center">Parzelle 4 × 4 m in 8 × 8 Feldern zu je 50 × 50 cm. Die Zahlen im Plan sind die Nummern der Pflanzliste. Norden ist oben.</p>
+<h2 class="seite">Gartenansicht im Juli</h2><img class="szene" src="${szene}" alt="Gartenansicht im Juli">
 <h2>Pflanzliste</h2><table class="liste"><tr><th>Art</th><th>Nr.</th><th>Felder</th><th>Stück ca.</th><th>Blüte</th><th>Höhe</th></tr>${liste}</table>
 <h2>Bestäuber-Kalender</h2><table class="kal"><tr><th></th>${mon}</tr>${kal}</table>
 <div class="seite"></div><h2>Insektenarten</h2>
@@ -118,11 +121,11 @@ table{width:100%;border-collapse:collapse}td,th{padding:3px 5px;text-align:left;
 <footer>Fliegerhorstgärten Oldenburg · Studentischer Entwurf, angelehnt an Pollinator Pathmaker von Alexandra Daisy Ginsberg. Standortdaten: © GeoBasis-DE/LGLN 2026 (CC BY 4.0), BK50 © LBEG Hannover. Pflanzen- und Insektenangaben sind eine vereinfachte Einschätzung nach Literatur, keine Kartierung vor Ort.</footer>
 </body></html>`;
   const f=document.createElement('iframe');f.style.cssText='position:fixed;right:0;bottom:0;width:0;height:0;border:0';f.setAttribute('aria-hidden','true');document.body.appendChild(f);
-  const d=f.contentDocument;d.open();d.write(html);d.close();
+  const doc=f.contentDocument;doc.open();doc.write(html);doc.close();
   const los=()=>{f.contentWindow.focus();f.contentWindow.print();setTimeout(()=>f.remove(),60000)};
-  Promise.all([...d.images].map(i=>i.complete?1:new Promise(r=>{i.onload=i.onerror=r}))).then(()=>setTimeout(los,200));
+  Promise.all([...doc.images].map(i=>i.complete?1:new Promise(r=>{i.onload=i.onerror=r}))).then(()=>setTimeout(los,200));
 }
-$('#pdfBtn').addEventListener('click',pdfErstellen);
+$('#pdfBtn').addEventListener('click',()=>pdfErstellen({cells:cur.cells,paths:cur.paths,name:$('#gName').value.trim(),von:$('#gBy').value.trim(),id:st.p,ort:st}));
 function cellAt(ev){
   const cv=$('#plan'),b=cv.getBoundingClientRect(),w=b.width,pad=Math.max(16,Math.round(w*.055)),s=(w-2*pad)/N;
   const X=Math.floor((ev.clientX-b.left-pad)/s),Y=Math.floor((ev.clientY-b.top-pad)/s);
@@ -200,7 +203,9 @@ function imkerLauf(){if(imkerT||ruhig.matches||view!=='scene'||$('#bee').checked
   $('#szIn').onclick=()=>zoom(1.6);$('#szOut').onclick=()=>zoom(1/1.6);$('#szReset').onclick=()=>{Object.assign(SZ,CAM0);klemm()};
   klemm();}$('#tabScene').addEventListener('click',()=>setView('scene'));
 $('#mon').addEventListener('input',e=>{$('#monOut').textContent=MONL[e.target.value-1];drawStage()});
-$('#bee').addEventListener('change',e=>{$('#beeNote').hidden=!e.target.checked;drawStage()});
+$('#bee').addEventListener('change',e=>{$('#beeNote').hidden=!e.target.checked;$('#blickBiene').setAttribute('aria-pressed',e.target.checked);$('#blickImker').setAttribute('aria-pressed',!e.target.checked);drawStage()});
+// Umschalter Imkerblick (wie Menschen sehen) / Bienenblick (Falschfarben)
+[['#blickImker',false],['#blickBiene',true]].forEach(([s,an])=>$(s).addEventListener('click',()=>{if($('#bee').checked===an)return;$('#bee').checked=an;$('#bee').dispatchEvent(new Event('change'))}));
 $('#showPaths').addEventListener('change',drawStage);
 function pickParcel(id){const pc=parz(id);if(!pc)return;if(!istFrei(id)){const g=gardenAt(id,true);$('#pMsg').textContent=`Parzelle ${id} ist schon belegt („${g.name}“${g.by?' von '+g.by:''}${g.ex?', erfunden':''}). Wähle eine freie.`;return}st.p=id;ortSetzen(pc);st.aus=[];syncInputs();favOptions();$('#msg').textContent=$('#pMsg').textContent='';regen()}
 function saveLocal(doc){try{const o=loadOwn();o[doc.p]=doc;localStorage.setItem(LS,JSON.stringify(o))}catch(e){}planted[doc.p]=clean(doc)}
@@ -220,7 +225,7 @@ $('#plantForm').addEventListener('submit',async ev=>{
 // ---------- Gesamtbild ----------
 let gSel=null,playT=null;
 const gVoll=()=>true; // das Szenario ist im Gesamtbild immer zu sehen
-const kBig=karte($('#bigMap'),{rad:false,m:()=>+$('#gMon').value,bee:()=>$('#gBee').checked,bild:gVoll,sel:()=>gSel,wahl:id=>{gSel=id;renderGes()}});
+const kBig=karte($('#bigMap'),{rad:true,m:()=>+$('#gMon').value,bee:()=>$('#gBee').checked,bild:gVoll,sel:()=>gSel,wahl:id=>{gSel=id;renderGes()}});
 let bluehRaster=null; // wie oft jede Vorlage im Gesamtbild vorkommt
 function bluehAnteil(m){
   if(!bluehRaster){bluehRaster=new Map();for(const f of RA.felder)for(const[i,j,c]of f.z){if(!simBelegt(f.ci*8+i,f.ri*8+j))continue;const t=beispiel(f.ci*8+i,f.ri*8+j);bluehRaster.set(t,(bluehRaster.get(t)||0)+1)}}
@@ -234,21 +239,34 @@ function renderGes(){
   $('#gFigs').innerHTML=[[z(RA.frei),'Parzellen auf dem Gelände'],[z(bel),gVoll()?'belegt im Szenario':'gepflanzte Gärten'],[z(RA.frei-bel),'noch frei'],[bluehAnteil(m),`der belegten Fläche blüht im ${MONL[m-1]}`]].map(a=>`<div><b>${a[0]}</b><span>${a[1]}</span></div>`).join('');
   renderInfo();
 }
+// 3D-Ansicht im Gesamtbild: eigene Kamera, Ziehen dreht und kippt, Mausrad oder zwei Finger zoomen
+const gCam={...CAM0};
+function infoSzene(){const cv=$('#infoScene'),g=gSel&&gardenAt(gSel,gVoll());if(!cv||!g)return;drawScene(cv,g.cells,{m:+$('#gMon').value,bee:$('#gBee').checked,paths:true,pathList:g.paths||[],cam:gCam,soil:parz(gSel).soil,t:0})}
+function infoSteuerung(cv){const zg=new Map();let ab=0,raf=0;const neu=()=>{if(!raf)raf=requestAnimationFrame(()=>{raf=0;infoSzene()})};
+  const kl=()=>{gCam.d=Math.max(1.6,Math.min(16,gCam.d));gCam.el=Math.max(.06,Math.min(1.45,gCam.el));neu()},st2=e=>{const r=cv.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]};
+  cv.addEventListener('wheel',e=>{e.preventDefault();gCam.d/=Math.exp(-Math.max(-120,Math.min(120,e.deltaY))*.0025);kl()},{passive:false});
+  cv.addEventListener('pointerdown',e=>{zg.set(e.pointerId,st2(e));cv.setPointerCapture(e.pointerId);ab=0});
+  cv.addEventListener('pointermove',e=>{if(!zg.has(e.pointerId))return;const a=zg.get(e.pointerId),n=st2(e);zg.set(e.pointerId,n);
+    if(zg.size===1){const r=cv.getBoundingClientRect();gCam.th-=(n[0]-a[0])/r.width*3.2;gCam.el+=(n[1]-a[1])/r.height*1.6;kl()}else{const[x,y]=[...zg.values()],D=Math.hypot(x[0]-y[0],x[1]-y[1]);if(ab){gCam.d/=D/ab;kl()}ab=D}});
+  const los=e=>{zg.delete(e.pointerId);ab=0};cv.addEventListener('pointerup',los);cv.addEventListener('pointercancel',los)}
 function renderInfo(){
   const el=$('#info');
-  if(!gSel){el.innerHTML='<h3>Parzelle wählen</h3><p class="mut">Tippe auf die Karte, um näher heranzugehen. Danach kannst du einzelne Gärten antippen.</p><p class="small mut">Kräftig umrandet: auf dieser Website wirklich gepflanzt. Alle anderen Gärten gehören zum Szenario.</p>';return}
+  if(!gSel){el.innerHTML='<h3>Parzelle wählen</h3><p class="mut">Zoome mit + und − oder dem Mausrad hinein. Danach kannst du einzelne Gärten antippen und ansehen, was andere gestaltet haben.</p><p class="small mut">Kräftig umrandet: auf dieser Website wirklich gepflanzt. Alle anderen Gärten gehören zum Szenario.</p>';return}
   const g=gardenAt(gSel,gVoll());
   let h=`<h3>Parzelle ${esc(gSel)}</h3><p class="mut small" style="margin-bottom:6px">${esc(parcelText(gSel))}</p>`;
-  if(!g){h+='<p>Diese Parzelle ist noch frei.</p>'}
-  else{
-    const s=stats(g.cells,parz(gSel)),top=s.sp.sort((a,b)=>s.cnt[b.k]-s.cnt[a.k]).slice(0,6);
-    h+=g.ex?`<p><b>„${esc(g.name)}“</b> von ${esc(g.by)}<br><span class="small mut">Belegt im Szenario, Garten und Name sind erfunden.</span></p>`:`<p><b>„${esc(g.name)}“</b>${g.by?' von '+esc(g.by):''}${g.t?'<br><span class="small mut">gepflanzt am '+esc(new Date(g.t).toLocaleDateString('de-DE'))+'</span>':''}</p>`;
-    h+=`<canvas id="infoPlan" role="img" aria-label="Pflanzplan der Parzelle ${esc(gSel)}"></canvas><p class="small"><b>Empathie-Wert ${s.emp}</b> · ${s.sp.length} Arten</p><div class="tags">${top.map(p=>`<span class="tag"><i style="background:${p.f}"></i>${p.nr} · ${esc(p.n)}</span>`).join('')}</div>`;
-  }
-  if(!g)h+=`<button class="btn" type="button" id="planHere">Garten hier erstellen</button>`;
+  if(!g){h+='<p>Diese Parzelle ist noch frei.</p><button class="btn" type="button" id="planHere">Garten hier erstellen</button>';el.innerHTML=h;$('#planHere').addEventListener('click',()=>{pickParcel(gSel);location.hash='planen'});return}
+  const s=stats(g.cells,parz(gSel));
+  h+=g.ex?`<p><b>„${esc(g.name)}“</b> von ${esc(g.by)}<br><span class="small mut">Belegt im Szenario, Garten und Name sind erfunden.</span></p>`:`<p><b>„${esc(g.name)}“</b>${g.by?' von '+esc(g.by):''}${g.t?'<br><span class="small mut">gepflanzt am '+esc(new Date(g.t).toLocaleDateString('de-DE'))+'</span>':''}</p>`;
+  h+=`<div class="infobild"><canvas id="infoScene" role="img" aria-label="Gartenansicht in 3D von Parzelle ${esc(gSel)}. Ziehen dreht, Mausrad zoomt"></canvas><button type="button" class="inforeset" id="infoReset" aria-label="Ganze Ansicht">⤢</button></div><p class="small mut" style="margin:2px 0 10px">Ziehen dreht · Mausrad oder zwei Finger zoomen</p>`;
+  {const r=platzFuer(s.emp,gSel);h+=`<div class="infoemp"><b>${s.emp}</b><span class="small mut">Empathie-Wert von 100</span><span class="inforang"><b>Platz ${r.platz.toLocaleString('de-DE')}</b><span class="small mut">von ${r.von.toLocaleString('de-DE')}</span></span></div>`}
+  h+=`<div class="teile">${s.teile.map(t=>`<div><span>${t[0]}</span><span class="skbar"><i style="width:${Math.round(t[1]*100)}%"></i></span><span class="mut">${Math.round(t[1]*t[2])}/${t[2]}</span></div>`).join('')}</div>`;
+  const ok=s.ins.liste.filter(z=>z.ok).length;
+  h+=`<p class="small" style="margin:10px 0 0">${s.sp.filter(p=>p.t!=='gras').length} blühende Arten · ${ok} von ${s.ins.liste.length} Insektenarten versorgt · ${s.ins.bi.bahnen} ${s.ins.bi.bahnen===1?'Flugroute':'Flugrouten'}, ${s.ins.bi.inseln} ${s.ins.bi.inseln===1?'Terrain':'Terrains'}</p>`;
+  h+=`<button class="btn alt" type="button" id="infoPdf" style="margin-top:12px;width:100%">Als PDF herunterladen</button><p class="small mut" style="margin:6px 0 0">Mit Pflanzplan, Pflanzenarten und Insektenarten.</p>`;
   el.innerHTML=h;
-  if(g)drawPlan($('#infoPlan'),g.cells,{m:+$('#gMon').value,bee:$('#gBee').checked,mini:true,hl:-1});
-  const b=$('#planHere');if(b)b.addEventListener('click',()=>{pickParcel(gSel);location.hash='planen'});
+  infoSteuerung($('#infoScene'));infoSzene();
+  $('#infoReset').addEventListener('click',()=>{Object.assign(gCam,CAM0);infoSzene()});
+  $('#infoPdf').addEventListener('click',()=>pdfErstellen({cells:g.cells,paths:g.paths,name:g.name,von:g.by,id:gSel,ex:g.ex}));
 }
 $('#gMon').addEventListener('input',e=>{$('#gMonOut').textContent=MONL[e.target.value-1];renderGes()});
 $('#gBee').addEventListener('change',renderGes);
@@ -296,7 +314,63 @@ const STEPS=[['Standort filtern','Nur Arten, die Licht und Boden der Parzelle ve
 $('#steps').innerHTML=STEPS.map((s,i)=>`<li><svg viewBox="0 0 44 44" aria-hidden="true"><rect x="2" y="2" width="40" height="40" rx="8" fill="none" stroke="#B49CFC" stroke-width="2"/>${Array.from({length:i+1},(_,j)=>`<rect x="${8+(j%3)*10}" y="${8+Math.floor(j/3)*10}" width="8" height="8" rx="2" fill="#4E3D80"/>`).join('')}</svg><div><b>${s[0]}</b>${s[1]}</div></li>`).join('');
 
 // ---------- Ansichten ----------
-const VIEWS=['start','planen','gesamtbild','pflanzen','projekt'];
+const VIEWS=['start','planen','gesamtbild','rangliste','pflanzen','projekt'];
+// Rangliste: Empathie-Wert aller belegten Gärten (Szenario und gepflanzt). Gleiche Vorlagen werden nur einmal berechnet.
+let rangCache=null;
+// Platz, den ein Garten mit Wert emp hätte: 1 + Zahl der Gärten mit höherem Wert (ohne die eigene Parzelle)
+function platzFuer(emp,ohne){const l=rangliste();let hoeher=0,von=1;for(const r of l){if(r.id===ohne)continue;von++;if(r.emp>emp)hoeher++}return{platz:hoeher+1,von}}
+function rangliste(){
+  const n=Object.keys(planted).length;if(rangCache&&rangCache.n===n)return rangCache.l;
+  const memo=new Map(),l=[];
+  for(let j=0;j<RA.ny;j++)for(let i=0;i<RA.nx;i++){if(BEL[j*RA.nx+i]!==1)continue;const id=parzId(i,j);if(planted[id])continue;const g=simGarten(i,j);
+    if(!memo.has(g.key))memo.set(g.key,stats(g.cells,ortAt(i,j)).emp);l.push({id,name:g.name,by:g.by,ex:1,key:g.key,emp:memo.get(g.key)})}
+  for(const id in planted){const g=planted[id],pc=parz(id);if(pc&&g.cells)l.push({id,name:g.name,by:g.by,key:id,emp:stats(g.cells,pc).emp})}
+  l.sort((a,b)=>b.emp-a.emp||(a.ex||0)-(b.ex||0)||a.id.localeCompare(b.id));
+  rangCache={n,l};return l}
+// Podest auf der Startseite: die drei empathischsten verschiedenen Gärten, Klick führt ins Gesamtbild
+function renderPodest(){const l=rangliste(),top=[],keys=new Set();for(const r of l){if(keys.has(r.key))continue;keys.add(r.key);top.push(r);if(top.length===3)break}
+  if(!top.length)return;const platz=[1,0,2].filter(i=>top[i]);
+  const html=`<p class="podt">Die empathischsten Gärten</p><div class="podr">${platz.map(i=>{const r=top[i];return`<button type="button" class="pod p${i+1}" data-id="${r.id}" aria-label="Platz ${i+1}: ${esc(r.name)} von ${esc(r.by||'unbekannt')}, Empathie-Wert ${r.emp}"><span class="podn">${esc(r.name)}</span><span class="podv">${r.by?'von '+esc(r.by):''}</span><span class="podb"><b>${i+1}</b><small>${r.emp}</small></span></button>`}).join('')}</div>${top.some(r=>r.ex)?'<p class="podf">Szenario: Gärten und Namen erfunden. <a href="#rangliste">Ganze Rangliste</a></p>':'<p class="podf"><a href="#rangliste">Ganze Rangliste</a></p>'}`;
+  $('#podest').innerHTML=html;$('#gPodest').innerHTML=html}
+// Seite Rangliste: Plätze nach Empathie-Wert (gleicher Wert, gleicher Platz), Suche, nur gepflanzte, 50 auf einmal
+let rZahl=50;
+function zumGarten(id){gSel=id;location.hash='gesamtbild';setTimeout(()=>{kBig.zu(gSel,3,true);renderGes();$('#info').scrollIntoView({behavior:'smooth',block:'nearest'})},80)}
+function renderRang(){
+  const l=rangliste(),q=$('#rSuche').value.trim().toLowerCase(),echt=$('#rEcht').checked;
+  let platz=0;l.forEach((r,k)=>{if(!k||r.emp!==l[k-1].emp)platz=k+1;r.platz=platz});
+  const f=l.filter(r=>(!echt||!r.ex)&&(!q||(r.name+' '+(r.by||'')+' '+r.id).toLowerCase().includes(q)));
+  $('#rAnz').textContent=`${f.length.toLocaleString('de-DE')} ${f.length===1?'Garten':'Gärten'}`;
+  $('#rListe').innerHTML=f.length?f.slice(0,rZahl).map(r=>`<li><button type="button" class="rz${r.ex?'':' echt'}${r.platz<=3?' top'+r.platz:''}" data-id="${r.id}"><span class="rp">${r.platz.toLocaleString('de-DE')}.</span><span class="rn"><b>${esc(r.name)}</b><span class="small mut">${r.by?'von '+esc(r.by)+' · ':''}Parzelle ${esc(r.id)}${r.ex?'':' · <span class="rgp">gepflanzt</span>'}</span></span><span class="rbal" aria-hidden="true"><i style="width:${r.emp}%"></i></span><span class="rw">${r.emp}</span></button></li>`).join(''):'<li class="mut">Kein Garten gefunden.</li>';
+  $('#rMehr').hidden=f.length<=rZahl}
+$('#rSuche').addEventListener('input',()=>{rZahl=50;renderRang()});
+$('#rEcht').addEventListener('change',()=>{rZahl=50;renderRang()});
+$('#rMehr').addEventListener('click',()=>{rZahl+=50;renderRang()});
+$('#rListe').addEventListener('click',ev=>{const b=ev.target.closest('.rz');if(b)zumGarten(b.dataset.id)});
+['#podest','#gPodest'].forEach(s=>$(s).addEventListener('click',ev=>{const b=ev.target.closest('.pod');if(b)zumGarten(b.dataset.id)}));
+setTimeout(renderPodest,50);
+// Biene auf der Startseite: fliegt von Blüte zu Blüte über die Karte, bleibt ab und zu kurz stehen und zieht eine gestrichelte Spur
+(function biene(){
+  const b=$('#biene'),hero=b.parentElement,spur=$('#bSpurP');
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches){b.remove();$('#bSpur').remove();return}
+  let x=0,y=0,vx=0,vy=0,zx=0,zy=0,warte=0,init=false,t0=0;const weg=[];
+  const feld=()=>{const h=hero.getBoundingClientRect(),m=$('#startMap').getBoundingClientRect(),tx=$('.herotext').getBoundingClientRect(),breit=innerWidth>900;
+    const l=(breit?tx.right-h.left+30:m.left-h.left)+20,o=m.top-h.top+30;return{l,o,r:Math.max(l+60,m.right-h.left-60),u:Math.max(o+60,Math.min(m.bottom,h.bottom)-h.top-30)}};
+  const neuesZiel=f=>{zx=f.l+Math.random()*(f.r-f.l);zy=f.o+Math.random()*(f.u-f.o)};
+  function schritt(t){requestAnimationFrame(schritt);
+    if(!$('#v-start').classList.contains('on')){t0=t;return}
+    const dt=Math.min(.05,(t-(t0||t))/1000);t0=t;const f=feld();
+    if(!init){x=f.l+(f.r-f.l)*.5;y=f.o+(f.u-f.o)*.5;neuesZiel(f);init=true}
+    const dx=zx-x,dy=zy-y,d=Math.hypot(dx,dy);
+    if(warte>0){warte-=dt;vx*=.9;vy*=.9;if(warte<=0)neuesZiel(f)}
+    else if(d<12){warte=Math.random()<.45?.8+Math.random()*1.6:0;if(!warte)neuesZiel(f)}
+    else{const s=140,ax=dx/d*s-vx,ay=dy/d*s-vy;vx+=ax*dt*2.2+(Math.random()-.5)*260*dt;vy+=ay*dt*2.2+(Math.random()-.5)*260*dt}
+    x+=vx*dt;y+=vy*dt;
+    const schwebe=warte>0?Math.sin(t/120)*1.5:0,w=Math.atan2(vy,vx)*180/Math.PI;
+    b.style.transform=`translate(${x-24}px,${y-24+schwebe}px) rotate(${Math.hypot(vx,vy)>8?w:b._w||0}deg)`;if(Math.hypot(vx,vy)>8)b._w=w;
+    b.classList.toggle('ruht',warte>0);
+    const weg2=kStart.nah()>1.35;b.classList.toggle('weg',weg2);$('#bSpur').classList.toggle('weg',weg2);
+    const l=weg[weg.length-1];if(!l||Math.hypot(l[0]-x,l[1]-y)>6){weg.push([x,y]);if(weg.length>70)weg.shift();spur.setAttribute('d','M'+weg.map(q=>q[0].toFixed(1)+' '+q[1].toFixed(1)).join('L'))}}
+  requestAnimationFrame(schritt)})();
 function show(){
   const v=VIEWS.includes(location.hash.slice(1))?location.hash.slice(1):'start';
   VIEWS.forEach(n=>$('#v-'+n).classList.toggle('on',n===v));
@@ -309,7 +383,8 @@ function refresh(){if(current==='planen')renderPlanner();else redraw()}
 function redraw(){
   if(current==='start')renderStart();
   else if(current==='planen')renderPlanner();
-  else if(current==='gesamtbild')renderGes();
+  else if(current==='gesamtbild'){renderGes();renderPodest()}
+  else if(current==='rangliste')renderRang();
   else if(current==='pflanzen')drawIcons();
 }
 syncInputs();favOptions();$('#monBar').style.display='none'; // der Pflanzplan gilt das ganze Jahr
