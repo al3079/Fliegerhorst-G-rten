@@ -71,6 +71,8 @@ function addZeigen(){const a=$('#swAdd');a.hidden=!a.hidden;if(a.hidden){renderP
 const stufe=v=>v<=0?0:v<1?1:v<2?2:v<3?3:4,STUFE_A=[1,.18,.42,.7,1],STUFE_N=['kein Futter','wenig','mittel','gut','reichlich'];
 let lastEmp=null;
 // Hinweis unter der Ansicht: Gras als Untersaat (Punkte im Plan) und Früchte im Winter
+// Pathmaker-Vorbilder des aktuellen Gartens: jede Art höchstens eine Pathmaker-Pflanze (pmVorbilder in pathmaker.js)
+const pmGarten=()=>pmVorbilder([...cur.cells,...(cur.zwei||[])].filter(k=>k&&K[k].t!=='gras'),st,st.p+'|'+st.seed);
 function winterHinweis(s){const t=[];if(s.unter)t.push(`<b>Grüne Punkte im Pflanzplan:</b> ${esc(K[s.gras].n)} wird als Untersaat unter ${s.unter} ${s.unter===1?'Feld':'Feldern'} gesät. Die Pflanzen dort ziehen im Herbst ein, das Gras hält den Boden bedeckt und bietet Nistplätze.`);
   if(s.geteilt)t.push(`<b>Felder mit zwei Arten:</b> In ${s.geteilt} ${s.geteilt===1?'Feld':'Feldern'} (Dreieck im Plan) teilt sich eine kurz blühende Art den Platz mit einer später blühenden, so gibt es dort länger Nahrung. Je komplexer die Anlage, desto mehr solche Felder.`);
   const fr=s.sp.filter(p=>p.fr);t.push(fr.length?`<b>Früchte im Winter:</b> ${fr.map(p=>esc(p.n)+' ('+p.fr+')').join(', ')}.`:'Noch keine Pflanze mit Früchten im Winter: Bibernell-Rose oder Preiselbeere würden helfen.');
@@ -98,7 +100,7 @@ function pdfErstellen(d){
   const plan=bildVon(cv=>drawPlan(cv,d.cells,o),900,900),szene=bildVon(cv=>drawScene(cv,d.cells,{...o,cam:CAM0}),1400,788);
   const mon=MON.map(m=>`<th>${m[0]}</th>`).join(''),zelle=(c,a)=>`<td style="background:${c};opacity:${a}"></td>`;
   const kal=GR.map((g,i)=>`<tr><th class="l">${g.n}</th>${s.cov[i].map(v=>v>0?zelle('#4E3D80',STUFE_A[stufe(v)]):'<td></td>').join('')}</tr>`).join('');
-  const liste=s.sp.slice().sort((a,b)=>s.cnt[b.k]-s.cnt[a.k]).map(p=>{const us=p.t==='gras'&&!s.cnt[p.k];return`<tr><td><span class="dot" style="background:${p.f}"></span>${esc(p.n)} <i>${esc(p.l)}</i>${us?'<br><small>Untersaat unter '+s.unter+' Feldern (grüne Punkte im Plan)</small>':''}${p.fr?'<br><small>Früchte im Winter: '+p.fr+'</small>':''}</td><td>${p.nr}</td><td>${us?'–':s.cnt[p.k]}</td><td>${us?'einsäen':Math.ceil(s.flaeche[p.k]*.25*dens(p))}</td><td>${MON[p.b0-1]}–${MON[p.b1-1]}</td><td>${p.h} cm</td></tr>`}).join('');
+  const pv=pmGarten(),liste=s.sp.slice().sort((a,b)=>s.cnt[b.k]-s.cnt[a.k]).map(p=>{const us=p.t==='gras'&&!s.cnt[p.k];return`<tr><td><span class="dot" style="background:${p.f}"></span>${esc(p.n)} <i>${esc(p.l)}</i>${us?'<br><small>Untersaat unter '+s.unter+' Feldern (grüne Punkte im Plan)</small>':''}${p.fr?'<br><small>Früchte im Winter: '+p.fr+'</small>':''}${pv[p.k]?'<br><small>statt Pathmaker: '+esc(pv[p.k][1])+'</small>':''}</td><td>${p.nr}</td><td>${us?'–':s.cnt[p.k]}</td><td>${us?'einsäen':Math.ceil(s.flaeche[p.k]*.25*dens(p))}</td><td>${MON[p.b0-1]}–${MON[p.b1-1]}</td><td>${p.h} cm</td></tr>`}).join('');
   const ins=ORDNUNG.map(([de,la],oi)=>{const l=s.ins.liste.filter(z=>ORD_VON_GR[z.g]===oi).sort((x,y)=>(x.st>y.st)-(x.st<y.st));if(!l.length)return'';
     return`<tr class="ord"><th colspan="15">${de} <i>${la}</i></th></tr>`+l.map(z=>{const g=GR[z.g],t=z.ok?'versorgt':z.anteil>0?'teilweise':'kein Futter';
       const info=[z.st==='da'?'schon da':'neu ansiedeln',SUCHE_N[z.su]+(z.struktur?'':' (Struktur fehlt)'),z.sp?'Spezialist':'',z.im.length?'Futter im Garten: '+z.im.map(k=>K[k].n).join(', '):'braucht: '+z.futter.map(k=>K[k].n).join(', '),z.raupeOk===null?'':(z.raupeOk?'Raupenfutter da':'Raupenfutter fehlt: '+z.raupe.map(k=>K[k].n).join(', '))].filter(Boolean).join(' · ');
@@ -160,12 +162,14 @@ function reglerAusPlan(){if(!basis)return;const m=messe(cur.cells),k=v=>Math.max
   st.komplex=k(basis.st.komplex+(m.mix-basis.m.mix)*1.6+(m.sp-basis.m.sp)*.12);
   st.routen=k(basis.st.routen+(m.bahnen-basis.m.bahnen)*.2-(m.inseln-basis.m.inseln)*.12);
   $('#arten').value=Math.max(4,Math.min(12,st.arten));$('#artenOut').textContent=st.arten;$('#anlage').value=Math.round(st.komplex*100);$('#routen').value=Math.round((1-st.routen)*100)}
-function paint(i){if(i<0||!brush||(cur.cells[i]===brush&&!cur.zwei[i]))return;cur.cells[i]=brush;cur.zwei[i]=''; // Malen setzt immer genau eine Art ins Feld
+function paint(i){if(i<0||!brush)return;
+  if(K[brush].ko){if(cur.cells[i]===brush||cur.zwei[i]===brush||K[cur.cells[i]].t==='gras')return;cur.zwei[i]=brush} // nur in Kombination: kommt als zweite Art ins Feld
+  else{if(cur.cells[i]===brush&&!cur.zwei[i])return;cur.cells[i]=brush;cur.zwei[i]=''} // Malen setzt sonst genau eine Art ins Feld
  reglerAusPlan();drawStage();renderStats()}
 $('#plan').addEventListener('pointerdown',ev=>{
   const i=cellAt(ev);if(i<0)return;
   if(brush){hist.push({c:cur.cells.slice(),z:cur.zwei.slice()});if(hist.length>60)hist.shift();$('#undo').disabled=false;painting=true;$('#plan').setPointerCapture(ev.pointerId);paint(i);pinselZeiger(ev)}
-  else{hlCell=i;const p=K[cur.cells[i]],q=K[cur.zwei[i]],bes=p=>`${p.nr} · ${p.n} (${p.l}) · blüht ${MON[p.b0-1]}–${MON[p.b1-1]} · ${p.h} cm`;$('#cellinfo').textContent=`Feld ${String.fromCharCode(97+i%N)}${Math.floor(i/N)+1}: ${bes(p)}${q?' + später blühend: '+bes(q):''}`;drawStage()}
+  else{hlCell=i;const p=K[cur.cells[i]],q=K[cur.zwei[i]],pv=pmGarten(),bes=p=>`${p.nr} · ${p.n} (${p.l}) · blüht ${MON[p.b0-1]}–${MON[p.b1-1]} · ${p.h} cm${pv[p.k]?' · statt Pathmaker: '+pv[p.k][1]:''}`;$('#cellinfo').textContent=`Feld ${String.fromCharCode(97+i%N)}${Math.floor(i/N)+1}: ${bes(p)}${q?' + später blühend: '+bes(q):''}`;drawStage()}
 });
 $('#plan').addEventListener('pointermove',ev=>{if(painting)paint(cellAt(ev));pinselZeiger(ev)});
 // Pinsel als Mauszeiger: folgt dem Zeiger, solange ein Pinsel gewählt ist, und streicht beim Malen hin und her
@@ -328,7 +332,7 @@ function renderCards(){
 ${p.t==='gras'?'':`<div class="pv">${GR.map((gg,i)=>`<span>${gg.n}</span><span><i style="width:${p.p[i]/3*100}%;background:${gg.c}"></i></span>`).join('')}</div>`}
 ${p.sp?`<div class="sp">Spezialistin: ${esc(p.sp)}</div>`:''}
 <p class="small" style="margin:0">${esc(p.x)}</p>
-<div class="tags">${p.nat?'<span class="tag">heimisch</span>':'<span class="tag">nicht heimisch, nicht invasiv</span>'}${p.lok?'<span class="tag">prägende Art der Alexanderheide</span>':p.sand?'<span class="tag">typisch für Sandmagerrasen</span>':''}${p.w?'<span class="tag">'+(p.fr?'Früchte im Winter: '+p.fr:'Samenstände im Winter')+'</span>':''}${p.t==='gras'?'<span class="tag">als Untersaat gesät</span>':''}<span class="tag">Boden: ${[...p.tx].map(c=>TEX[c]).join(', ')}</span><span class="tag">pH ${[...p.ph].map(c=>PH[c]).join(', ')}</span><span class="tag">${p.wi?'verträgt Wind':'braucht Schutz vor Wind'}</span></div></article>`).join('');
+<div class="tags">${p.nat?'<span class="tag">heimisch</span>':'<span class="tag">nicht heimisch, nicht invasiv</span>'}${p.lok?'<span class="tag">prägende Art der Alexanderheide</span>':p.sand?'<span class="tag">typisch für Sandmagerrasen</span>':''}${p.w?'<span class="tag">'+(p.fr?'Früchte im Winter: '+p.fr:'Samenstände im Winter')+'</span>':''}${p.t==='gras'?'<span class="tag">als Untersaat gesät</span>':''}${p.ko?'<span class="tag">nur zusammen mit einer früher blühenden Art</span>':''}${p.pm.length?'<span class="tag" title="'+esc(p.pm.map(z=>z[0]).join(', '))+'">Pathmaker-Vorbild: '+esc(p.pm.map(z=>z[1]).join(', '))+'</span>':''}<span class="tag">Boden: ${[...p.tx].map(c=>TEX[c]).join(', ')}</span><span class="tag">pH ${[...p.ph].map(c=>PH[c]).join(', ')}</span><span class="tag">${p.wi?'verträgt Wind':'braucht Schutz vor Wind'}</span></div></article>`).join('');
   drawIcons();
 }
 function drawIcons(){document.querySelectorAll('#cards canvas').forEach(cv=>pflanzenBild(cv,K[cv.dataset.k]))}
@@ -397,7 +401,7 @@ setTimeout(renderPodest,50);
     const l=weg[weg.length-1];if(!l||Math.hypot(l[0]-x,l[1]-y)>6){weg.push([x,y]);if(weg.length>70)weg.shift();spur.setAttribute('d','M'+weg.map(q=>q[0].toFixed(1)+' '+q[1].toFixed(1)).join('L'))}}
   requestAnimationFrame(schritt)})();
 // Garten teilen: Link mit Parzelle, Pflanzen (ein Zeichen je Feld) und Untersaat. Öffnet den Garten im Gesamtbild.
-const ZEI='0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz';
+const ZEI='0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz._*ÄÖÜäöüßÉé'; // ein Zeichen je Art, Platz für 74 Arten
 function teilLink(d){const q=new URLSearchParams({p:d.p,z:d.cells.map(k=>ZEI[K[k].nr-1]).join(''),g:d.gras?ZEI[K[d.gras].nr-1]:''});if(d.zwei&&d.zwei.some(Boolean))q.set('w',d.zwei.map(k=>K[k]?ZEI[K[k].nr-1]:'-').join(''));if(d.name)q.set('n',d.name);if(d.by)q.set('v',d.by);
   return location.href.split('#')[0]+'#gesamtbild?'+q.toString()}
 function ausLink(q){const p=q.get('p'),z=q.get('z')||'';if(!parz(p))return null;const cells=[...z].map(c=>P[ZEI.indexOf(c)]&&P[ZEI.indexOf(c)].k);if(cells.length!==N*N||cells.some(k=>!k))return null;
@@ -435,3 +439,9 @@ matchMedia('(prefers-color-scheme: dark)').addEventListener('change',redraw);
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(redraw);
 setView(view);
 show();
+
+// Projektseite: Tabelle Pathmaker-Pflanze → Fliegerhorst-Art
+(function(){const tb=document.querySelector('#pmTabelle tbody');if(!tb)return;const g=['ähnlich','gleiche Gattung','gleiche Art'];
+  const by={};PM_ZU.forEach(z=>(by[z[2]]=by[z[2]]||[]).push(z));
+  tb.innerHTML=Object.keys(by).sort((a,b)=>K[a].n.localeCompare(K[b].n,'de')).map(k=>`<tr><td><span class="dot" style="background:${K[k].f}"></span>${esc(K[k].n)}</td><td>${by[k].map(z=>`${esc(z[1])} <i>${esc(z[0])}</i> <span class="mut">(${g[z[3]]})</span>`).join('<br>')}</td></tr>`).join('');
+  $('#pmZahl').textContent=`So haben ${PM_ZU.length} von 151 Pathmaker-Pflanzen einen Ersatz durch ${Object.keys(by).length} Fliegerhorst-Arten; die übrigen ${151-PM_ZU.length}, vor allem Zuchtsorten und Gartenstauden ohne heimisches Gegenstück, werden nicht übernommen.`})();

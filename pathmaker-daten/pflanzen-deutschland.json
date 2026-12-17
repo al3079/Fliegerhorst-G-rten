@@ -1,0 +1,6071 @@
+{
+ "quelle": "Pollinator Pathmaker, Pflanzenfinder (api.pollinator.art/plants/all), Region 6 = Kontinentaleuropa inkl. Deutschland, abgerufen 17.12.2026. © Alexandra Daisy Ginsberg Ltd",
+ "codes": {
+  "boden": {
+   "1": "Kalk",
+   "2": "Lehm",
+   "3": "Sand",
+   "4": "Ton"
+  },
+  "ph": {
+   "1": "neutral",
+   "2": "sauer",
+   "3": "alkalisch"
+  },
+  "licht": {
+   "1": "Sonne",
+   "2": "Halbschatten",
+   "3": "Schatten"
+  },
+  "wind": {
+   "1": "ungeschützt",
+   "2": "geschützt"
+  },
+  "bestaeuber": {
+   "1": "Honigbiene",
+   "2": "Hummeln",
+   "3": "Solitärbienen",
+   "4": "soziale Wespen",
+   "5": "Solitärwespen",
+   "6": "Schwebfliegen",
+   "7": "andere Fliegen",
+   "8": "Schmetterlinge",
+   "9": "Käfer",
+   "11": "Nachtfalter"
+  },
+  "bluete": {
+   "0": "",
+   "1": "Vorfrühling (Mär)",
+   "2": "Mitte Frühling (Apr)",
+   "3": "Spätfrühling (Mai)",
+   "4": "Frühsommer (Jun)",
+   "5": "Hochsommer (Jul)",
+   "6": "Spätsommer (Aug)",
+   "7": "Frühherbst (Sep)",
+   "8": "Spätherbst (Okt)",
+   "9": "Winter"
+  }
+ },
+ "pflanzen": [
+  {
+   "slug": "acanthus-hungaricus",
+   "botanisch": "Acanthus hungaricus",
+   "deutsch": "Ungarischer Bärenklau",
+   "hoehe_cm": "100-150",
+   "boden": [
+    2,
+    4
+   ],
+   "ph": [
+    1,
+    2,
+    3
+   ],
+   "licht": [
+    1,
+    2
+   ],
+   "wind": [
+    1,
+    2
+   ],
+   "bestaeuber": [
+    2,
+    3
+   ],
+   "bluete": [
+    4,
+    5,
+    6
+   ],
+   "gras": false,
+   "untersaat_moeglich": false,
+   "nur_kombination": false,
+   "flugroute": true,
+   "farbe": "#FFCCFF"
+  },
+  {
+   "slug": "achillea-millefolium-moonshine",
+   "botanisch": "Achillea millefolium 'Moonshine'",
+   "deutsch": "Schafgarbe 'Moonshine'",
+   "hoehe_cm": "50-100",
+   "boden": [
+    1,
+    2,
+    3
+   ],
+   "ph": [
+    1,
+    2,
+    3
+   ],
+   "licht": [
+    1
+   ],
+   "wind": [
+    1
+   ],
+   "bestaeuber": [
+    1,
+    2,
+    3,
+    6,
+    7,
+    8,
+    9,
+    11
+   ],
+   "bluete": [
+    4,
+    5,
+    6,
+    7
+   ],
+   "gras": false,
+   "untersaat_moeglich": false,
+   "nur_kombination": false,
+   "flugroute": true,
+   "farbe": "#F5F5D6"
+  },
+  {
+   "slug": "achillea-millefolium-terracotta",
+   "botanisch": "Achillea millefolium 'Terracotta'",
+   "deutsch": "Schafgarbe 'Terracotta'",
+   "hoehe_cm": "100-150",
+   "boden": [
+    1,
+    2,
+    3
+   ],
+   "ph": [
+    1,
+    2,
+    3
+   ],
+   "licht": [
+    1
+   ],
+   "wind": [
+    1
+   ],
+   "bestaeuber": [
+    1,
+    2,
+    3,
+    6,
+    7,
+    8,
+    9,
+    11
+   ],
+   "bluete": [
+    4,
+    5,
+    6,
+    7
+   ],
+   "gras": false,
+   "untersaat_moeglich": false,
+   "nur_kombination": false,
+   "flugroute": true,
+   "farbe": "#F56E3C"
+  },
+  {
+   "slug": "aconitum-carmichaelii-wilsonii-group-spatlese",
+   "botanisch": "Aconitum carmichaelii (Wilsonii Group) 'Spätlese'",
+   "deutsch": "Herbst-Eisenhut 'Spätlese'",
+   "hoehe_cm": "100-150",
+   "boden": [
+    2,
+    4
+   ],
+   "ph": [
+    1,
+    2,
+    3
+   ],
+   "licht": [
+    1,
+    2
+   ],
+   "wind": [
+    2
+   ],
+   "bestaeuber": [
+    2
+   ],
+   "bluete": [
+    5,
+    6,
+    7
+   ],
+   "gras": false,
+   "untersaat_moeglich": false,
+   "nur_kombination": false,
+   "flugroute": true,
+   "farbe": "#744bcf"
+  },
+  {
+   "slug": "aconitum-napellus",
+   "botanisch": "Aconitum napellus",
+   "deutsch": "Blauer Eisenhut",
+   "hoehe_cm": "100-150",
+   "boden": [
+    4,
+    2
+   ],
+   "ph": [
+    1,
+    2,
+    3
+   ],
+   "licht": [
+    2
+   ],
+   "wind": [
+    2
+   ],
+   "bestaeuber": [
+    2
+   ],
+   "bluete": [
+    4,
+    5
+   ],
+   "gras": false,
+   "untersaat_moeglich": false,
+   "nur_kombination": false,
+   "flugroute": true,
+   "farbe": "#6823D6"
+  },
+  {
+   "slug": "actaea-cordifolia",
+   "botanisch": "Actaea cordifolia",
+   "deutsch": "Lanzen-Silberkerze",
+   "hoehe_cm": "100-150",
+   "boden": [
+    2,
+    4
+   ],
+   "ph": [
+    1,
+    2
+   ],
+   "licht": [
+    2
+   ],
+   "wind": [
+    2
+   ],
+   "bestaeuber": [
+    2,
+    3,
+    6,
+    7
+   ],
+   "bluete": [
+    6,
+    7
+   ],
+   "gras": false,
+   "untersaat_moeglich": false,
+   "nur_kombination": false,
+   "flugroute": true,
+   "farbe": "#F7F6E0"
+  },
+  {
+   "slug": "actaea-japonica",
+   "botanisch": "Actaea japonica",
+   "deutsch": "Christophskräuter",
+   "hoehe_cm": "50-100",
+   "boden": [
+    2,
+    4
+   ],
+   "ph": [
+    1,
+    2,
+    3
+   ],
+   "licht": [
+    2
+   ],
+   "wind": [
+    2
+   ],
+   "bestaeuber": [
+    2,
+    3,
+    6,
+    7
+   ],
+   "bluete": [
+    6,
+    7,
+    8
+   ],
+   "gras": false,
+   "untersaat_moeglich": false,
+   "nur_kombination": false,
+   "flugroute": true,
+   "farbe": "#FEFFF5"
+  },
+  {
+   "slug": "actaea-rubra",
+   "botanisch": "Actaea rubra",
+   "deutsch": "Rotfrüchtiges Christophskraut",
+   "hoehe_cm": "10-50",
+   "boden": [
+    4,
+    2
+   ],
+   "ph": [
+    2,
+    1
+   ],
+   "licht": [
+    2,
+    3
+   ],
+   "wind": [
+    2
+   ],
+   "bestaeuber": [
+    1,
+    3,
+    6,
+    7,
+    9,
+    11,
+    8,
+    2
+   ],
+   "bluete": [
+    3,
+    4,
+    5
+   ],
+   "gras": false,
+   "untersaat_moeglich": false,
+   "nur_kombination": false,
+   "flugroute": true,
+   "farbe": "#F3E9E9"
+  },
+  {
+   "slug": "actaea-simplex-atropurpurea-group-hillside-black-beauty",
+   "botanisch": "Actaea simplex (Atropurpurea Group) 'Hillside Black Beauty'",
+   "deutsch": "Silberkerze 'Hillside Black Beauty'",
+   "hoehe_cm": "100-150",
+   "boden": [
+    2,
+    4
+   ],
+   "ph": [
+    1,
+    2,
+    3
+   ],
+   "licht": [
+    2
+   ],
+   "wind": [
+    2
+   ],
+   "bestaeuber": [
+    2,
+    3,
+    6,
+    7
+   ],
+   "bluete": [
+    7,
+    8
+   ],
+   "gras": false,
+   "untersaat_moeglich": false,
+   "nur_kombination": false,
+   "flugroute": true,
+   "farbe": "#F7EDF1"
+  },
+  {
+   "slug": "actaea-simplex-prichard-s-giant",
+   "botanisch": "Actaea simplex 'Prichard's Giant'",
+   "deutsch": "Septembersilberkerze",
+   "hoehe_cm": "150-200",
+   "boden": [
+    2,
+    4
+   ],
+   "ph": [
+    1,
+    2
+   ],
+   "licht": [
+    2
+   ],
+   "wind": [
+    2
+   ],
+   "bestaeuber": [
+    2,
+    3,
+    6,
+    7
+   ],
+   "bluete": [
+    6,
+    7
+   ],
+   "gras": false,
+   "untersaat_moeglich": false,
+   "nur_kombination": false,
+   "flugroute": true,
+   "farbe": "#FFFFF9"
+  },
+  {
+   "slug": "agastache-aurantiaca-tango",
+   "botanisch": "Agastache aurantiaca 'Tango'",
+   "deutsch": "Orangen-Duftnessel 'Tango'",
+   "hoehe_cm": "10-50",
+   "boden": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "ph": [
+    1,
+    2,
+    3
+   ],
+   "licht": [
+    1
+   ],
+   "wind": [
+    1,
+    2
+   ],
+   "bestaeuber": [
+    1,
+    2,
+    3,
+    8,
+    11
+   ],
+   "bluete": [
+    5,
+    6,
+    7
+   ],
+   "gras": false,
+   "untersaat_moeglich": true,
+   "nur_kombination": false,
+   "flugroute": true,
+   "farbe": "#FF4500"
+  },
+  {
+   "slug": "agastache-blackadder",
+   "botanisch": "Agastache 'Blackadder'",
+   "deutsch": "Dunkle Blaunessel",
+   "hoehe_cm": "50-100",
+   "boden": [
+    1,
+    2,
+    3
+   ],
+   "ph": [
+    1,
+    2,
+    3
+   ],
+   "licht": [
+    1,
+    2
+   ],
+   "wind": [
+    2
+   ],
+   "bestaeuber": [
+    1,
+    2,
+    3,
+    6,
+    8
+   ],
+   "bluete": [
+    5,
+    6,
+    7,
+    8
+   ],
+   "gras": false,
+   "untersaat_moeglich": false,
+   "nur_kombination": false,
+   "flugroute": true,
+   "farbe": "#8A2EDF"
+  },
+  {
+   "slug": "agastache-nepetoides",
+   "botanisch": "Agastache nepetoides",
+   "deutsch": "Duftnessel",
+   "hoehe_cm": "150-200",
+   "boden": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "ph": [
+    1,
+    2,
+    3
+   ],
+   "licht": [
+    2,
+    1
+   ],
+   "wind": [
+    1,
+    2
+   ],
+   "bestaeuber": [
+    1,
+    2,
+    3,
+    6,
+    7,
+    8,
+    11
+   ],
+   "bluete": [
+    5,
+    6,
+    7
+   ],
+   "gras": false,
+   "untersaat_moeglich": false,
+   "nur_kombination": false,
+   "flugroute": true,
+   "farbe": "#A3EB3B"
+  },
+  {
+   "slug": "agastache-rugosa-alabaster",
+   "botanisch": "Agastache rugosa 'Alabaster'",
+   "deutsch": "Weiße Koreaminze 'Alabaster'",
+   "hoehe_cm": "50-100",
+   "boden": [
+    2,
+    3
+   ],
+   "ph": [
+    1,
+    2,
+    3
+   ],
+   "licht": [
+    1
+   ],
+   "wind": [
+    1
+   ],
+   "bestaeuber": [
+    1,
+    2,
+    3,
+    6,
+    8,
+    11,
+    7,
+    9
+   ],
+   "bluete": [
+    5,
+    6,
+    7
+   ],
+   "gras": false,
+   "untersaat_moeglich": false,
+   "nur_kombination": false,
+   "flugroute": true,
+   "farbe": "#FFFBFB"
+  },
+  {
+   "slug": "ajuga-reptans",
+   "botanisch": "Ajuga reptans",
+   "deutsch": "Kriechender Günsel",
+   "hoehe_cm": "10-20",
+   "boden": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "ph": [
+    1,
+    2,
+    3
+   ],
+   "licht": [
+    2
+   ],
+   "wind": [
+    2
+   ],
+   "bestaeuber": [
+    2,
+    3,
+    8,
+    11
+   ],
+   "bluete": [
+    3,
+    4,
+    5
+   ],
+   "gras": false,
+   "untersaat_moeglich": false,
+   "nur_kombination": false,
+   "flugroute": true,
+   "farbe": "#483D8B"
+  },
+  {
+   "slug": "ajuga-reptans-purple-torch",
+   "botanisch": "Ajuga reptans 'Purple Torch'",
+   "deutsch": "Kriechender Günsel 'Purpel Torch'",
+   "hoehe_cm": "10-20",
+   "boden": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "ph": [
+    1,
+    2,
+    3
+   ],
+   "licht": [
+    1,
+    2
+   ],
+   "wind": [
+    1,
+    2
+   ],
+   "bestaeuber": [
+    2,
+    3,
+    8,
+    11
+   ],
+   "bluete": [
+    3,
+    4
+   ],
+   "gras": false,
+   "untersaat_moeglich": true,
+   "nur_kombination": false,
+   "flugroute": true,
+   "farbe": "#E68CD4"
+  },
+  {
+   "slug": "allium-ampeloprasum",
+   "botanisch": "Allium ampeloprasum",
+   "deutsch": "Ackerlauch",
+   "hoehe_cm": "50-100",
+   "boden": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "ph": [
+    1,
+    2,
+    3
+   ],
+   "licht": [
+    1
+   ],
+   "wind": [
+    2
+   ],
+   "bestaeuber": [
+    1,
+    2,
+    3,
+    6,
+    7,
+    8,
+    11
+   ],
+   "bluete": [
+    5,
+    6
+   ],
+   "gras": false,
+   "untersaat_moeglich": true,
+   "nur_kombination": false,
+   "flugroute": true,
+   "farbe": "#DDA0DD"
+  },
+  {
+   "slug": "allium-schoenoprasum",
+   "botanisch": "Allium schoenoprasum",
+   "deutsch": "Schnittlauch",
+   "hoehe_cm": "10-50",
+   "boden": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "ph": [
+    1,
+    2,
+    3
+   ],
+   "licht": [
+    1,
+    2
+   ],
+   "wind": [
+    1,
+    2
+   ],
+   "bestaeuber": [
+    1,
+    2,
+    3,
+    6,
+    7,
+    8,
+    11
+   ],
+   "bluete": [
+    3,
+    4,
+    5
+   ],
+   "gras": false,
+   "untersaat_moeglich": true,
+   "nur_kombination": false,
+   "flugroute": true,
+   "farbe": "#F68BF6"
+  },
+  {
+   "slug": "allium-siculum",
+   "botanisch": "Allium siculum",
+   "deutsch": "Sizilianischer Honiglauch",
+   "hoehe_cm": "100-150",
+   "boden": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "ph": [
+    1,
+    3
+   ],
+   "licht": [
+    1,
+    2
+   ],
+   "wind": [
+    1,
+    2
+   ],
+   "bestaeuber": [
+    2,
+    4,
+    5
+   ],
+   "bluete": [
+    3,
+    4
+   ],
+   "gras": false,
+   "untersaat_moeglich": true,
+   "nur_kombination": false,
+   "flugroute": true,
+   "farbe": "#D97C93"
+  },
+  {
+   "slug": "allium-sphaerocephalon",
+   "botanisch": "Allium sphaerocephalon",
+   "deutsch": "Kugelköpfiger Lauch",
+   "hoehe_cm": "50-100",
+   "boden": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "ph": [
+    1,
+    2,
+    3
+   ],
+   "licht": [
+    1
+   ],
+   "wind": [
+    2
+   ],
+   "bestaeuber": [
+    1,
+    2,
+    3,
+    8
+   ],
+   "bluete": [
+    5,
+    6
+   ],
+   "gras": false,
+   "untersaat_moeglich": true,
+   "nur_kombination": false,
+   "flugroute": true,
+   "farbe": "#BF2692"
+  },
+  {
+   "slug": "anacyclus-pyrethrum-var-depressus",
+   "botanisch": "Anacyclus pyrethrum var. depressus",
+   "deutsch": "Marokko Kamille",
+   "hoehe_cm": "10",
+   "boden": [
+    1,
+    2,
+    3
+   ],
+   "ph": [
+    1,
+    2,
+    3
+   ],
+   "licht": [
+    1
+   ],
+   "wind": [
+    2
+   ],
+   "bestaeuber": [
+    2,
+    3
+   ],
+   "bluete": [
+    3,
+    4,
+    5,
+    6
+   ],
+   "gras": false,
+   "untersaat_moeglich": true,
+   "nur_kombination": false,
+   "flugroute": true,
+   "farbe": "#FFFCFC"
+  },
+  {
+   "slug": "anaphalis-margaritacea",
+   "botanisch": "Anaphalis margaritacea",
+   "deutsch": "Silberimmortelle",
+   "hoehe_cm": "50-100",
+   "boden": [
+    1,
+    2,
+    3
+   ],
+   "ph": [
+    2,
+    3,
+    1
+   ],
+   "licht": [
+    1,
+    2
+   ],
+   "wind": [
+    1,
+    2
+   ],
+   "bestaeuber": [
+    8,
+    9,
+    1,
+    2,
+    3,
+    11,
+    6,
+    7
+   ],
+   "bluete": [
+    5,
+    6,
+    7
+   ],
+   "gras": false,
+   "untersaat_moeglich": false,
+   "nur_kombination": false,
+   "flugroute": true,
+   "farbe": "#F3ECBF"
+  },
+  {
+   "slug": "anemone-tomentosa-robustissima",
+   "botanisch": "Anemone tomentosa ‘Robustissima’",
+   "deutsch": "Herbst-Anemone ‘Robustissima’",
+   "hoehe_cm": "100-150",
+   "boden": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "ph": [
+    1,
+    2,
+    3
+   ],
+   "licht": [
+    1,
+    2
+   ],
+   "wind": [
+    1,
+    2
+   ],
+   "bestaeuber": [
+    2
+   ],
+   "bluete": [
+    6,
+    7
+   ],
+   "gras": false,
+   "untersaat_moeglich": false,
+   "nur_kombination": false,
+   "flugroute": true,
+   "farbe": "#E5C1D8"
+  },
+  {
+   "slug": "angelica-archangelica",
+   "botanisch": "Angelica archangelica",
+   "deutsch": "Arznei-Engelwurz",
+   "hoehe_cm": "150-250",
+   "boden": [
+    1,
+    2,
+    4
+   ],
+   "ph": [
+    1,
+    2,
+    3
+   ],
+   "licht": [
+    1,
+    2
+   ],
+   "wind": [
+    1,
+    2
+   ],
+   "bestaeuber": [
+    1,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    11
+   ],
+   "bluete": [
+    4,
+    5
+   ],
+   "gras": false,
+   "untersaat_moeglich": false,
+   "nur_kombination": false,
+   "flugroute": true,
+   "farbe": "#9EFF88"
+  },
+  {
+   "slug": "angelica-sylvestris",
+   "botanisch": "Angelica sylvestris",
+   "deutsch": "Wald-Engelwurz",
+   "hoehe_cm": "150-200",
+   "boden": [
+    2,
+    4
+   ],
+   "ph": [
+    1,
+    2,
+    3
+   ],
+   "licht": [
+    1
+   ],
+   "wind": [
+    1,
+    2
+   ],
+   "bestaeuber": [
+    4,
+    5,
+    6,
+    7,
+    9
+   ],
+   "bluete": [
+    5,
+    6,
+    7
+   ],
+   "gras": false,
+   "untersaat_moeglich": false,
+   "nur_kombination": false,
+   "flugroute": false,
+   "farbe": "#FFF0F5"
+  },
+  {
+   "slug": "anthemis-tinctoria-e-c-buxton",
+   "botanisch": "Anthemis tinctoria 'E.C. Buxton'",
+   "deutsch": "Färberkamille 'E.C Buxton'",
+   "hoehe_cm": "50-100",
+   "boden": [
+    1,
+    2,
+    3
+   ],
+   "ph": [
+    1,
+    2,
+    3
+   ],
+   "licht": [
+    1
+   ],
+   "wind": [
+    1,
+    2
+   ],
+   "bestaeuber": [
+    3,
+    6,
+    7,
+    8,
+    9,
+    11
+   ],
+   "bluete": [
+    4,
+    5,
+    6,
+    7
+   ],
+   "gras": false,
+   "untersaat_moeglich": false,
+   "nur_kombination": false,
+   "flugroute": true,
+   "farbe": "#F6BA04"
+  },
+  {
+   "slug": "anthericum-liliago",
+   "botanisch": "Anthericum liliago",
+   "deutsch": "Traubige Graslilie",
+   "hoehe_cm": "50-100",
+   "boden": [
+    1,
+    2,
+    3
+   ],
+   "ph": [
+    1,
+    2,
+    3
+   ],
+   "licht": [
+    1
+   ],
+   "wind": [
+    1
+   ],
+   "bestaeuber": [
+    3,
+    6,
+    7
+   ],
+   "bluete": [
+    3,
+    4
+   ],
+   "gras": false,
+   "untersaat_moeglich": true,
+   "nur_kombination": false,
+   "flugroute": true,
+   "farbe": "#FBF8F8"
+  },
+  {
+   "slug": "anthyllis-vulneraria",
+   "botanisch": "Anthyllis vulneraria",
+   "deutsch": "Echter Wundklee",
+   "hoehe_cm": "10-50",
+   "boden": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "ph": [
+    1,
+    2,
+    3
+   ],
+   "licht": [
+    1
+   ],
+   "wind": [
+    1,
+    2
+   ],
+   "bestaeuber": [
+    2,
+    3
+   ],
+   "bluete": [
+    4,
+    5,
+    6
+   ],
+   "gras": false,
+   "untersaat_moeglich": true,
+   "nur_kombination": false,
+   "flugroute": true,
+   "farbe": "#EEFF00"
+  },
+  {
+   "slug": "aquilegia-chrysantha-yellow-green",
+   "botanisch": "Aquilegia chrysantha 'Yellow Queen'",
+   "deutsch": "Langspornige Akelei 'Yellow Queen'",
+   "hoehe_cm": "50-100",
+   "boden": [
+    2,
+    3,
+    4
+   ],
+   "ph": [
+    1,
+    2,
+    3
+   ],
+   "licht": [
+    1,
+    2
+   ],
+   "wind": [
+    1,
+    2
+   ],
+   "bestaeuber": [
+    2
+   ],
+   "bluete": [
+    2,
+    3,
+    4
+   ],
+   "gras": false,
+   "untersaat_moeglich": true,
+   "nur_kombination": false,
+   "flugroute": true,
+   "farbe": "#FFFC85"
+  },
+  {
+   "slug": "aquilegia-vulgaris",
+   "botanisch": "Aquilegia vulgaris",
+   "deutsch": "Gemeine Akelei",
+   "hoehe_cm": "50-100",
+   "boden": [
+    2,
+    3
+   ],
+   "ph": [
+    1,
+    2,
+    3
+   ],
+   "licht": [
+    1,
+    2
+   ],
+   "wind": [
+    1,
+    2
+   ],
+   "bestaeuber": [
+    2
+   ],
+   "bluete": [
+    2,
+    3,
+    4,
+    5
+   ],
+   "gras": false,
+   "untersaat_moeglich": true,
+   "nur_kombination": false,
+   "flugroute": true,
+   "farbe": "#4C19D3"
+  },
+  {
+   "slug": "arctium-lappa",
+   "botanisch": "Arctium lappa",
+   "deutsch": "Große Klette",
+   "hoehe_cm": "150-200",
+   "boden": [
+    2,
+    3,
+    4
+   ],
+   "ph": [
+    1,
+    2,
+    3
+   ],
+   "licht": [
+    1,
+    2
+   ],
+   "wind": [
+    2
+   ],
+   "bestaeuber": [
+    2,
+    8
+   ],
+   "bluete": [
+    5,
+    6,
+    7
+   ],
+   "gras": false,
+   "untersaat_moeglich": false,
+   "nur_kombination": false,
+   "flugroute": true,
+   "farbe": "#DC12CA"
+  },
+  {
+   "slug": "artemisia-lactiflora",
+   "botanisch": "Artemisia lactiflora",
+   "deutsch": "Weißblühender Beifuß",
+   "hoehe_cm": "100-150",
+   "boden": [
+    1,
+    2,
+    3
+   ],
+   "ph": [
+    1,
+    2,
+    3
+   ],
+   "licht": [
+    1
+   ],
+   "wind": [
+    1,
+    2
+   ],
+   "bestaeuber": [
+    8
+   ],
+   "bluete": [
+    6,
+    7
+   ],
+   "gras": false,
+   "untersaat_moeglich": false,
+   "nur_kombination": false,
+   "flugroute": false,
+   "farbe": "#F3FFE0"
+  },
+  {
+   "slug": "aruncus-horatio",
+   "botanisch": "Aruncus 'Horatio'",
+   "deutsch": "Geißbart 'Horatio'",
+   "hoehe_cm": "100-150",
+   "boden": [
+    2,
+    4
+   ],
+   "ph": [
+    1,
+    2,
+    3
+   ],
+   "licht": [
+    1,
+    2
+   ],
+   "wind": [
+    1,
+    2
+   ],
+   "bestaeuber": [
+    1,
+    2,
+    3,
+    8
+   ],
+   "bluete": [
+    3,
+    4,
+    5
+   ],
+   "gras": false,
+   "untersaat_moeglich": false,
+   "nur_kombination": false,
+   "flugroute": true,
+   "farbe": "#FFEFEF"
+  },
+  {
+   "slug": "asclepias-incarnata",
+   "botanisch": "Asclepias incarnata",
+   "deutsch": "Sumpf-Seidenpflanze",
+   "hoehe_cm": "100-150",
+   "boden": [
+    2,
+    3,
+    4
+   ],
+   "ph": [
+    1,
+    2,
+    3
+   ],
+   "licht": [
+    1
+   ],
+   "wind": [
+    2
+   ],
+   "bestaeuber": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    8,
+    11
+   ],
+   "bluete": [
+    5,
+    6,
+    7
+   ],
+   "gras": false,
+   "untersaat_moeglich": true,
+   "nur_kombination": false,
+   "flugroute": true,
+   "farbe": "#FF66CC"
+  },
+  {
+   "slug": "aster-amellus-king-george",
+   "botanisch": "Aster amellus 'King George'",
+   "deutsch": "Berg-Aster 'King George'",
+   "hoehe_cm": "50-100",
+   "boden": [
+    1,
+    2,
+    3
+   ],
+   "ph": [
+    1,
+    3
+   ],
+   "licht": [
+    1
+   ],
+   "wind": [
+    1,
+    2
+   ],
+   "bestaeuber": [
+    1,
+    2,
+    3,
+    6,
+    7,
+    8,
+    11
+   ],
+   "bluete": [
+    6,
+    7,
+    8
+   ],
+   "gras": false,
+   "untersaat_moeglich": false,
+   "nur_kombination": true,
+   "flugroute": true,
+   "farbe": "#872EDA"
+  },
+  {
+   "slug": "astrantia-major-subsp-involucrata-shaggy",
+   "botanisch": "Astrantia major subsp. involucrata 'Shaggy'",
+   "deutsch": "Große Sterndolde",
+   "hoehe_cm": "50-100",
+   "boden": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "ph": [
+    1,
+    2,
+    3
+   ],
+   "licht": [
+    1,
+    2
+   ],
+   "wind": [
+    2
+   ],
+   "bestaeuber": [
+    1,
+    2,
+    3,
+    6,
+    8,
+    11
+   ],
+   "bluete": [
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+   ],
+   "gras": false,
+   "untersaat_moeglich": true,
+   "nur_kombination": false,
+   "flugroute": true,
+   "farbe": "#FFF6FD"
+  },
+  {
+   "slug": "astrantia-maxima",
+   "botanisch": "Astrantia maxima",
+   "deutsch": "Kaukasus-Sterndolde",
+   "hoehe_cm": "10-50",
+   "boden": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "ph": [
+    1,
+    2,
+    3
+   ],
+   "licht": [
+    1,
+    2,
+    3
+   ],
+   "wind": [
+    2
+   ],
+   "bestaeuber": [
+    6,
+    7,
+    8,
+    1,
+    2,
+    3,
+    11,
+    9
+   ],
+   "bluete": [
+    4,
+    5,
+    6
+   ],
+   "gras": false,
+   "untersaat_moeglich": false,
+   "nur_kombination": false,
+   "flugroute": true,
+   "farbe": "#FFC4DD"
+  },
+  {
+   "slug": "bergenia-abendglocken",
+   "botanisch": "Bergenia 'Abendglocken'",
+   "deutsch": "Bergenia Hybride 'Abendglocken'",
+   "hoehe_cm": "10-50",
+   "boden": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "ph": [
+    1,
+    2,
+    3
+   ],
+   "licht": [
+    1,
+    2,
+    3
+   ],
+   "wind": [
+    1,
+    2
+   ],
+   "bestaeuber": [
+    1,
+    2,
+    3
+   ],
+   "bluete": [
+    2,
+    3
+   ],
+   "gras": false,
+   "untersaat_moeglich": false,
+   "nur_kombination": false,
+   "flugroute": true,
+   "farbe": "#FF14B4"
+  },
+  {
+   "slug": "betonica-officinalis",
+   "botanisch": "Betonica officinalis",
+   "deutsch": "Echte Betonie",
+   "hoehe_cm": "10-50",
+   "boden": [
+    1,
+    2,
+    3
+   ],
+   "ph": [
+    1,
+    2,
+    3
+   ],
+   "licht": [
+    1,
+    2
+   ],
+   "wind": [
+    1,
+    2
+   ],
+   "bestaeuber": [
+    2,
+    3
+   ],
+   "bluete": [
+    4,
+    5,
+    6
+   ],
+   "gras": false,
+   "untersaat_moeglich": true,
+   "nur_kombination": false,
+   "flugroute": true,
+   "farbe": "#ED55ED"
+  },
+  {
+   "slug": "borago-officinalis",
+   "botanisch": "Borago officinalis",
+   "deutsch": "Borretsch",
+   "hoehe_cm": "50-100",
+   "boden": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "ph": [
+    1,
+    2,
+    3
+   ],
+   "licht": [
+    1,
+    2
+   ],
+   "wind": [
+    1,
+    2
+   ],
+   "bestaeuber": [
+    1,
+    2,
+    3
+   ],
+   "bluete": [
+    4,
+    5,
+    6,
+    7
+   ],
+   "gras": false,
+   "untersaat_moeglich": true,
+   "nur_kombination": false,
+   "flugroute": true,
+   "farbe": "#4848FF"
+  },
+  {
+   "slug": "calamagrostis-brachytricha",
+   "botanisch": "Calamagrostis brachytricha",
+   "deutsch": "Diamant-Reitgras",
+   "hoehe_cm": "100-150",
+   "boden": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "ph": [
+    1,
+    2,
+    3
+   ],
+   "licht": [
+    1,
+    2
+   ],
+   "wind": [
+    1,
+    2
+   ],
+   "bestaeuber": [],
+   "bluete": [
+    6,
+    7
+   ],
+   "gras": true,
+   "untersaat_moeglich": false,
+   "nur_kombination": false,
+   "flugroute": false,
+   "farbe": "#E9DEDE"
+  },
+  {
+   "slug": "calamintha-nepeta-subsp-nepeta",
+   "botanisch": "Calamintha nepeta subsp. nepeta",
+   "deutsch": "Kleinblütige Bergminze",
+   "hoehe_cm": "10-50",
+   "boden": [
+    1,
+    2,
+    3
+   ],
+   "ph": [
+    1,
+    3
+   ],
+   "licht": [
+    1
+   ],
+   "wind": [
+    1,
+    2
+   ],
+   "bestaeuber": [
+    1,
+    2,
+    3,
+    6,
+    7,
+    8,
+    9,
+    11,
+    5,
+    4
+   ],
+   "bluete": [
+    4,
+    5,
+    6,
+    7
+   ],
+   "gras": false,
+   "untersaat_moeglich": false,
+   "nur_kombination": false,
+   "flugroute": true,
+   "farbe": "#FEFEF5"
+  },
+  {
+   "slug": "calluna-vulgaris",
+   "botanisch": "Calluna vulgaris",
+   "deutsch": "Besenheide",
+   "hoehe_cm": "50-100",
+   "boden": [
+    2,
+    3,
+    4
+   ],
+   "ph": [
+    2
+   ],
+   "licht": [
+    1
+   ],
+   "wind": [
+    1,
+    2
+   ],
+   "bestaeuber": [
+    1,
+    2,
+    3,
+    6,
+    7
+   ],
+   "bluete": [
+    5,
+    6,
+    7,
+    8
+   ],
+   "gras": false,
+   "untersaat_moeglich": false,
+   "nur_kombination": false,
+   "flugroute": true,
+   "farbe": "#c71585"
+  },
+  {
+   "slug": "campanula-carpatica-blaue-clips",
+   "botanisch": "Campanula carpatica 'Blaue Clips'",
+   "deutsch": "Karpaten-Glockenblume 'Blaue Clips'",
+   "hoehe_cm": "10-30",
+   "boden": [
+    1,
+    2,
+    3
+   ],
+   "ph": [
+    1,
+    2,
+    3
+   ],
+   "licht": [
+    1,
+    2
+   ],
+   "wind": [
+    1,
+    2
+   ],
+   "bestaeuber": [
+    1,
+    2,
+    3,
+    8,
+    6
+   ],
+   "bluete": [
+    5,
+    6,
+    7
+   ],
+   "gras": false,
+   "untersaat_moeglich": false,
+   "nur_kombination": false,
+   "flugroute": true,
+   "farbe": "#9966cc"
+  },
+  {
+   "slug": "campanula-lactiflora",
+   "botanisch": "Campanula lactiflora",
+   "deutsch": "Hohe Dolden-Glockenblume",
+   "hoehe_cm": "100-150",
+   "boden": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "ph": [
+    1,
+    3
+   ],
+   "licht": [
+    1,
+    2
+   ],
+   "wind": [
+    1,
+    2
+   ],
+   "bestaeuber": [
+    1,
+    2,
+    3,
+    6,
+    8,
+    11,
+    7
+   ],
+   "bluete": [
+    5,
+    6,
+    7
+   ],
+   "gras": false,
+   "untersaat_moeglich": false,
+   "nur_kombination": false,
+   "flugroute": true,
+   "farbe": "#ccccff"
+  },
+  {
+   "slug": "campanula-latifolia",
+   "botanisch": "Campanula latifolia",
+   "deutsch": "Breitblättrige Glockenblume",
+   "hoehe_cm": "100-150",
+   "boden": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "ph": [
+    1,
+    2,
+    3
+   ],
+   "licht": [
+    1,
+    2
+   ],
+   "wind": [
+    1,
+    2
+   ],
+   "bestaeuber": [
+    2,
+    3
+   ],
+   "bluete": [
+    4,
+    5,
+    6
+   ],
+   "gras": false,
+   "untersaat_moeglich": false,
+   "nur_kombination": false,
+   "flugroute": true,
+   "farbe": "#9304D0"
+  },
+  {
+   "slug": "carex-divulsa",
+   "botanisch": "Carex divulsa",
+   "deutsch": "Westfälische Segge",
+   "hoehe_cm": "10-50",
+   "boden": [
+    1,
+    4,
+    2,
+    3
+   ],
+   "ph": [
+    2,
+    3,
+    1
+   ],
+   "licht": [
+    3,
+    2,
+    1
+   ],
+   "wind": [
+    1,
+    2
+   ],
+   "bestaeuber": [],
+   "bluete": [
+    3,
+    4
+   ],
+   "gras": true,
+   "untersaat_moeglich": false,
+   "nur_kombination": false,
+   "flugroute": false,
+   "farbe": "#F9F7F7"
+  },
+  {
+   "slug": "carex-remota",
+   "botanisch": "Carex remota",
+   "deutsch": "Winkel-Segge",
+   "hoehe_cm": "10-50",
+   "boden": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "ph": [
+    3,
+    2,
+    1
+   ],
+   "licht": [
+    1,
+    2
+   ],
+   "wind": [
+    1,
+    2
+   ],
+   "bestaeuber": [],
+   "bluete": [
+    4,
+    5,
+    6
+   ],
+   "gras": true,
+   "untersaat_moeglich": false,
+   "nur_kombination": false,
+   "flugroute": false,
+   "farbe": "#E4FFB5"
+  },
+  {
+   "slug": "caryopteris-x-clandonensis",
+   "botanisch": "Caryopteris x clandonensis",
+   "deutsch": "Cladon Bartblume",
+   "hoehe_cm": "50-100",
+   "boden": [
+    1,
+    2,
+    3
+   ],
+   "ph": [
+    1,
+    2,
+    3
+   ],
+   "licht": [
+    1
+   ],
+   "wind": [
+    2
+   ],
+   "bestaeuber": [
+    2,
+    11,
+    1
+   ],
+   "bluete": [
+    6,
+    7,
+    8
+   ],
+   "gras": false,
+   "untersaat_moeglich": false,
+   "nur_kombination": false,
+   "flugroute": true,
+   "farbe": "#7B78FF"
+  },
+  {
+   "slug": "centaurea-atropurpurea",
+   "botanisch": "Centaurea atropurpurea",
+   "deutsch": "Purpur-Flockenblume",
+   "hoehe_cm": "50-100",
+   "boden": [
+    1,
+    2,
+    3
+   ],
+   "ph": [
+    1,
+    2,
+    3
+   ],
+   "licht": [
+    1
+   ],
+   "wind": [
+    1,
+    2
+   ],
+   "bestaeuber": [
+    1,
+    2,
+    3,
+    8
+   ],
+   "bluete": [
+    4,
+    5,
+    6
+   ],
+   "gras": false,
+   "untersaat_moeglich": false,
+   "nur_kombination": false,
+   "flugroute": true,
+   "farbe": "#A91414"
+  },
+  {
+   "slug": "centaurea-montana",
+   "botanisch": "Centaurea montana",
+   "deutsch": "Berg-Flockenblume",
+   "hoehe_cm": "10-50",
+   "boden": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "ph": [
+    1,
+    2,
+    3
+   ],
+   "licht": [
+    1,
+    2
+   ],
+   "wind": [
+    1,
+    2
+   ],
+   "bestaeuber": [
+    1,
+    2,
+    3,
+    6,
+    8,
+    11
+   ],
+   "bluete": [
+    4,
+    5,
+    6
+   ],
+   "gras": false,
+   "untersaat_moeglich": true,
+   "nur_kombination": false,
+   "flugroute": true,
+   "farbe": "#7430CD"
+  },
+  {
+   "slug": "centaurea-nigra",
+   "botanisch": "Centaurea nigra",
+   "deutsch": "Schwarze Flockenblume",
+   "hoehe_cm": "50-100",
+   "boden": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "ph": [
+    1,
+    2,
+    3
+   ],
+   "licht": [
+    1,
+    2
+   ],
+   "wind": [
+    1,
+    2
+   ],
+   "bestaeuber": [
+    1,
+    2,
+    3,
+    6,
+    8,
+    11
+   ],
+   "bluete": [
+    4,
+    5,
+    6,
+    7
+   ],
+   "gras": false,
+   "untersaat_moeglich": true,
+   "nur_kombination": false,
+   "flugroute": true,
+   "farbe": "#F26DFF"
+  },
+  {
+   "slug": "cichorium-intybus",
+   "botanisch": "Cichorium intybus",
+   "deutsch": "Wegwarte",
+   "hoehe_cm": "100-150",
+   "boden": [
+    1,
+    2,
+    3
+   ],
+   "ph": [
+    1,
+    2,
+    3
+   ],
+   "licht": [
+    1
+   ],
+   "wind": [
+    1,
+    2
+   ],
+   "bestaeuber": [
+    1,
+    2,
+    6,
+    7,
+    9,
+    8,
+    3
+   ],
+   "bluete": [
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+   ],
+   "gras": false,
+   "untersaat_moeglich": true,
+   "nur_kombination": false,
+   "flugroute": true,
+   "farbe": "#6699ff"
+  },
+  {
+   "slug": "cirsium-rivulare-atropurpureum",
+   "botanisch": "Cirsium rivulare 'Atropurpureum'",
+   "deutsch": "Bach-Kratzdistel 'Atropurpureum'",
+   "hoehe_cm": "100-150",
+   "boden": [
+    1,
+    2,
+    3
+   ],
+   "ph": [
+    1,
+    2,
+    3
+   ],
+   "licht": [
+    1
+   ],
+   "wind": [
+    1,
+    2
+   ],
+   "bestaeuber": [
+    1,
+    2,
+    3,
+    8
+   ],
+   "bluete": [
+    4,
+    5,
+    6
+   ],
+   "gras": false,
+   "untersaat_moeglich": false,
+   "nur_kombination": false,
+   "flugroute": true,
+   "farbe": "#D01F42"
+  },
+  {
+   "slug": "clematis-heracleifolia",
+   "botanisch": "Clematis heracleifolia",
+   "deutsch": "Krautige Garten-Waldrebe",
+   "hoehe_cm": "50-100",
+   "boden": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "ph": [
+    1,
+    2,
+    3
+   ],
+   "licht": [
+    1
+   ],
+   "wind": [
+    1,
+    2
+   ],
+   "bestaeuber": [
+    11,
+    8
+   ],
+   "bluete": [
+    5,
+    6,
+    7
+   ],
+   "gras": false,
+   "untersaat_moeglich": false,
+   "nur_kombination": false,
+   "flugroute": false,
+   "farbe": "#9084CE"
+  },
+  {
+   "slug": "crambe-cordifolia",
+   "botanisch": "Crambe cordifolia",
+   "deutsch": "Riesen-Schleierkraut",
+   "hoehe_cm": "150-200",
+   "boden": [
+    1,
+    2,
+    3
+   ],
+   "ph": [
+    1,
+    2,
+    3
+   ],
+   "licht": [
+    1,
+    2
+   ],
+   "wind": [
+    2
+   ],
+   "bestaeuber": [
+    6,
+    7
+   ],
+   "bluete": [
+    4,
+    5
+   ],
+   "gras": false,
+   "untersaat_moeglich": false,
+   "nur_kombination": false,
+   "flugroute": false,
+   "farbe": "#FEF6F6"
+  },
+  {
+   "slug": "cynara-cardunculus",
+   "botanisch": "Cynara cardunculus (Scolymus Group)",
+   "deutsch": "Wilde Artischocke",
+   "hoehe_cm": "150-250",
+   "boden": [
+    1,
+    2,
+    3
+   ],
+   "ph": [
+    1,
+    2,
+    3
+   ],
+   "licht": [
+    1
+   ],
+   "wind": [
+    2
+   ],
+   "bestaeuber": [
+    2,
+    3
+   ],
+   "bluete": [
+    5,
+    6,
+    7
+   ],
+   "gras": false,
+   "untersaat_moeglich": false,
+   "nur_kombination": false,
+   "flugroute": true,
+   "farbe": "#E2B8FF"
+  },
+  {
+   "slug": "dipsacus-fullonum",
+   "botanisch": "Dipsacus fullonum",
+   "deutsch": "Wilde Karde",
+   "hoehe_cm": "150-250",
+   "boden": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "ph": [
+    1,
+    2,
+    3
+   ],
+   "licht": [
+    1,
+    2
+   ],
+   "wind": [
+    1
+   ],
+   "bestaeuber": [
+    2,
+    6,
+    7,
+    8,
+    9,
+    11
+   ],
+   "bluete": [
+    5,
+    6
+   ],
+   "gras": false,
+   "untersaat_moeglich": true,
+   "nur_kombination": false,
+   "flugroute": true,
+   "farbe": "#F088F0"
+  },
+  {
+   "slug": "echinacea-paradoxa",
+   "botanisch": "Echinacea paradoxa",
+   "deutsch": "Gelber Sonnenhut",
+   "hoehe_cm": "50-100",
+   "boden": [
+    1,
+    2,
+    3
+   ],
+   "ph": [
+    1,
+    2,
+    3
+   ],
+   "licht": [
+    1
+   ],
+   "wind": [
+    1,
+    2
+   ],
+   "bestaeuber": [
+    1,
+    2,
+    3,
+    8
+   ],
+   "bluete": [
+    4,
+    5,
+    6,
+    7
+   ],
+   "gras": false,
+   "untersaat_moeglich": true,
+   "nur_kombination": false,
+   "flugroute": true,
+   "farbe": "#FFC000"
+  },
+  {
+   "slug": "echinops-bannaticus-taplow-blue",
+   "botanisch": "Echinops bannaticus 'Taplow Blue'",
+   "deutsch": "Banater Kugeldistel 'Taplow Blue'",
+   "hoehe_cm": "100-150",
+   "boden": [
+    1,
+    2,
+    3
+   ],
+   "ph": [
+    1,
+    2,
+    3
+   ],
+   "licht": [
+    1,
+    2
+   ],
+   "wind": [
+    1
+   ],
+   "bestaeuber": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    9
+   ],
+   "bluete": [
+    5,
+    6
+   ],
+   "gras": false,
+   "untersaat_moeglich": false,
+   "nur_kombination": false,
+   "flugroute": true,
+   "farbe": "#7B68EE"
+  },
+  {
+   "slug": "echinops-ritro",
+   "botanisch": "Echinops ritro",
+   "deutsch": "Kugeldistel",
+   "hoehe_cm": "50-100",
+   "boden": [
+    1,
+    2,
+    3
+   ],
+   "ph": [
+    1,
+    2,
+    3
+   ],
+   "licht": [
+    2,
+    1
+   ],
+   "wind": [
+    1,
+    2
+   ],
+   "bestaeuber": [
+    1,
+    2,
+    3,
+    5,
+    4,
+    8,
+    6,
+    7
+   ],
+   "bluete": [
+    5,
+    6,
+    7
+   ],
+   "gras": false,
+   "untersaat_moeglich": false,
+   "nur_kombination": false,
+   "flugroute": true,
+   "farbe": "#6666ff"
+  },
+  {
+   "slug": "echinops-sphaerocephalus-arctic-glow",
+   "botanisch": "Echinops sphaerocephalus 'Arctic Glow'",
+   "deutsch": "Kugeldistel 'Arctic Glow'",
+   "hoehe_cm": "50-100",
+   "boden": [
+    1,
+    2,
+    3
+   ],
+   "ph": [
+    1,
+    2,
+    3
+   ],
+   "licht": [
+    1
+   ],
+   "wind": [
+    1,
+    2
+   ],
+   "bestaeuber": [
+    1,
+    2,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+   ],
+   "bluete": [
+    5,
+    6
+   ],
+   "gras": false,
+   "untersaat_moeglich": false,
+   "nur_kombination": false,
+   "flugroute": true,
+   "farbe": "#F5FAEF"
+  },
+  {
+   "slug": "erica-vagans-valerie-proudley",
+   "botanisch": "Erica vagans 'Valerie Proudley'",
+   "deutsch": "Cornwall-Heide 'Valerie Proudley'",
+   "hoehe_cm": "10-20",
+   "boden": [
+    4,
+    3,
+    2
+   ],
+   "ph": [
+    2,
+    1
+   ],
+   "licht": [
+    1
+   ],
+   "wind": [
+    1,
+    2
+   ],
+   "bestaeuber": [
+    1,
+    2,
+    3,
+    6,
+    7,
+    8,
+    11
+   ],
+   "bluete": [
+    5,
+    6,
+    7
+   ],
+   "gras": false,
+   "untersaat_moeglich": false,
+   "nur_kombination": false,
+   "flugroute": true,
+   "farbe": "#F3F0E9"
+  },
+  {
+   "slug": "eryngium-alpinum",
+   "botanisch": "Eryngium alpinum",
+   "deutsch": "Alpen-Mannstreu",
+   "hoehe_cm": "50-100",
+   "boden": [
+    1,
+    2,
+    3
+   ],
+   "ph": [
+    1,
+    2,
+    3
+   ],
+   "licht": [
+    1
+   ],
+   "wind": [
+    1
+   ],
+   "bestaeuber": [
+    1,
+    2,
+    3,
+    6,
+    7,
+    8,
+    9,
+    4,
+    5,
+    11
+   ],
+   "bluete": [
+    5,
+    6,
+    7,
+    8
+   ],
+   "gras": false,
+   "untersaat_moeglich": true,
+   "nur_kombination": false,
+   "flugroute": true,
+   "farbe": "#1E90FF"
+  },
+  {
+   "slug": "erysimum-bowles-s-mauve",
+   "botanisch": "Erysimum 'Bowles's Mauve'",
+   "deutsch": "Goldlack 'Bowles Mauve'",
+   "hoehe_cm": "50-100",
+   "boden": [
+    1,
+    2,
+    3
+   ],
+   "ph": [
+    1,
+    3
+   ],
+   "licht": [
+    1
+   ],
+   "wind": [
+    1,
+    2
+   ],
+   "bestaeuber": [
+    2,
+    3,
+    8
+   ],
+   "bluete": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "gras": false,
+   "untersaat_moeglich": false,
+   "nur_kombination": false,
+   "flugroute": true,
+   "farbe": "#C625F5"
+  },
+  {
+   "slug": "euphorbia-amygdaloides-var-robbiae",
+   "botanisch": "Euphorbia amygdaloides var. robbiae",
+   "deutsch": "Robb-Wolfsmilch",
+   "hoehe_cm": "10-50",
+   "boden": [
+    1,
+    2,
+    3
+   ],
+   "ph": [
+    1,
+    2,
+    3
+   ],
+   "licht": [
+    1,
+    2,
+    3
+   ],
+   "wind": [
+    1,
+    2
+   ],
+   "bestaeuber": [
+    1,
+    2,
+    3,
+    6,
+    7
+   ],
+   "bluete": [
+    2,
+    3,
+    4
+   ],
+   "gras": false,
+   "untersaat_moeglich": false,
+   "nur_kombination": false,
+   "flugroute": true,
+   "farbe": "#DFFE0D"
+  },
+  {
+   "slug": "euphorbia-seguieriana-ssp-niciciana",
+   "botanisch": "Euphorbia seguieriana ssp. niciciana",
+   "deutsch": "Steppen-Wolfsmilch",
+   "hoehe_cm": "10-50",
+   "boden": [
+    1,
+    2,
+    3
+   ],
+   "ph": [
+    2,
+    1,
+    3
+   ],
+   "licht": [
+    1
+   ],
+   "wind": [
+    1,
+    2
+   ],
+   "bestaeuber": [
+    1,
+    3,
+    4,
+    5,
+    6,
+    7,
+    9
+   ],
+   "bluete": [
+    3,
+    4,
+    5,
+    6
+   ],
+   "gras": false,
+   "untersaat_moeglich": false,
+   "nur_kombination": false,
+   "flugroute": true,
+   "farbe": "#DFFF01"
+  },
+  {
+   "slug": "ficaria-verna-subsp-verna",
+   "botanisch": "Ficaria verna subsp. verna",
+   "deutsch": "Scharbockskraut",
+   "hoehe_cm": "10",
+   "boden": [
+    2
+   ],
+   "ph": [
+    1,
+    2,
+    3
+   ],
+   "licht": [
+    2,
+    3
+   ],
+   "wind": [
+    1,
+    2
+   ],
+   "bestaeuber": [
+    6,
+    7
+   ],
+   "bluete": [
+    1,
+    2,
+    3
+   ],
+   "gras": false,
+   "untersaat_moeglich": true,
+   "nur_kombination": false,
+   "flugroute": false,
+   "farbe": "#FFF909"
+  },
+  {
+   "slug": "filipendula-ulmaria",
+   "botanisch": "Filipendula ulmaria",
+   "deutsch": "Echtes Mädesüß",
+   "hoehe_cm": "50-100",
+   "boden": [
+    2,
+    4
+   ],
+   "ph": [
+    1,
+    2,
+    3
+   ],
+   "licht": [
+    1,
+    2
+   ],
+   "wind": [
+    1,
+    2
+   ],
+   "bestaeuber": [
+    1,
+    2,
+    3,
+    6,
+    7,
+    9,
+    11
+   ],
+   "bluete": [
+    4,
+    5,
+    6,
+    7
+   ],
+   "gras": false,
+   "untersaat_moeglich": false,
+   "nur_kombination": false,
+   "flugroute": true,
+   "farbe": "#F9F3E6"
+  },
+  {
+   "slug": "foeniculum-vulgare",
+   "botanisch": "Foeniculum vulgare",
+   "deutsch": "Fenchel",
+   "hoehe_cm": "150-200",
+   "boden": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "ph": [
+    1,
+    2,
+    3
+   ],
+   "licht": [
+    1,
+    2
+   ],
+   "wind": [
+    2
+   ],
+   "bestaeuber": [
+    2,
+    3,
+    4,
+    6,
+    7,
+    9
+   ],
+   "bluete": [
+    5,
+    6,
+    7
+   ],
+   "gras": false,
+   "untersaat_moeglich": false,
+   "nur_kombination": false,
+   "flugroute": true,
+   "farbe": "#FFF026"
+  },
+  {
+   "slug": "genista-lydia",
+   "botanisch": "Genista lydia",
+   "deutsch": "Steinginster",
+   "hoehe_cm": "10-50",
+   "boden": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "ph": [
+    1,
+    2,
+    3
+   ],
+   "licht": [
+    1
+   ],
+   "wind": [
+    1,
+    2
+   ],
+   "bestaeuber": [
+    2,
+    3
+   ],
+   "bluete": [
+    3,
+    4
+   ],
+   "gras": false,
+   "untersaat_moeglich": false,
+   "nur_kombination": false,
+   "flugroute": true,
+   "farbe": "#F2D706"
+  },
+  {
+   "slug": "geranium-cantabrigiense-biokovo",
+   "botanisch": "Geranium × cantabrigiense 'Biokovo'",
+   "deutsch": "Cambridge Storchschnabel 'Biokovo'",
+   "hoehe_cm": "10-30",
+   "boden": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "ph": [
+    1,
+    2,
+    3
+   ],
+   "licht": [
+    1,
+    2,
+    3
+   ],
+   "wind": [
+    1,
+    2
+   ],
+   "bestaeuber": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    11
+   ],
+   "bluete": [
+    4,
+    5,
+    6
+   ],
+   "gras": false,
+   "untersaat_moeglich": false,
+   "nur_kombination": false,
+   "flugroute": true,
+   "farbe": "#FADADD"
+  },
+  {
+   "slug": "geranium-macrorrhizum-bevan-s-variety",
+   "botanisch": "Geranium macrorrhizum 'Bevan's Variety'",
+   "deutsch": "Garten-Storchschnabel 'Bevan´s Variety'",
+   "hoehe_cm": "10-50",
+   "boden": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "ph": [
+    1,
+    2,
+    3
+   ],
+   "licht": [
+    1,
+    2,
+    3
+   ],
+   "wind": [
+    1,
+    2
+   ],
+   "bestaeuber": [
+    2,
+    3
+   ],
+   "bluete": [
+    3,
+    4,
+    5
+   ],
+   "gras": false,
+   "untersaat_moeglich": false,
+   "nur_kombination": false,
+   "flugroute": true,
+   "farbe": "#FF4CEA"
+  },
+  {
+   "slug": "geranium-melinda",
+   "botanisch": "Geranium 'Melinda'",
+   "deutsch": "Storchschnabel 'Melinda'",
+   "hoehe_cm": "10-50",
+   "boden": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "ph": [
+    1,
+    2,
+    3
+   ],
+   "licht": [
+    1,
+    2,
+    3
+   ],
+   "wind": [
+    1,
+    2
+   ],
+   "bestaeuber": [
+    2,
+    3
+   ],
+   "bluete": [
+    4,
+    5,
+    6
+   ],
+   "gras": false,
+   "untersaat_moeglich": true,
+   "nur_kombination": false,
+   "flugroute": true,
+   "farbe": "#FDD1F5"
+  },
+  {
+   "slug": "geranium-phaeum-lily-lovell",
+   "botanisch": "Geranium phaeum 'Lily Lovell'",
+   "deutsch": "Brauner Storchschnabel 'Lily Lovell'",
+   "hoehe_cm": "50-100",
+   "boden": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "ph": [
+    1,
+    2,
+    3
+   ],
+   "licht": [
+    1,
+    2,
+    3
+   ],
+   "wind": [
+    1,
+    2
+   ],
+   "bestaeuber": [
+    2
+   ],
+   "bluete": [
+    3,
+    4
+   ],
+   "gras": false,
+   "untersaat_moeglich": false,
+   "nur_kombination": false,
+   "flugroute": true,
+   "farbe": "#470377"
+  },
+  {
+   "slug": "geranium-rozanne",
+   "botanisch": "Geranium 'Rozanne'",
+   "deutsch": "Storchschnabel 'Rozanne'",
+   "hoehe_cm": "10-50",
+   "boden": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "ph": [
+    1,
+    2,
+    3
+   ],
+   "licht": [
+    1,
+    2
+   ],
+   "wind": [
+    1,
+    2
+   ],
+   "bestaeuber": [
+    1,
+    2,
+    3,
+    8,
+    11
+   ],
+   "bluete": [
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "gras": false,
+   "untersaat_moeglich": false,
+   "nur_kombination": false,
+   "flugroute": true,
+   "farbe": "#7E54E8"
+  },
+  {
+   "slug": "geranium-sanguineum",
+   "botanisch": "Geranium sanguineum",
+   "deutsch": "Blutroter Storchschnabel",
+   "hoehe_cm": "10-20",
+   "boden": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "ph": [
+    1,
+    2,
+    3
+   ],
+   "licht": [
+    1
+   ],
+   "wind": [
+    1,
+    2
+   ],
+   "bestaeuber": [
+    1,
+    2
+   ],
+   "bluete": [
+    3,
+    4,
+    5
+   ],
+   "gras": false,
+   "untersaat_moeglich": false,
+   "nur_kombination": true,
+   "flugroute": true,
+   "farbe": "#D90E9D"
+  },
+  {
+   "slug": "geranium-sweet-heidy",
+   "botanisch": "Geranium 'Sweet Heidy'",
+   "deutsch": "Storchschnabel 'Sweet Heidy'",
+   "hoehe_cm": "10-50",
+   "boden": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "ph": [
+    1,
+    2,
+    3
+   ],
+   "licht": [
+    1,
+    2,
+    3
+   ],
+   "wind": [
+    1,
+    2
+   ],
+   "bestaeuber": [
+    2,
+    3
+   ],
+   "bluete": [
+    4,
+    5,
+    6,
+    7
+   ],
+   "gras": false,
+   "untersaat_moeglich": true,
+   "nur_kombination": false,
+   "flugroute": true,
+   "farbe": "#CF79F8"
+  },
+  {
+   "slug": "geranium-sylvaticum",
+   "botanisch": "Geranium sylvaticum",
+   "deutsch": "Wald-Storchschnabel",
+   "hoehe_cm": "50-100",
+   "boden": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "ph": [
+    1,
+    2,
+    3
+   ],
+   "licht": [
+    1,
+    2
+   ],
+   "wind": [
+    1,
+    2
+   ],
+   "bestaeuber": [
+    2,
+    3,
+    8,
+    7
+   ],
+   "bluete": [
+    3,
+    4,
+    5
+   ],
+   "gras": false,
+   "untersaat_moeglich": false,
+   "nur_kombination": false,
+   "flugroute": true,
+   "farbe": "#CA6FFF"
+  },
+  {
+   "slug": "geum-rivale",
+   "botanisch": "Geum rivale",
+   "deutsch": "Bach-Nelkenwurz",
+   "hoehe_cm": "10-50",
+   "boden": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "ph": [
+    1,
+    2,
+    3
+   ],
+   "licht": [
+    1,
+    2
+   ],
+   "wind": [
+    2,
+    1
+   ],
+   "bestaeuber": [
+    1,
+    2,
+    3,
+    6,
+    7,
+    8,
+    9
+   ],
+   "bluete": [
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "gras": false,
+   "untersaat_moeglich": true,
+   "nur_kombination": false,
+   "flugroute": true,
+   "farbe": "#cc6666"
+  },
+  {
+   "slug": "helenium-moerheim-beauty",
+   "botanisch": "Helenium 'Moerheim Beauty'",
+   "deutsch": "Sonnenbraut 'Moerheim Beauty'",
+   "hoehe_cm": "50-100",
+   "boden": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "ph": [
+    1,
+    2,
+    3
+   ],
+   "licht": [
+    1
+   ],
+   "wind": [
+    1,
+    2
+   ],
+   "bestaeuber": [
+    1,
+    2,
+    3
+   ],
+   "bluete": [
+    4,
+    5,
+    6
+   ],
+   "gras": false,
+   "untersaat_moeglich": false,
+   "nur_kombination": false,
+   "flugroute": true,
+   "farbe": "#FF3400"
+  },
+  {
+   "slug": "helianthemum-nummularium",
+   "botanisch": "Helianthemum nummularium",
+   "deutsch": "Gelbes Sonnenröschen",
+   "hoehe_cm": "10-20",
+   "boden": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "ph": [
+    1,
+    2,
+    3
+   ],
+   "licht": [
+    1
+   ],
+   "wind": [
+    1,
+    2
+   ],
+   "bestaeuber": [
+    1,
+    2,
+    3
+   ],
+   "bluete": [
+    3,
+    4,
+    5
+   ],
+   "gras": false,
+   "untersaat_moeglich": true,
+   "nur_kombination": false,
+   "flugroute": true,
+   "farbe": "#F4FF02"
+  },
+  {
+   "slug": "helichrysum-italicum",
+   "botanisch": "Helichrysum italicum",
+   "deutsch": "Italienische Strohblume",
+   "hoehe_cm": "10-50",
+   "boden": [
+    1,
+    2
+   ],
+   "ph": [
+    1,
+    3
+   ],
+   "licht": [
+    1
+   ],
+   "wind": [
+    2
+   ],
+   "bestaeuber": [
+    3
+   ],
+   "bluete": [
+    4,
+    5,
+    6,
+    7
+   ],
+   "gras": false,
+   "untersaat_moeglich": false,
+   "nur_kombination": false,
+   "flugroute": true,
+   "farbe": "#FFD600"
+  },
+  {
+   "slug": "helleborus-foetidus",
+   "botanisch": "Helleborus foetidus",
+   "deutsch": "Stinkende Nieswurz",
+   "hoehe_cm": "50-100",
+   "boden": [
+    1,
+    2,
+    4
+   ],
+   "ph": [
+    1,
+    3
+   ],
+   "licht": [
+    1,
+    2
+   ],
+   "wind": [
+    2
+   ],
+   "bestaeuber": [
+    2,
+    1,
+    3
+   ],
+   "bluete": [
+    1,
+    2,
+    9
+   ],
+   "gras": false,
+   "untersaat_moeglich": false,
+   "nur_kombination": false,
+   "flugroute": true,
+   "farbe": "#ADFF2F"
+  },
+  {
+   "slug": "hylotelephium-spectabile-brilliant-group-brilliant",
+   "botanisch": "Hylotelephium spectabile (Brilliant Group) 'Brilliant'",
+   "deutsch": "Prächtige Fetthenne 'Brilliant'",
+   "hoehe_cm": "10-50",
+   "boden": [
+    1,
+    2,
+    3
+   ],
+   "ph": [
+    1,
+    3
+   ],
+   "licht": [
+    1
+   ],
+   "wind": [
+    1
+   ],
+   "bestaeuber": [
+    1,
+    2,
+    3,
+    6,
+    8,
+    9,
+    11,
+    7
+   ],
+   "bluete": [
+    6,
+    7,
+    8
+   ],
+   "gras": false,
+   "untersaat_moeglich": false,
+   "nur_kombination": false,
+   "flugroute": true,
+   "farbe": "#F95F92"
+  },
+  {
+   "slug": "hylotelephium-telephium-karfunkelstein",
+   "botanisch": "Hylotelephium telephium (Atropurpureum Group) 'Karfunkelstein'",
+   "deutsch": "Dunkle Fetthenne 'Karfunkelstein'",
+   "hoehe_cm": "10-50",
+   "boden": [
+    1,
+    2,
+    3
+   ],
+   "ph": [
+    1,
+    3
+   ],
+   "licht": [
+    1
+   ],
+   "wind": [
+    1,
+    2
+   ],
+   "bestaeuber": [
+    1,
+    2,
+    3,
+    6,
+    8,
+    11,
+    9,
+    7
+   ],
+   "bluete": [
+    6,
+    7
+   ],
+   "gras": false,
+   "untersaat_moeglich": false,
+   "nur_kombination": false,
+   "flugroute": true,
+   "farbe": "#ff6699"
+  },
+  {
+   "slug": "hypericum-calycinum",
+   "botanisch": "Hypericum calycinum",
+   "deutsch": "Großkelchiges Johanniskraut",
+   "hoehe_cm": "50-100",
+   "boden": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "ph": [
+    1,
+    2,
+    3
+   ],
+   "licht": [
+    1,
+    2,
+    3
+   ],
+   "wind": [
+    1,
+    2
+   ],
+   "bestaeuber": [
+    1,
+    2,
+    3,
+    6
+   ],
+   "bluete": [
+    5,
+    6,
+    7
+   ],
+   "gras": false,
+   "untersaat_moeglich": false,
+   "nur_kombination": false,
+   "flugroute": true,
+   "farbe": "#FFF300"
+  },
+  {
+   "slug": "inula-magnifica-sonnenstrahl",
+   "botanisch": "Inula magnifica 'Sonnenstrahl'",
+   "deutsch": "Hoher Alant 'Sonnenstrahl'",
+   "hoehe_cm": "150-250",
+   "boden": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "ph": [
+    1,
+    2,
+    3
+   ],
+   "licht": [
+    2
+   ],
+   "wind": [
+    1,
+    2
+   ],
+   "bestaeuber": [
+    1,
+    2,
+    3,
+    8,
+    9
+   ],
+   "bluete": [
+    4,
+    5,
+    6
+   ],
+   "gras": false,
+   "untersaat_moeglich": true,
+   "nur_kombination": false,
+   "flugroute": true,
+   "farbe": "#FFC500"
+  },
+  {
+   "slug": "knautia-arvensis",
+   "botanisch": "Knautia arvensis",
+   "deutsch": "Acker-Witwenblume",
+   "hoehe_cm": "100-150",
+   "boden": [
+    1,
+    2,
+    3
+   ],
+   "ph": [
+    1,
+    3
+   ],
+   "licht": [
+    1
+   ],
+   "wind": [
+    1,
+    2
+   ],
+   "bestaeuber": [
+    1,
+    2,
+    3,
+    6,
+    8,
+    11
+   ],
+   "bluete": [
+    5,
+    6
+   ],
+   "gras": false,
+   "untersaat_moeglich": true,
+   "nur_kombination": false,
+   "flugroute": true,
+   "farbe": "#EE82EE"
+  },
+  {
+   "slug": "lamium-maculatum-white-nancy",
+   "botanisch": "Lamium maculatum 'White Nancy'",
+   "deutsch": "Gefleckte Taubnessel 'White Nancy'",
+   "hoehe_cm": "10-20",
+   "boden": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "ph": [
+    1,
+    2,
+    3
+   ],
+   "licht": [
+    2,
+    3
+   ],
+   "wind": [
+    2
+   ],
+   "bestaeuber": [
+    2
+   ],
+   "bluete": [
+    3,
+    4,
+    5
+   ],
+   "gras": false,
+   "untersaat_moeglich": false,
+   "nur_kombination": false,
+   "flugroute": true,
+   "farbe": "#FBFBFB"
+  },
+  {
+   "slug": "lavandula-angustifolia-hidcote",
+   "botanisch": "Lavandula angustifolia 'Hidcote'",
+   "deutsch": "Echter Lavendel 'Hidcote Blue'",
+   "hoehe_cm": "10-50",
+   "boden": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "ph": [
+    1,
+    2,
+    3
+   ],
+   "licht": [
+    1
+   ],
+   "wind": [
+    2
+   ],
+   "bestaeuber": [
+    1,
+    2,
+    3,
+    8,
+    11,
+    6,
+    7
+   ],
+   "bluete": [
+    5,
+    6,
+    7
+   ],
+   "gras": false,
+   "untersaat_moeglich": false,
+   "nur_kombination": false,
+   "flugroute": true,
+   "farbe": "#8E55DA"
+  },
+  {
+   "slug": "lavandula-angustifolia-munstead",
+   "botanisch": "Lavandula angustifolia 'Munstead'",
+   "deutsch": "Echter Lavendel 'Munstead'",
+   "hoehe_cm": "10-50",
+   "boden": [
+    1,
+    2,
+    3
+   ],
+   "ph": [
+    1,
+    2,
+    3
+   ],
+   "licht": [
+    1
+   ],
+   "wind": [
+    2
+   ],
+   "bestaeuber": [
+    2,
+    1,
+    3,
+    8,
+    11,
+    6,
+    7
+   ],
+   "bluete": [
+    5,
+    6,
+    7
+   ],
+   "gras": false,
+   "untersaat_moeglich": false,
+   "nur_kombination": false,
+   "flugroute": true,
+   "farbe": "#8C30E1"
+  },
+  {
+   "slug": "lavandula-x-intermedia-grosso",
+   "botanisch": "Lavandula x intermedia 'Grosso'",
+   "deutsch": "Provence-Lavendel 'Grosso'",
+   "hoehe_cm": "50-100",
+   "boden": [
+    1,
+    2,
+    3
+   ],
+   "ph": [
+    1,
+    2,
+    3
+   ],
+   "licht": [
+    1
+   ],
+   "wind": [
+    2
+   ],
+   "bestaeuber": [
+    1,
+    2,
+    3,
+    8,
+    11
+   ],
+   "bluete": [
+    5,
+    6
+   ],
+   "gras": false,
+   "untersaat_moeglich": false,
+   "nur_kombination": false,
+   "flugroute": true,
+   "farbe": "#A579FD"
+  },
+  {
+   "slug": "leucanthemum-vulgare",
+   "botanisch": "Leucanthemum vulgare",
+   "deutsch": "Magerwiesen-Margerite",
+   "hoehe_cm": "50-100",
+   "boden": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "ph": [
+    1,
+    2,
+    3
+   ],
+   "licht": [
+    1,
+    2
+   ],
+   "wind": [
+    1,
+    2
+   ],
+   "bestaeuber": [
+    1,
+    3,
+    6,
+    7,
+    8,
+    9,
+    11
+   ],
+   "bluete": [
+    4,
+    5,
+    6
+   ],
+   "gras": false,
+   "untersaat_moeglich": true,
+   "nur_kombination": false,
+   "flugroute": true,
+   "farbe": "#F3F6F0"
+  },
+  {
+   "slug": "levisticum-officinale",
+   "botanisch": "Levisticum officinale",
+   "deutsch": "Liebstöckel",
+   "hoehe_cm": "150-200",
+   "boden": [
+    2
+   ],
+   "ph": [
+    1,
+    2,
+    3
+   ],
+   "licht": [
+    1
+   ],
+   "wind": [
+    1,
+    2
+   ],
+   "bestaeuber": [
+    3,
+    4,
+    5,
+    6,
+    9
+   ],
+   "bluete": [
+    5,
+    6
+   ],
+   "gras": false,
+   "untersaat_moeglich": false,
+   "nur_kombination": false,
+   "flugroute": false,
+   "farbe": "#EEFF6C"
+  },
+  {
+   "slug": "liatris-spicata",
+   "botanisch": "Liatris spicata",
+   "deutsch": "Prachtscharte",
+   "hoehe_cm": "50-100",
+   "boden": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "ph": [
+    1,
+    2,
+    3
+   ],
+   "licht": [
+    1
+   ],
+   "wind": [
+    1,
+    2
+   ],
+   "bestaeuber": [
+    1,
+    2,
+    3,
+    8,
+    9,
+    11
+   ],
+   "bluete": [
+    6,
+    7
+   ],
+   "gras": false,
+   "untersaat_moeglich": false,
+   "nur_kombination": false,
+   "flugroute": true,
+   "farbe": "#FF66F5"
+  },
+  {
+   "slug": "limonium-platyphyllum",
+   "botanisch": "Limonium platyphyllum",
+   "deutsch": "Strandflieder",
+   "hoehe_cm": "50-100",
+   "boden": [
+    1,
+    2,
+    3
+   ],
+   "ph": [
+    1,
+    2,
+    3
+   ],
+   "licht": [
+    1
+   ],
+   "wind": [
+    1,
+    2
+   ],
+   "bestaeuber": [
+    1,
+    6,
+    8
+   ],
+   "bluete": [
+    5,
+    6
+   ],
+   "gras": false,
+   "untersaat_moeglich": true,
+   "nur_kombination": false,
+   "flugroute": true,
+   "farbe": "#9876DD"
+  },
+  {
+   "slug": "lobelia-siphilitica",
+   "botanisch": "Lobelia siphilitica",
+   "deutsch": "Blaue Kardinals-Lobelie",
+   "hoehe_cm": "50-100",
+   "boden": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "ph": [
+    1,
+    2,
+    3
+   ],
+   "licht": [
+    1,
+    2
+   ],
+   "wind": [
+    1,
+    2
+   ],
+   "bestaeuber": [
+    2
+   ],
+   "bluete": [
+    5,
+    6,
+    7
+   ],
+   "gras": false,
+   "untersaat_moeglich": false,
+   "nur_kombination": false,
+   "flugroute": true,
+   "farbe": "#5B36FF"
+  },
+  {
+   "slug": "lotus-germanicus-syn-dorycnium-germanicum",
+   "botanisch": "Lotus germanicus (syn. Dorycnium germanicum)",
+   "deutsch": "Deutscher Backenklee",
+   "hoehe_cm": "10-50",
+   "boden": [
+    1,
+    2,
+    3
+   ],
+   "ph": [
+    1,
+    2,
+    3
+   ],
+   "licht": [
+    1
+   ],
+   "wind": [
+    2
+   ],
+   "bestaeuber": [
+    2,
+    3,
+    11,
+    9,
+    6
+   ],
+   "bluete": [
+    4,
+    5,
+    6
+   ],
+   "gras": false,
+   "untersaat_moeglich": false,
+   "nur_kombination": true,
+   "flugroute": true,
+   "farbe": "#FAFBF7"
+  },
+  {
+   "slug": "luzula-nivea",
+   "botanisch": "Luzula nivea",
+   "deutsch": "Schneeweiße Hainsimse",
+   "hoehe_cm": "50-100",
+   "boden": [
+    4,
+    2,
+    3
+   ],
+   "ph": [
+    1,
+    2,
+    3
+   ],
+   "licht": [
+    2,
+    1
+   ],
+   "wind": [
+    1,
+    2
+   ],
+   "bestaeuber": [],
+   "bluete": [
+    4,
+    5
+   ],
+   "gras": true,
+   "untersaat_moeglich": false,
+   "nur_kombination": false,
+   "flugroute": false,
+   "farbe": "#F5F8F5"
+  },
+  {
+   "slug": "lysimachia-ephemerum",
+   "botanisch": "Lysimachia ephemerum",
+   "deutsch": "Spanischer Felberich",
+   "hoehe_cm": "50-100",
+   "boden": [
+    2,
+    4
+   ],
+   "ph": [
+    1,
+    2,
+    3
+   ],
+   "licht": [
+    1
+   ],
+   "wind": [
+    1,
+    2
+   ],
+   "bestaeuber": [
+    1,
+    2,
+    3,
+    6,
+    8
+   ],
+   "bluete": [
+    4,
+    5,
+    6
+   ],
+   "gras": false,
+   "untersaat_moeglich": false,
+   "nur_kombination": false,
+   "flugroute": true,
+   "farbe": "#FFFAFA"
+  },
+  {
+   "slug": "lythrum-salicaria",
+   "botanisch": "Lythrum salicaria",
+   "deutsch": "Gewöhnlicher Blutweiderich",
+   "hoehe_cm": "100-150",
+   "boden": [
+    2,
+    4
+   ],
+   "ph": [
+    1,
+    2,
+    3
+   ],
+   "licht": [
+    1
+   ],
+   "wind": [
+    1,
+    2
+   ],
+   "bestaeuber": [
+    1,
+    2,
+    3,
+    6,
+    7,
+    9
+   ],
+   "bluete": [
+    5,
+    6,
+    7
+   ],
+   "gras": false,
+   "untersaat_moeglich": false,
+   "nur_kombination": false,
+   "flugroute": true,
+   "farbe": "#FF00FF"
+  },
+  {
+   "slug": "lythrum-virgatum-dropmore-purple",
+   "botanisch": "Lythrum virgatum 'Dropmore Purple'",
+   "deutsch": "Ruten-Blutweiderich 'Dropmore Purple'",
+   "hoehe_cm": "100-150",
+   "boden": [
+    4,
+    2
+   ],
+   "ph": [
+    1,
+    2,
+    3
+   ],
+   "licht": [
+    1
+   ],
+   "wind": [
+    1,
+    2
+   ],
+   "bestaeuber": [
+    1,
+    2,
+    3,
+    6,
+    8,
+    11,
+    9,
+    7
+   ],
+   "bluete": [
+    4,
+    5,
+    6
+   ],
+   "gras": false,
+   "untersaat_moeglich": false,
+   "nur_kombination": false,
+   "flugroute": true,
+   "farbe": "#990099"
+  },
+  {
+   "slug": "melittis-melissophyllum",
+   "botanisch": "Melittis melissophyllum",
+   "deutsch": "Immenblatt",
+   "hoehe_cm": "10-50",
+   "boden": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "ph": [
+    1,
+    2,
+    3
+   ],
+   "licht": [
+    2
+   ],
+   "wind": [
+    2
+   ],
+   "bestaeuber": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    11
+   ],
+   "bluete": [
+    3,
+    4,
+    5,
+    6
+   ],
+   "gras": false,
+   "untersaat_moeglich": true,
+   "nur_kombination": false,
+   "flugroute": true,
+   "farbe": "#B71B70"
+  },
+  {
+   "slug": "nepeta-sibirica",
+   "botanisch": "Nepeta sibirica",
+   "deutsch": "Traubige Katzenminze",
+   "hoehe_cm": "50-100",
+   "boden": [
+    1,
+    2,
+    3
+   ],
+   "ph": [
+    1,
+    2,
+    3
+   ],
+   "licht": [
+    1
+   ],
+   "wind": [
+    1,
+    2
+   ],
+   "bestaeuber": [
+    1,
+    2,
+    3,
+    6
+   ],
+   "bluete": [
+    5,
+    6,
+    7
+   ],
+   "gras": false,
+   "untersaat_moeglich": false,
+   "nur_kombination": false,
+   "flugroute": true,
+   "farbe": "#A98BEA"
+  },
+  {
+   "slug": "nepeta-weinheim-big-blue",
+   "botanisch": "Nepeta 'Weinheim Big Blue'",
+   "deutsch": "Himalaya-Katzenminze 'Weinheim Big Blue'",
+   "hoehe_cm": "50-100",
+   "boden": [
+    1,
+    2,
+    3
+   ],
+   "ph": [
+    1,
+    2,
+    3
+   ],
+   "licht": [
+    1
+   ],
+   "wind": [
+    1,
+    2
+   ],
+   "bestaeuber": [
+    2,
+    3
+   ],
+   "bluete": [
+    4,
+    5,
+    6,
+    7
+   ],
+   "gras": false,
+   "untersaat_moeglich": false,
+   "nur_kombination": false,
+   "flugroute": true,
+   "farbe": "#9C58FF"
+  },
+  {
+   "slug": "nepeta-x-faassenii",
+   "botanisch": "Nepeta x faassenii",
+   "deutsch": "Blaue Katzenminze",
+   "hoehe_cm": "10-50",
+   "boden": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "ph": [
+    1,
+    2,
+    3
+   ],
+   "licht": [
+    1,
+    2
+   ],
+   "wind": [
+    1,
+    2
+   ],
+   "bestaeuber": [
+    1,
+    2,
+    3,
+    6,
+    8,
+    11,
+    9,
+    7
+   ],
+   "bluete": [
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "gras": false,
+   "untersaat_moeglich": false,
+   "nur_kombination": false,
+   "flugroute": true,
+   "farbe": "#6600ff"
+  },
+  {
+   "slug": "onobrychis-viciifolia",
+   "botanisch": "Onobrychis viciifolia",
+   "deutsch": "Saat-Esparsette",
+   "hoehe_cm": "50-100",
+   "boden": [
+    1,
+    2,
+    3
+   ],
+   "ph": [
+    1,
+    3
+   ],
+   "licht": [
+    1,
+    2
+   ],
+   "wind": [
+    1,
+    2
+   ],
+   "bestaeuber": [
+    1,
+    2,
+    3,
+    6,
+    7,
+    8,
+    9,
+    11
+   ],
+   "bluete": [
+    4,
+    5,
+    6
+   ],
+   "gras": false,
+   "untersaat_moeglich": false,
+   "nur_kombination": false,
+   "flugroute": true,
+   "farbe": "#FF7CA6"
+  },
+  {
+   "slug": "origanum-vulgare",
+   "botanisch": "Origanum vulgare",
+   "deutsch": "Oregano",
+   "hoehe_cm": "50-100",
+   "boden": [
+    1,
+    2,
+    3
+   ],
+   "ph": [
+    1,
+    2,
+    3
+   ],
+   "licht": [
+    1,
+    2
+   ],
+   "wind": [
+    1,
+    2
+   ],
+   "bestaeuber": [
+    1,
+    2,
+    3,
+    6,
+    8
+   ],
+   "bluete": [
+    5,
+    6,
+    7
+   ],
+   "gras": false,
+   "untersaat_moeglich": false,
+   "nur_kombination": false,
+   "flugroute": true,
+   "farbe": "#FF69B4"
+  },
+  {
+   "slug": "papaver-orientale-karine",
+   "botanisch": "Papaver orientale 'Karine'",
+   "deutsch": "Orientalischer Garten-Mohn 'Karine'",
+   "hoehe_cm": "50-100",
+   "boden": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "ph": [
+    1,
+    2,
+    3
+   ],
+   "licht": [
+    1
+   ],
+   "wind": [
+    2
+   ],
+   "bestaeuber": [
+    2
+   ],
+   "bluete": [
+    3,
+    4
+   ],
+   "gras": false,
+   "untersaat_moeglich": false,
+   "nur_kombination": true,
+   "flugroute": true,
+   "farbe": "#ff9999"
+  },
+  {
+   "slug": "patrinia-scabiosifolia",
+   "botanisch": "Patrinia scabiosifolia",
+   "deutsch": "Hoher Goldbaldrian",
+   "hoehe_cm": "50-100",
+   "boden": [
+    2,
+    4
+   ],
+   "ph": [
+    1,
+    2,
+    3
+   ],
+   "licht": [
+    2,
+    3
+   ],
+   "wind": [
+    2
+   ],
+   "bestaeuber": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+   ],
+   "bluete": [
+    5,
+    6,
+    7
+   ],
+   "gras": false,
+   "untersaat_moeglich": false,
+   "nur_kombination": false,
+   "flugroute": true,
+   "farbe": "#F3FF00"
+  },
+  {
+   "slug": "persicaria-amplexicaulis",
+   "botanisch": "Persicaria amplexicaulis",
+   "deutsch": "Kerzenknöterich",
+   "hoehe_cm": "100-150",
+   "boden": [
+    2,
+    4
+   ],
+   "ph": [
+    1,
+    2,
+    3
+   ],
+   "licht": [
+    1,
+    2
+   ],
+   "wind": [
+    1,
+    2
+   ],
+   "bestaeuber": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "bluete": [
+    5,
+    6,
+    7
+   ],
+   "gras": false,
+   "untersaat_moeglich": false,
+   "nur_kombination": false,
+   "flugroute": true,
+   "farbe": "#E81B44"
+  },
+  {
+   "slug": "phlomis-fruticosa",
+   "botanisch": "Phlomis fruticosa",
+   "deutsch": "Strauchiges Brandkraut",
+   "hoehe_cm": "50-100",
+   "boden": [
+    1,
+    2,
+    3
+   ],
+   "ph": [
+    1,
+    2,
+    3
+   ],
+   "licht": [
+    1
+   ],
+   "wind": [
+    2
+   ],
+   "bestaeuber": [
+    2
+   ],
+   "bluete": [
+    4,
+    5
+   ],
+   "gras": false,
+   "untersaat_moeglich": false,
+   "nur_kombination": false,
+   "flugroute": true,
+   "farbe": "#FFE200"
+  },
+  {
+   "slug": "phlomis-russeliana",
+   "botanisch": "Phlomis russeliana",
+   "deutsch": "Russel-Brandkraut",
+   "hoehe_cm": "50-100",
+   "boden": [
+    1,
+    2,
+    3
+   ],
+   "ph": [
+    1,
+    2,
+    3
+   ],
+   "licht": [
+    1
+   ],
+   "wind": [
+    1,
+    2
+   ],
+   "bestaeuber": [
+    2
+   ],
+   "bluete": [
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "gras": false,
+   "untersaat_moeglich": false,
+   "nur_kombination": false,
+   "flugroute": true,
+   "farbe": "#FFFF8E"
+  },
+  {
+   "slug": "phuopsis-stylosa",
+   "botanisch": "Phuopsis stylosa",
+   "deutsch": "Langgriffliger Rosenwaldmeister",
+   "hoehe_cm": "10-30",
+   "boden": [
+    1,
+    2,
+    3
+   ],
+   "ph": [
+    1,
+    2,
+    3
+   ],
+   "licht": [
+    1,
+    2
+   ],
+   "wind": [
+    1,
+    2
+   ],
+   "bestaeuber": [
+    8,
+    11,
+    6
+   ],
+   "bluete": [
+    4,
+    5,
+    6
+   ],
+   "gras": false,
+   "untersaat_moeglich": false,
+   "nur_kombination": false,
+   "flugroute": true,
+   "farbe": "#D44CB2"
+  },
+  {
+   "slug": "potentilla-fruticosa",
+   "botanisch": "Potentilla fruticosa",
+   "deutsch": "Strauch-Fingerkraut",
+   "hoehe_cm": "50-100",
+   "boden": [
+    1,
+    2,
+    3
+   ],
+   "ph": [
+    1,
+    2,
+    3
+   ],
+   "licht": [
+    1,
+    2
+   ],
+   "wind": [
+    1,
+    2
+   ],
+   "bestaeuber": [
+    1,
+    3,
+    2,
+    6,
+    7,
+    11,
+    8
+   ],
+   "bluete": [
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "gras": false,
+   "untersaat_moeglich": false,
+   "nur_kombination": false,
+   "flugroute": true,
+   "farbe": "#F2F207"
+  },
+  {
+   "slug": "primula-veris",
+   "botanisch": "Primula veris",
+   "deutsch": "Echte Schlüsselblume",
+   "hoehe_cm": "10-30",
+   "boden": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "ph": [
+    1,
+    2,
+    3
+   ],
+   "licht": [
+    1,
+    2
+   ],
+   "wind": [
+    1,
+    2
+   ],
+   "bestaeuber": [
+    2,
+    3,
+    7
+   ],
+   "bluete": [
+    2,
+    3
+   ],
+   "gras": false,
+   "untersaat_moeglich": true,
+   "nur_kombination": false,
+   "flugroute": true,
+   "farbe": "#F8E207"
+  },
+  {
+   "slug": "primula-vulgaris",
+   "botanisch": "Primula vulgaris",
+   "deutsch": "Stängellose Schlüsselblume",
+   "hoehe_cm": "10-20",
+   "boden": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "ph": [
+    1,
+    2,
+    3
+   ],
+   "licht": [
+    1,
+    2
+   ],
+   "wind": [
+    2
+   ],
+   "bestaeuber": [
+    2,
+    7
+   ],
+   "bluete": [
+    1,
+    2,
+    3
+   ],
+   "gras": false,
+   "untersaat_moeglich": true,
+   "nur_kombination": false,
+   "flugroute": true,
+   "farbe": "#FFFFBC"
+  },
+  {
+   "slug": "pulmonaria-longifolia",
+   "botanisch": "Pulmonaria longifolia",
+   "deutsch": "Langblättriges Lungenkraut",
+   "hoehe_cm": "10-50",
+   "boden": [
+    1,
+    2,
+    4
+   ],
+   "ph": [
+    1,
+    2,
+    3
+   ],
+   "licht": [
+    2,
+    3
+   ],
+   "wind": [
+    2
+   ],
+   "bestaeuber": [
+    1,
+    2,
+    3
+   ],
+   "bluete": [
+    2,
+    3
+   ],
+   "gras": false,
+   "untersaat_moeglich": true,
+   "nur_kombination": false,
+   "flugroute": true,
+   "farbe": "#8914FF"
+  },
+  {
+   "slug": "pulmonaria-officinalis",
+   "botanisch": "Pulmonaria officinalis",
+   "deutsch": "Echtes Lungenkraut",
+   "hoehe_cm": "10-30",
+   "boden": [
+    1,
+    2,
+    4
+   ],
+   "ph": [
+    1,
+    2,
+    3
+   ],
+   "licht": [
+    2,
+    1
+   ],
+   "wind": [
+    2
+   ],
+   "bestaeuber": [
+    2,
+    3
+   ],
+   "bluete": [
+    1,
+    2
+   ],
+   "gras": false,
+   "untersaat_moeglich": true,
+   "nur_kombination": false,
+   "flugroute": true,
+   "farbe": "#C662FF"
+  },
+  {
+   "slug": "rosmarinus-officinalis",
+   "botanisch": "Rosmarinus officinalis",
+   "deutsch": "Rosmarin",
+   "hoehe_cm": "50-100",
+   "boden": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "ph": [
+    1,
+    2,
+    3
+   ],
+   "licht": [
+    1
+   ],
+   "wind": [
+    1,
+    2
+   ],
+   "bestaeuber": [
+    2,
+    3,
+    1
+   ],
+   "bluete": [
+    2,
+    3,
+    4
+   ],
+   "gras": false,
+   "untersaat_moeglich": false,
+   "nur_kombination": false,
+   "flugroute": true,
+   "farbe": "#9890FF"
+  },
+  {
+   "slug": "rudbeckia-fulgida-var-deamii",
+   "botanisch": "Rudbeckia fulgida var. Deamii",
+   "deutsch": "Sonnenhut deamii",
+   "hoehe_cm": "50-100",
+   "boden": [
+    1,
+    4,
+    2
+   ],
+   "ph": [
+    1,
+    2,
+    3
+   ],
+   "licht": [
+    1,
+    2
+   ],
+   "wind": [
+    2,
+    1
+   ],
+   "bestaeuber": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    7,
+    8,
+    9
+   ],
+   "bluete": [
+    6,
+    7
+   ],
+   "gras": false,
+   "untersaat_moeglich": false,
+   "nur_kombination": false,
+   "flugroute": true,
+   "farbe": "#FFD100"
+  },
+  {
+   "slug": "rudbeckia-subtomentosa-henry-eilers",
+   "botanisch": "Rudbeckia subtomentosa 'Henry Eilers'",
+   "deutsch": "Schwachfilziger Sonnenhut 'Henry Eilers'",
+   "hoehe_cm": "100-150",
+   "boden": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "ph": [
+    1,
+    2,
+    3
+   ],
+   "licht": [
+    1,
+    2
+   ],
+   "wind": [
+    1,
+    2
+   ],
+   "bestaeuber": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+   ],
+   "bluete": [
+    6,
+    7,
+    8
+   ],
+   "gras": false,
+   "untersaat_moeglich": false,
+   "nur_kombination": false,
+   "flugroute": true,
+   "farbe": "#FFCC00"
+  },
+  {
+   "slug": "salvia-nemorosa-amethyst",
+   "botanisch": "Salvia nemorosa 'Amethyst'",
+   "deutsch": "Blüten-Salbei 'Amethyst'",
+   "hoehe_cm": "50-100",
+   "boden": [
+    1,
+    2,
+    3
+   ],
+   "ph": [
+    1,
+    2,
+    3
+   ],
+   "licht": [
+    1
+   ],
+   "wind": [
+    1,
+    2
+   ],
+   "bestaeuber": [
+    1,
+    2,
+    3,
+    8
+   ],
+   "bluete": [
+    4,
+    5,
+    6
+   ],
+   "gras": false,
+   "untersaat_moeglich": true,
+   "nur_kombination": false,
+   "flugroute": true,
+   "farbe": "#B31EB3"
+  },
+  {
+   "slug": "salvia-nemorosa-caradonna",
+   "botanisch": "Salvia nemorosa 'Caradonna'",
+   "deutsch": "Hain-Salbei 'Caradonna'",
+   "hoehe_cm": "10-50",
+   "boden": [
+    1,
+    2,
+    3
+   ],
+   "ph": [
+    1,
+    2,
+    3
+   ],
+   "licht": [
+    1,
+    2
+   ],
+   "wind": [
+    1,
+    2
+   ],
+   "bestaeuber": [
+    1,
+    2,
+    3,
+    6,
+    7,
+    8,
+    11
+   ],
+   "bluete": [
+    3,
+    4,
+    5
+   ],
+   "gras": false,
+   "untersaat_moeglich": true,
+   "nur_kombination": false,
+   "flugroute": true,
+   "farbe": "#8A2BE2"
+  },
+  {
+   "slug": "salvia-nemorosa-snowhill",
+   "botanisch": "Salvia nemorosa 'Snow Hills'",
+   "deutsch": "Hain-Salbei 'Snow Hills'",
+   "hoehe_cm": "10-50",
+   "boden": [
+    1,
+    2,
+    3
+   ],
+   "ph": [
+    1,
+    2,
+    3
+   ],
+   "licht": [
+    1
+   ],
+   "wind": [
+    1,
+    2
+   ],
+   "bestaeuber": [
+    1,
+    3,
+    8,
+    2
+   ],
+   "bluete": [
+    4,
+    5,
+    6,
+    7
+   ],
+   "gras": false,
+   "untersaat_moeglich": false,
+   "nur_kombination": false,
+   "flugroute": true,
+   "farbe": "#FEF9F9"
+  },
+  {
+   "slug": "salvia-yangii",
+   "botanisch": "Salvia yangii",
+   "deutsch": "Russischer Salbei",
+   "hoehe_cm": "100-150",
+   "boden": [
+    1,
+    2,
+    3
+   ],
+   "ph": [
+    1,
+    2,
+    3
+   ],
+   "licht": [
+    1
+   ],
+   "wind": [
+    1,
+    2
+   ],
+   "bestaeuber": [
+    1,
+    2,
+    3,
+    8
+   ],
+   "bluete": [
+    5,
+    6,
+    7,
+    8
+   ],
+   "gras": false,
+   "untersaat_moeglich": false,
+   "nur_kombination": false,
+   "flugroute": true,
+   "farbe": "#957EE0"
+  },
+  {
+   "slug": "sanguisorba-officinalis",
+   "botanisch": "Sanguisorba officinalis",
+   "deutsch": "Großer Wiesenknopf",
+   "hoehe_cm": "100-150",
+   "boden": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "ph": [
+    1,
+    2,
+    3
+   ],
+   "licht": [
+    1,
+    2
+   ],
+   "wind": [
+    1
+   ],
+   "bestaeuber": [
+    2,
+    6,
+    7,
+    8,
+    11
+   ],
+   "bluete": [
+    4,
+    5,
+    6,
+    7
+   ],
+   "gras": false,
+   "untersaat_moeglich": true,
+   "nur_kombination": false,
+   "flugroute": true,
+   "farbe": "#DC143C"
+  },
+  {
+   "slug": "scilla-siberica",
+   "botanisch": "Scilla siberica",
+   "deutsch": "Blausternchen",
+   "hoehe_cm": "10-20",
+   "boden": [
+    1,
+    3,
+    2
+   ],
+   "ph": [
+    1,
+    3,
+    2
+   ],
+   "licht": [
+    1,
+    2
+   ],
+   "wind": [
+    1,
+    2
+   ],
+   "bestaeuber": [
+    1,
+    2,
+    3
+   ],
+   "bluete": [
+    1,
+    2
+   ],
+   "gras": false,
+   "untersaat_moeglich": false,
+   "nur_kombination": true,
+   "flugroute": true,
+   "farbe": "#6271FF"
+  },
+  {
+   "slug": "selinum-wallichianum",
+   "botanisch": "Selinum wallichianum",
+   "deutsch": "Feinblättrige Silge",
+   "hoehe_cm": "100-150",
+   "boden": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "ph": [
+    1,
+    2,
+    3
+   ],
+   "licht": [
+    1,
+    2
+   ],
+   "wind": [
+    1,
+    2
+   ],
+   "bestaeuber": [
+    6,
+    7,
+    8,
+    9,
+    11
+   ],
+   "bluete": [
+    4,
+    5,
+    6
+   ],
+   "gras": false,
+   "untersaat_moeglich": true,
+   "nur_kombination": false,
+   "flugroute": false,
+   "farbe": "#FFFAF0"
+  },
+  {
+   "slug": "senecio-cineraria",
+   "botanisch": "Senecio cineraria",
+   "deutsch": "Weißfilziges Greiskraut",
+   "hoehe_cm": "10-50",
+   "boden": [
+    2,
+    3,
+    4
+   ],
+   "ph": [
+    1,
+    2,
+    3
+   ],
+   "licht": [
+    1
+   ],
+   "wind": [
+    1,
+    2
+   ],
+   "bestaeuber": [
+    3,
+    9,
+    6,
+    7,
+    11
+   ],
+   "bluete": [
+    4,
+    5
+   ],
+   "gras": false,
+   "untersaat_moeglich": false,
+   "nur_kombination": false,
+   "flugroute": true,
+   "farbe": "#FFFF00"
+  },
+  {
+   "slug": "sesleria-autumnalis",
+   "botanisch": "Sesleria autumnalis",
+   "deutsch": "Herbst-Kopfgras",
+   "hoehe_cm": "50-100",
+   "boden": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "ph": [
+    3,
+    1
+   ],
+   "licht": [
+    1,
+    2
+   ],
+   "wind": [
+    1,
+    2
+   ],
+   "bestaeuber": [],
+   "bluete": [
+    4,
+    5,
+    6
+   ],
+   "gras": true,
+   "untersaat_moeglich": false,
+   "nur_kombination": false,
+   "flugroute": false,
+   "farbe": "#F3DBDB"
+  },
+  {
+   "slug": "sesleria-caerulea",
+   "botanisch": "Sesleria caerulea",
+   "deutsch": "Kalk-Blaugras",
+   "hoehe_cm": "10-50",
+   "boden": [
+    1,
+    2
+   ],
+   "ph": [
+    1,
+    3
+   ],
+   "licht": [
+    1,
+    2
+   ],
+   "wind": [
+    1,
+    2
+   ],
+   "bestaeuber": [],
+   "bluete": [
+    2,
+    3,
+    4
+   ],
+   "gras": true,
+   "untersaat_moeglich": false,
+   "nur_kombination": false,
+   "flugroute": false,
+   "farbe": "#E8D6D6"
+  },
+  {
+   "slug": "solidago-virgaurea",
+   "botanisch": "Solidago virgaurea",
+   "deutsch": "Gewöhnliche Goldrute",
+   "hoehe_cm": "50-100",
+   "boden": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "ph": [
+    1,
+    2,
+    3
+   ],
+   "licht": [
+    1
+   ],
+   "wind": [
+    1
+   ],
+   "bestaeuber": [
+    1,
+    2,
+    3,
+    7
+   ],
+   "bluete": [
+    5,
+    6,
+    7
+   ],
+   "gras": false,
+   "untersaat_moeglich": true,
+   "nur_kombination": false,
+   "flugroute": true,
+   "farbe": "#F4FF07"
+  },
+  {
+   "slug": "stachys-byzantina",
+   "botanisch": "Stachys byzantina",
+   "deutsch": "Woll-Ziest",
+   "hoehe_cm": "10-50",
+   "boden": [
+    1,
+    2,
+    3
+   ],
+   "ph": [
+    1,
+    2,
+    3
+   ],
+   "licht": [
+    1
+   ],
+   "wind": [
+    1
+   ],
+   "bestaeuber": [
+    3,
+    1,
+    2,
+    8,
+    6
+   ],
+   "bluete": [
+    4,
+    5,
+    6,
+    7
+   ],
+   "gras": false,
+   "untersaat_moeglich": false,
+   "nur_kombination": false,
+   "flugroute": true,
+   "farbe": "#CF57CF"
+  },
+  {
+   "slug": "symphyotrichum-oblongifolium-october-skies",
+   "botanisch": "Symphyotrichum oblongifolium 'October Skies'",
+   "deutsch": "Aromatische Aster 'October Skies'",
+   "hoehe_cm": "10-50",
+   "boden": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "ph": [
+    1,
+    2,
+    3
+   ],
+   "licht": [
+    1,
+    2
+   ],
+   "wind": [
+    1,
+    2
+   ],
+   "bestaeuber": [
+    2,
+    7,
+    6,
+    11,
+    8
+   ],
+   "bluete": [
+    7,
+    8
+   ],
+   "gras": false,
+   "untersaat_moeglich": false,
+   "nur_kombination": false,
+   "flugroute": true,
+   "farbe": "#A890F3"
+  },
+  {
+   "slug": "symphytum-officinale",
+   "botanisch": "Symphytum officinale",
+   "deutsch": "Gemeiner Beinwell",
+   "hoehe_cm": "100-150",
+   "boden": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "ph": [
+    1,
+    2,
+    3
+   ],
+   "licht": [
+    1,
+    2
+   ],
+   "wind": [
+    1,
+    2
+   ],
+   "bestaeuber": [
+    1,
+    2,
+    3
+   ],
+   "bluete": [
+    3,
+    4,
+    5
+   ],
+   "gras": false,
+   "untersaat_moeglich": false,
+   "nur_kombination": false,
+   "flugroute": true,
+   "farbe": "#A9278F"
+  },
+  {
+   "slug": "teucrium-chamaedrys",
+   "botanisch": "Teucrium chamaedrys",
+   "deutsch": "Rosa Edel-Gamander",
+   "hoehe_cm": "10-50",
+   "boden": [
+    1,
+    2,
+    3
+   ],
+   "ph": [
+    1,
+    3
+   ],
+   "licht": [
+    1
+   ],
+   "wind": [
+    2
+   ],
+   "bestaeuber": [
+    1,
+    2,
+    8
+   ],
+   "bluete": [
+    5,
+    6,
+    7
+   ],
+   "gras": false,
+   "untersaat_moeglich": true,
+   "nur_kombination": false,
+   "flugroute": true,
+   "farbe": "#F038C6"
+  },
+  {
+   "slug": "teucrium-hircanium",
+   "botanisch": "Teucrium hircanium",
+   "deutsch": "Kaukasus-Gamander",
+   "hoehe_cm": "50-100",
+   "boden": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "ph": [
+    1,
+    2,
+    3
+   ],
+   "licht": [
+    1
+   ],
+   "wind": [
+    2
+   ],
+   "bestaeuber": [
+    1,
+    2,
+    3,
+    6,
+    7,
+    8,
+    11
+   ],
+   "bluete": [
+    5,
+    6
+   ],
+   "gras": false,
+   "untersaat_moeglich": false,
+   "nur_kombination": false,
+   "flugroute": true,
+   "farbe": "#D523B1"
+  },
+  {
+   "slug": "thalictrum-aquilegiifolium",
+   "botanisch": "Thalictrum aquilegiifolium",
+   "deutsch": "Akeleiblättrige Wiesenraute",
+   "hoehe_cm": "50-100",
+   "boden": [
+    1,
+    2,
+    4
+   ],
+   "ph": [
+    1,
+    2,
+    3
+   ],
+   "licht": [
+    2
+   ],
+   "wind": [
+    2
+   ],
+   "bestaeuber": [
+    6,
+    8,
+    1,
+    2,
+    3,
+    9,
+    7
+   ],
+   "bluete": [
+    3,
+    4
+   ],
+   "gras": false,
+   "untersaat_moeglich": true,
+   "nur_kombination": false,
+   "flugroute": true,
+   "farbe": "#FF87F2"
+  },
+  {
+   "slug": "thymus-polytrichus-subsp-britannicus",
+   "botanisch": "Thymus polytrichus subsp. Britannicus",
+   "deutsch": "Englischer Quendel",
+   "hoehe_cm": "10",
+   "boden": [
+    1,
+    2,
+    3
+   ],
+   "ph": [
+    1,
+    3
+   ],
+   "licht": [
+    1
+   ],
+   "wind": [
+    1,
+    2
+   ],
+   "bestaeuber": [
+    1,
+    2,
+    6
+   ],
+   "bluete": [
+    4,
+    5,
+    6
+   ],
+   "gras": false,
+   "untersaat_moeglich": false,
+   "nur_kombination": false,
+   "flugroute": true,
+   "farbe": "#DE85FF"
+  },
+  {
+   "slug": "tiarella-cordifolia",
+   "botanisch": "Tiarella cordifolia",
+   "deutsch": "Herzblättrige Schaumblüte",
+   "hoehe_cm": "10-30",
+   "boden": [
+    1,
+    2,
+    4
+   ],
+   "ph": [
+    1,
+    2,
+    3
+   ],
+   "licht": [
+    1,
+    2
+   ],
+   "wind": [
+    2
+   ],
+   "bestaeuber": [
+    3,
+    6,
+    7,
+    8,
+    11
+   ],
+   "bluete": [
+    3,
+    4,
+    5
+   ],
+   "gras": false,
+   "untersaat_moeglich": true,
+   "nur_kombination": false,
+   "flugroute": true,
+   "farbe": "#FFF5F5"
+  },
+  {
+   "slug": "verbascum-nigrum",
+   "botanisch": "Verbascum nigrum",
+   "deutsch": "Schwarze Königskerze",
+   "hoehe_cm": "50-100",
+   "boden": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "ph": [
+    1,
+    3
+   ],
+   "licht": [
+    1
+   ],
+   "wind": [
+    1,
+    2
+   ],
+   "bestaeuber": [
+    2,
+    3,
+    1,
+    11,
+    8,
+    6
+   ],
+   "bluete": [
+    4,
+    5,
+    6,
+    7
+   ],
+   "gras": false,
+   "untersaat_moeglich": true,
+   "nur_kombination": false,
+   "flugroute": true,
+   "farbe": "#FFFF86"
+  },
+  {
+   "slug": "verbascum-olympicum",
+   "botanisch": "Verbascum olympicum",
+   "deutsch": "Kandelaber Königskerze",
+   "hoehe_cm": "150-250",
+   "boden": [
+    1,
+    2
+   ],
+   "ph": [
+    3
+   ],
+   "licht": [
+    1
+   ],
+   "wind": [
+    1
+   ],
+   "bestaeuber": [
+    1,
+    2,
+    3
+   ],
+   "bluete": [
+    5,
+    6,
+    7
+   ],
+   "gras": false,
+   "untersaat_moeglich": true,
+   "nur_kombination": false,
+   "flugroute": true,
+   "farbe": "#F7FF52"
+  },
+  {
+   "slug": "verbena-hastata",
+   "botanisch": "Verbena hastata",
+   "deutsch": "Lanzen-Eisenkraut",
+   "hoehe_cm": "100-150",
+   "boden": [
+    1,
+    2,
+    3
+   ],
+   "ph": [
+    1,
+    2,
+    3
+   ],
+   "licht": [
+    1
+   ],
+   "wind": [
+    1,
+    2
+   ],
+   "bestaeuber": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    9,
+    11,
+    8
+   ],
+   "bluete": [
+    4,
+    5,
+    6,
+    7
+   ],
+   "gras": false,
+   "untersaat_moeglich": true,
+   "nur_kombination": false,
+   "flugroute": true,
+   "farbe": "#9370DB"
+  },
+  {
+   "slug": "verbesina-alternifolia",
+   "botanisch": "Verbesina alternifolia",
+   "deutsch": "Wechselständigbeblätterter Kronbart",
+   "hoehe_cm": "150-250",
+   "boden": [
+    2,
+    3
+   ],
+   "ph": [
+    1,
+    2,
+    3
+   ],
+   "licht": [
+    1,
+    2
+   ],
+   "wind": [
+    2
+   ],
+   "bestaeuber": [
+    1,
+    2,
+    3,
+    8
+   ],
+   "bluete": [
+    6,
+    7
+   ],
+   "gras": false,
+   "untersaat_moeglich": false,
+   "nur_kombination": false,
+   "flugroute": true,
+   "farbe": "#FFE800"
+  },
+  {
+   "slug": "veronica-longifolia-marietta",
+   "botanisch": "Veronica longifolia 'Marietta'",
+   "deutsch": "Langblättriger Ehrenpreis 'Marietta'",
+   "hoehe_cm": "100-150",
+   "boden": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "ph": [
+    1,
+    2,
+    3
+   ],
+   "licht": [
+    1,
+    2
+   ],
+   "wind": [
+    1,
+    2
+   ],
+   "bestaeuber": [
+    1,
+    2,
+    3,
+    8
+   ],
+   "bluete": [
+    4,
+    5,
+    6,
+    7
+   ],
+   "gras": false,
+   "untersaat_moeglich": false,
+   "nur_kombination": false,
+   "flugroute": true,
+   "farbe": "#663399"
+  },
+  {
+   "slug": "veronica-spicata-glory",
+   "botanisch": "Veronica spicata 'Glory'",
+   "deutsch": "Scheinähriger Ehrenpreis 'Glory'",
+   "hoehe_cm": "50-100",
+   "boden": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "ph": [
+    1,
+    2,
+    3
+   ],
+   "licht": [
+    1
+   ],
+   "wind": [
+    2
+   ],
+   "bestaeuber": [
+    1,
+    2,
+    3,
+    8
+   ],
+   "bluete": [
+    4,
+    5,
+    6
+   ],
+   "gras": false,
+   "untersaat_moeglich": false,
+   "nur_kombination": false,
+   "flugroute": true,
+   "farbe": "#4B0082"
+  },
+  {
+   "slug": "veronicastrum-virginicum-f-roseum-pink-glow",
+   "botanisch": "Veronicastrum virginicum f. roseum 'Pink Glow'",
+   "deutsch": "Kandelaber-Ehrenpreis 'Pink Glow'",
+   "hoehe_cm": "100-150",
+   "boden": [
+    4,
+    2
+   ],
+   "ph": [
+    3,
+    2,
+    1
+   ],
+   "licht": [
+    1,
+    2
+   ],
+   "wind": [
+    1
+   ],
+   "bestaeuber": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    11
+   ],
+   "bluete": [
+    4,
+    5,
+    6,
+    7
+   ],
+   "gras": false,
+   "untersaat_moeglich": false,
+   "nur_kombination": false,
+   "flugroute": true,
+   "farbe": "#DAABAB"
+  },
+  {
+   "slug": "veronicastrum-virginicum-fascination",
+   "botanisch": "Veronicastrum virginicum 'Fascination'",
+   "deutsch": "Kandelaber-Ehrenpreis 'Fascination'",
+   "hoehe_cm": "100-150",
+   "boden": [
+    2,
+    4
+   ],
+   "ph": [
+    1,
+    2,
+    3
+   ],
+   "licht": [
+    1,
+    2
+   ],
+   "wind": [
+    1
+   ],
+   "bestaeuber": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    11
+   ],
+   "bluete": [
+    4,
+    5,
+    6
+   ],
+   "gras": false,
+   "untersaat_moeglich": false,
+   "nur_kombination": false,
+   "flugroute": true,
+   "farbe": "#EB69FF"
+  },
+  {
+   "slug": "vicia-cracca",
+   "botanisch": "Vicia cracca",
+   "deutsch": "Vogel-Wicke",
+   "hoehe_cm": "100-150",
+   "boden": [
+    2,
+    3
+   ],
+   "ph": [
+    1,
+    2,
+    3
+   ],
+   "licht": [
+    1,
+    2
+   ],
+   "wind": [
+    1,
+    2
+   ],
+   "bestaeuber": [
+    2
+   ],
+   "bluete": [
+    3,
+    4,
+    5,
+    6
+   ],
+   "gras": false,
+   "untersaat_moeglich": false,
+   "nur_kombination": false,
+   "flugroute": true,
+   "farbe": "#8736D9"
+  }
+ ]
+}

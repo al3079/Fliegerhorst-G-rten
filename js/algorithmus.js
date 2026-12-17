@@ -34,7 +34,7 @@ function choose(cand,o,R){
       const k=o.komplex===undefined?.5:o.komplex,breit=p.p.filter(v=>v>=2).length;g0+=(1-k)*.4*breit+(breit<=2?k*.9:0);
       if(p.sp)g0+=.2+2.5*k;if(!forms.has(p.t))g0+=.35;if(p.w&&!sel.some(q=>q.w))g0+=.3;if(p.fr&&!sel.some(q=>q.fr))g0+=.7; // Winter: Samenstände und Früchte
       g0+=p.nat?.15:-.35;if(p.lok)g0+=sel.filter(q=>q.lok).length<2?2.5:.6;if(p.sand)g0+=.3; // Alexanderheide-Arten: mindestens zwei, wo sie wachsen können; typische Sandmagerrasen-Arten leicht bevorzugt
-      if(cand.relaxed.has(p.k))g0-=.6;
+      if(cand.relaxed.has(p.k))g0-=.6;if(pmOrt(o).includes(p.k))g0+=.8; // Vorbild schlägt Pathmaker an diesem Standorttyp vor
       g0*=1+(R()-.5)*.4;
       if(g0>bv){bv=g0;best=p}
     }
@@ -46,9 +46,9 @@ function choose(cand,o,R){
 }
 function arrange(sel,o,R,tag){
   const n=N,cells=new Array(n*n).fill(null),paths=[];
-  const fl=sel.filter(p=>p.t!=='gras'),gr=sel.find(p=>p.t==='gras');
-  const low=fl.filter(p=>p.h<=40).sort((a,b)=>(val(b)+b.b1-b.b0)-(val(a)+a.b1-a.b0));
-  const ps=low.length?low:[...fl].sort((a,b)=>a.h-b.h).slice(0,1);
+  const fl=sel.filter(p=>p.t!=='gras'&&!p.ko),gr=sel.find(p=>p.t==='gras'); // ko = nur im geteilten Feld (Regel von Pathmaker)
+  const low=fl.filter(p=>p.h<=40&&p.flug).sort((a,b)=>(val(b)+b.b1-b.b0)-(val(a)+a.b1-a.b0));
+  const ps=low.length?low:[...fl].filter(p=>p.flug).sort((a,b)=>a.h-b.h).slice(0,1); // Flugrouten nur aus Pflanzen, die Pathmaker dafür zulässt
   for(let i=0;i<o.pfade&&ps.length;i++){
     const sp=ps[i%ps.length];
     const e=()=>{const s=Math.floor(R()*4),t=.5+R()*(n-1);return[[t,0],[n,t],[t,n],[0,t]][s].concat(s)};
@@ -69,16 +69,20 @@ function arrange(sel,o,R,tag){
     for(const s of seeds){const d=Math.hypot(s.x-(x+.5),s.y-(y+.5))/Math.sqrt(s.w)+(nz(i,s.id,tag)-.5)*1.1;if(d<bd){bd=d;best=s}}
     cells[i]=best?best.k:fl[0].k;
   }
-  for(const p of sel){if(p.t==='gras')continue;if(!cells.includes(p.k)){const s=seeds.find(q=>q.k===p.k);const x=Math.min(n-1,Math.floor(s?s.x:R()*n)),y=Math.min(n-1,Math.floor(s?s.y:R()*n));cells[y*n+x]=p.k}}
+  for(const p of fl){if(!cells.includes(p.k)){const s=seeds.find(q=>q.k===p.k);const x=Math.min(n-1,Math.floor(s?s.x:R()*n)),y=Math.min(n-1,Math.floor(s?s.y:R()*n));cells[y*n+x]=p.k}}
   return{cells,paths};
 }
 // Zwei blühende Arten in einem Feld wie bei Pollinator Pathmaker: eine Art mit kurzer Blütezeit (höchstens drei Monate)
 // teilt sich das Feld mit einer später blühenden Art, damit es dort länger Nahrung gibt. Je komplexer die Anlage, desto mehr solche Felder.
 // Nie mehr als zwei blühende Arten pro Feld; das Gras kann als Untersaat dazukommen. Ergebnis: je Feld '' oder die zweite Art.
 function zweitArten(cells,sel,o,R){const fl=sel.filter(p=>p.t!=='gras'),k=o.komplex===undefined?.5:o.komplex;
-  return cells.map(c=>{const p=K[c];if(!p||p.t==='gras'||p.b1-p.b0>2||R()>.15+.75*k)return'';
-    const sp=fl.filter(q=>q!==p&&q.b1>p.b1+1&&q.b0>=p.b0&&Math.abs(q.h-p.h)<=60).sort((a,b)=>Math.abs(a.b0-p.b1-1)-Math.abs(b.b0-p.b1-1));
-    return sp.length?sp[Math.floor(R()*Math.min(2,sp.length))].k:''})}
+  const z=cells.map(c=>{const p=K[c];if(!p||p.t==='gras'||p.b1-p.b0>2||R()>.15+.75*k)return'';
+    const sp=fl.filter(q=>q!==p&&q.b1>p.b1+1&&q.b0>=p.b0&&Math.abs(q.h-p.h)<=60).sort((a,b)=>(b.ko-a.ko)||Math.abs(a.b0-p.b1-1)-Math.abs(b.b0-p.b1-1));
+    return sp.length?sp[Math.floor(R()*Math.min(sp[0].ko?1:2,sp.length))].k:''});
+  // Arten, die nur in Kombination stehen (Pathmaker-Regel), bekommen mindestens drei geteilte Felder bei früher blühenden Arten
+  for(const q of fl.filter(q=>q.ko)){let n=z.filter(x=>x===q.k).length;
+    for(let i=0;i<cells.length&&n<3;i++){const p=K[cells[i]];if(!z[i]&&p&&!p.ko&&p.t!=='gras'&&p.b1<q.b1){z[i]=q.k;n++}}}
+  return z}
 const zweiVon=z=>Array.isArray(z)&&z.length===N*N?z:new Array(N*N).fill('');
 function generate(o,seed){
   const R=rng(seed),cand=candidates(o,o.arten,o.aus),sel=choose(cand,o,R),r=arrange(sel,o,R,seed);
@@ -101,7 +105,9 @@ function bahnenUndInseln(cells){
 // Untersaat wie bei Pollinator Pathmaker: das Gras des Gartens wächst unter Pflanzen ohne Winterstand, die im Herbst ganz einziehen.
 // So bleibt der Boden das ganze Jahr bedeckt. Ergebnis: je Feld true/false.
 // Bei zwei Arten im Feld kommt Gras nur dazu, wenn beide im Herbst einziehen.
-function untersaat(cells,gras,zwei){zwei=zweiVon(zwei);return cells.map((k,i)=>!!(gras&&K[gras]&&K[k]&&K[k].t!=='gras'&&!K[k].w&&!(K[zwei[i]]&&K[zwei[i]].w)))}
+// Gras darunter erlaubt: laut Pathmaker-Vorbild (mx), ohne Vorbild unter Pflanzen ohne Winterstand
+const grasDarunter=p=>p.mx===null||p.mx===undefined?!p.w:p.mx;
+function untersaat(cells,gras,zwei){zwei=zweiVon(zwei);return cells.map((k,i)=>!!(gras&&K[gras]&&K[k]&&K[k].t!=='gras'&&grasDarunter(K[k])&&!(K[zwei[i]]&&!grasDarunter(K[zwei[i]]))))}
 function insektenCheck(cells,gras,zwei){zwei=zweiVon(zwei);
   const da=new Set([...cells,...zwei.filter(Boolean)]);if(untersaat(cells,gras,zwei).some(Boolean))da.add(gras);const bi=bahnenUndInseln(cells);
   const liste=INSEKTEN.map(z=>{const fm=[];for(let m=z.f[0];m<=z.f[1];m++)fm.push(m);
