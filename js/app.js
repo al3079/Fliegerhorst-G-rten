@@ -89,64 +89,149 @@ function renderStats(){
   $('#specLine').innerHTML=s.spec.length?`<b>Spezialistinnen im Garten:</b> ${s.spec.map(p=>esc(p.sp)).join(' · ')}`:'Noch keine Pflanze für spezialisierte Wildbienen dabei.';
   // Die Pflanzliste steht nur im PDF (pdfErstellen)
 }
-// PDF zum Herunterladen: Druckansicht mit Pflanzplan, Gartenansicht, Pflanzliste, Bestäuber-Kalender und den Insektenarten im Detail.
+// PDF zum Herunterladen (Pflanzanleitung, als HTML aufgebaut und in pdfdatei.js zur Datei gemacht): Deckblatt, Kunstwerk, Echtheitszertifikat, Projekt, Anleitung, Bepflanzungsplan, Grasmatrix,
+// Pflanzliste, Jahreszeiten, Bestäuber-Kalender und Insektenarten, jeweils auf einer eigenen Seite.
 // Der Browser speichert sie über „Als PDF speichern“ im Druckdialog; so braucht die Seite keine Zusatzbibliothek.
 function bildVon(zeichne,w,h){const cv=document.createElement('canvas');cv.style.cssText=`position:fixed;left:-99999px;top:0;width:${w}px;height:${h}px`;document.body.appendChild(cv);zeichne(cv);const u=cv.toDataURL('image/png');cv.remove();return u}
 // d = {cells, paths, name, von, id, ort}: der eigene Garten im Planer oder ein Garten aus dem Gesamtbild
-function pdfErstellen(d){
+function pdfHtml(d){
   const pc=parz(d.id),s=stats(d.cells,d.ort||pc,d.gras,d.zwei),name=d.name||'Garten '+d.id,von=d.von||'',o={m:7,bee:false,paths:true,pathList:d.paths||[],hl:-1,soil:pc.soil,gras:d.gras,zwei:d.zwei};
   const werk='FG-'+hash(d.id+'|'+d.cells.join(',')+'|'+(d.gras||'')+(d.zwei&&d.zwei.some(Boolean)?'|'+d.zwei.join(','):'')).toString(16).toUpperCase().padStart(8,'0').replace(/(.{4})(.{4})/,'$1-$2'),heute=new Date().toLocaleDateString('de-DE');
-  const zplan=bildVon(cv=>drawPlan(cv,d.cells,{...o,paths:false,mini:true}),520,520);
-  const plan=bildVon(cv=>drawPlan(cv,d.cells,o),900,900),szene=bildVon(cv=>drawScene(cv,d.cells,{...o,cam:CAM0}),1400,788);
+  // Bilder: Kunstwerk (ohne Zahlen), Bepflanzungsplan (mit Nummern), Grasmatrix, Gartenansicht je Jahreszeit (Sommer auch fürs Deckblatt)
+  const werkBild=bildVon(cv=>drawPlan(cv,d.cells,{...o,paths:false,ohneZahl:true}),900,900);
+  const plan=bildVon(cv=>drawPlan(cv,d.cells,o),900,900),grasPlan=bildVon(cv=>drawPlan(cv,d.cells,{...o,paths:false,nurGras:true}),700,700);
+  const ZEITEN=[['Frühling','Mai',5],['Sommer','Juli',7],['Herbst','September',9],['Winter','Januar',1]];
+  const szenen=ZEITEN.map(z=>bildVon(cv=>drawScene(cv,d.cells,{...o,m:z[2],cam:CAM0}),1400,788)),szene=szenen[1];
   const mon=MON.map(m=>`<th>${m[0]}</th>`).join(''),zelle=(c,a)=>`<td style="background:${c};opacity:${a}"></td>`;
   const kal=GR.map((g,i)=>`<tr><th class="l">${g.n}</th>${s.cov[i].map(v=>v>0?zelle('#4E3D80',STUFE_A[stufe(v)]):'<td></td>').join('')}</tr>`).join('');
-  const pv=pmGarten(),liste=s.sp.slice().sort((a,b)=>s.cnt[b.k]-s.cnt[a.k]).map(p=>{const us=p.t==='gras'&&!s.cnt[p.k];return`<tr><td><span class="dot" style="background:${p.f}"></span>${esc(p.n)} <i>${esc(p.l)}</i>${us?'<br><small>Untersaat unter '+s.unter+' Feldern (grüne Punkte im Plan)</small>':''}${p.fr?'<br><small>Früchte im Winter: '+p.fr+'</small>':''}${pv[p.k]?'<br><small>statt Pathmaker: '+esc(pv[p.k][1])+'</small>':''}</td><td>${p.nr}</td><td>${us?'–':s.cnt[p.k]}</td><td>${us?'einsäen':Math.ceil(s.flaeche[p.k]*.25*dens(p))}</td><td>${MON[p.b0-1]}–${MON[p.b1-1]}</td><td>${p.h} cm</td></tr>`}).join('');
+  // Pflanzliste mit Gras: Felder, Pflanzen je Feld (50 × 50 cm, aus der Dichte je m²) und Anzahl insgesamt
+  const jeFeld=p=>Math.ceil(dens(p)*.25),halb=p=>Math.ceil(jeFeld(p)/2); // feste Stückzahl je Feld (50 × 50 cm), aufgerundet; im geteilten Feld die Hälfte, aufgerundet
+  const felderVon=p=>p.t==='gras'&&!s.cnt[p.k]?s.unter:s.cnt[p.k]||0,flaecheVon=p=>p.t==='gras'&&!s.cnt[p.k]?s.unter:s.flaeche[p.k]||0;
+  const pv=d.ort===st?pmGarten():pmVorbilder([...d.cells,...(d.zwei||[])].filter(k=>k&&K[k].t!=='gras'),d.ort||pc,d.id),arten=s.sp.slice().sort((a,b)=>a.nr-b.nr);let summe=0;
+  const liste=arten.map(p=>{const us=p.t==='gras'&&!s.cnt[p.k],geteilt=d.zwei?d.zwei.filter(k=>k===p.k).length+d.cells.filter((k,i)=>k===p.k&&d.zwei[i]).length:0,an=Math.max(0,felderVon(p)-geteilt)*jeFeld(p)+geteilt*halb(p);summe+=an;
+    return`<tr><td class="nr">${p.nr}</td><td><span class="dot" style="background:${p.f}"></span>${esc(p.n)} <i>${esc(p.l)}</i>${us?'<br><small>Gras zwischen den Pflanzen der Grasmatrix</small>':''}${geteilt?'<br><small>davon '+geteilt+(geteilt===1?' geteiltes Feld':' geteilte Felder')+': dort je '+halb(p)+' '+(halb(p)===1?'Pflanze':'Pflanzen')+'</small>':''}${p.fr?'<br><small>Früchte im Winter: '+p.fr+'</small>':''}${pv[p.k]?'<br><small>statt Pathmaker: '+esc(pv[p.k][1])+'</small>':''}</td><td>${felderVon(p)}</td><td><b>${jeFeld(p)}</b><br><small>${jeFeld(p)*4} je m²</small></td><td><b>${an}</b></td><td>${MON[p.b0-1]}–${MON[p.b1-1]}</td><td>${p.h} cm</td></tr>`}).join('');
+  const schluessel=arten.filter(p=>p.t!=='gras').map(p=>`<span><b>${p.nr}</b> <span class="dot" style="background:${p.f}"></span>${esc(p.n)}</span>`).join('');
   const ins=ORDNUNG.map(([de,la],oi)=>{const l=s.ins.liste.filter(z=>ORD_VON_GR[z.g]===oi).sort((x,y)=>(x.st>y.st)-(x.st<y.st));if(!l.length)return'';
     return`<tr class="ord"><th colspan="15">${de} <i>${la}</i></th></tr>`+l.map(z=>{const g=GR[z.g],t=z.ok?'versorgt':z.anteil>0?'teilweise':'kein Futter';
       const info=[z.st==='da'?'schon da':'neu ansiedeln',SUCHE_N[z.su]+(z.struktur?'':' (Struktur fehlt)'),z.sp?'Spezialist':'',z.im.length?'Futter im Garten: '+z.im.map(k=>K[k].n).join(', '):'braucht: '+z.futter.map(k=>K[k].n).join(', '),z.raupeOk===null?'':(z.raupeOk?'Raupenfutter da':'Raupenfutter fehlt: '+z.raupe.map(k=>K[k].n).join(', '))].filter(Boolean).join(' · ');
       return`<tr><td class="l"><b>${esc(z.n)}</b> <i>${esc(z.l)}</i><br><small>${esc(info)}</small></td>${MON.map((_,m)=>{const fl=z.fm.includes(m+1),gu=z.gut.includes(m+1);return fl?zelle(g.c,gu?1:.22):'<td></td>'}).join('')}<td class="st">${t}</td></tr>`}).join('')}).join('');
   const ort=`${TEX[pc.tex]}, pH ${PH[pc.ph]}, ${SUN[pc.sun]}, Wind ${WIND[pc.wind]}, ${FEU[pc.fe]} · Bodentyp ${pc.z}`;
-  const html=`<!DOCTYPE html><html lang="de"><head><meta charset="utf-8"><title>${esc(name)} · Fliegerhorstgärten</title><style>
+  const gName=s.gras&&K[s.gras]?K[s.gras]:null,kz=t=>`<div class="kz"><span>Fliegerhorstgärten · ${esc(name)}</span><span>${t}</span></div>`;
+  const legende=`<div class="legende"><span><svg viewBox="0 0 20 20"><rect x="1" y="1" width="18" height="18" fill="#fff" stroke="#1f1a2e" stroke-width="1.5"/></svg>1 blühende Art</span><span><svg viewBox="0 0 20 20"><rect x="1" y="1" width="18" height="18" fill="#fff" stroke="#1f1a2e" stroke-width="1.5"/><circle cx="14" cy="6" r="2.6" fill="#3f9a3a"/></svg>1 blühende Art + Gras</span><span><svg viewBox="0 0 20 20"><rect x="1" y="1" width="18" height="18" fill="#fff" stroke="#1f1a2e" stroke-width="1.5"/><path d="M1 1 L1 19 L19 19 Z" fill="#1f1a2e"/></svg>2 blühende Arten</span><span><svg viewBox="0 0 20 20"><rect x="1" y="1" width="18" height="18" fill="#fff" stroke="#1f1a2e" stroke-width="1.5"/><path d="M1 1 L1 19 L19 19 Z" fill="#1f1a2e"/><circle cx="14" cy="6" r="2.6" fill="#3f9a3a"/></svg>2 blühende Arten + Gras</span>${(d.paths||[]).length?'<span><svg viewBox="0 0 20 20"><path d="M1 15 Q10 2 19 8" fill="none" stroke="#1f1a2e" stroke-width="1.6" stroke-dasharray="3 2.5"/></svg>Flugroute</span>':''}</div>`;
+  const html=`<!DOCTYPE html><html lang="de"><head><meta charset="utf-8"><title>${esc(name)} · Pflanzanleitung · Fliegerhorstgärten</title><style>
 @page{size:A4;margin:14mm}*{-webkit-print-color-adjust:exact;print-color-adjust:exact;box-sizing:border-box}
-body{font:10.5pt/1.4 Inter,Arial,sans-serif;color:#2a2340;margin:0}h1{font:400 30pt/1 'Bebas Neue',Impact,sans-serif;color:#4E3D80;margin:0 0 4px}h2{font:400 16pt/1 'Bebas Neue',Impact,sans-serif;color:#4E3D80;margin:18px 0 6px}
-.kopf{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:2px solid #B49CFC;padding-bottom:8px;margin-bottom:10px}.mut{color:#6b6480}
-.rahmen{width:150mm;margin:4px auto 6px;padding:9mm;background:#fbf8f1;border:5mm solid #2b2433;box-shadow:inset 0 0 0 .3mm rgba(0,0,0,.1)}.rahmen img{display:block;width:100%}.szene{width:100%;border-radius:6px;background:#f4f0ff}
-table{width:100%;border-collapse:collapse}td,th{padding:3px 5px;text-align:left;vertical-align:middle}.liste td{border-bottom:1px solid #e4def2}
+body{font:10.5pt/1.45 Inter,Arial,sans-serif;color:#2a2340;margin:0}h1{font:400 30pt/1 'Bebas Neue',Impact,sans-serif;color:#4E3D80;margin:0 0 4px}h2{font:400 22pt/1 'Bebas Neue',Impact,sans-serif;color:#4E3D80;margin:0 0 10px}h3{font:400 14pt/1 'Bebas Neue',Impact,sans-serif;color:#4E3D80;margin:14px 0 4px;letter-spacing:.02em}
+.mut{color:#6b6480}.seite{break-before:page}.kz{display:flex;justify-content:space-between;font-size:8pt;color:#6b6480;border-bottom:1px solid #B49CFC;padding-bottom:4px;margin-bottom:10mm}
+.deck{height:268mm;display:flex;flex-direction:column}.deck .marke{font:400 52pt/0.95 'Bebas Neue',Impact,sans-serif;color:#4E3D80;margin:6mm 0 3mm}.deck .unter{font-size:15pt;line-height:1.35;margin:0 0 8mm}.deck img{width:100%;border-radius:6px;background:#f4f0ff}.deck .fuss{margin-top:auto;display:flex;justify-content:space-between;align-items:flex-end;border-top:2px solid #B49CFC;padding-top:5mm;font-size:10pt}.deck .claim{font-size:12pt;margin:7mm 0 0}
+.werk{height:268mm;display:flex;flex-direction:column;align-items:center;justify-content:center}.rahmen{width:150mm;margin:4px auto 6px;padding:9mm;background:#fbf8f1;border:5mm solid #2b2433;box-shadow:inset 0 0 0 .3mm rgba(0,0,0,.1)}.rahmen img{display:block;width:100%}
+.schild{margin-top:10mm;width:150mm;border-left:3px solid #2b2433;padding:2mm 0 2mm 5mm;font-size:10.5pt}.schild b{font:400 20pt/1.05 'Bebas Neue',Impact,sans-serif;color:#2a2340;letter-spacing:.02em;display:block}
+.szene{width:100%;border-radius:6px;background:#f4f0ff;display:block}.zeiten{display:grid;grid-template-columns:1fr 1fr;gap:6mm 5mm}.zeiten figure{margin:0}.zeiten figcaption{font-size:9.5pt;margin-top:2mm}.zeiten figcaption b{font:400 13pt/1 'Bebas Neue',Impact,sans-serif;color:#4E3D80;margin-right:6px}
+table{width:100%;border-collapse:collapse}td,th{padding:3px 5px;text-align:left;vertical-align:middle}.liste td{border-bottom:1px solid #e4def2;vertical-align:top}.liste th{font-size:8.5pt;color:#6b6480;border-bottom:2px solid #B49CFC}.liste td.nr{font-weight:700;width:7mm}.liste td:nth-child(n+3){white-space:nowrap}.liste small{color:#6b6480;font-size:8pt}.liste tr.summe td{border-bottom:0;border-top:2px solid #B49CFC;font-weight:600}
 .kal td,.ins td{border:1px solid #fff;height:14px;background:#efeaf8}.kal th,.ins th{font-size:8pt;color:#6b6480;text-align:center;font-weight:600}.kal th.l,.ins td.l{text-align:left;width:auto}
 .kal td{width:6.5%}.ins td:not(.l):not(.st){width:3.6%}.ins td.l{width:44%}.ins td.st{font-size:8.5pt;font-weight:600;text-align:center;background:none;width:9%}
 .ins tr.ord th{text-align:left;font-size:10pt;color:#2a2340;padding-top:10px}.ins small{color:#6b6480;font-size:8pt}
 .dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px}.teile{display:grid;grid-template-columns:repeat(3,1fr);gap:2px 14px;font-size:9pt}
-.seite{break-before:page}.hinweis{background:#f4f0ff;border-left:3px solid #4E3D80;padding:6px 10px;margin:0 0 8px;font-size:9.5pt}.legende{display:flex;flex-wrap:wrap;gap:6px 18px;justify-content:center;font-size:9pt;margin:4px 0 8px}.legende span{display:inline-flex;align-items:center;gap:6px}.legende svg{width:14px;height:14px}
+.hinweis{background:#f4f0ff;border-left:3px solid #4E3D80;padding:6px 10px;margin:0 0 8px;font-size:9.5pt}.legende{display:flex;flex-wrap:wrap;gap:6px 18px;justify-content:center;font-size:9pt;margin:4px 0 8px}.legende span{display:inline-flex;align-items:center;gap:6px}.legende svg{width:14px;height:14px}
+.schl{display:grid;grid-template-columns:repeat(3,1fr);gap:3px 12px;font-size:9pt;margin-top:6px}.schl b{display:inline-block;width:6mm}.schritte{margin:0;padding-left:6mm}.schritte li{margin:0 0 5px}
+.zahlen{display:grid;grid-template-columns:repeat(3,1fr);gap:4mm;margin:6mm 0}.zahlen div{background:#f4f0ff;border-radius:6px;padding:4mm}.zahlen b{display:block;font:400 22pt/1 'Bebas Neue',Impact,sans-serif;color:#4E3D80}
 .zert{border:5mm solid #2b2433;padding:10mm 12mm;background:#fbf8f1;text-align:center;min-height:240mm;display:flex;flex-direction:column;align-items:center}.zert .zk{font:400 13pt/1 'Bebas Neue',Impact,sans-serif;letter-spacing:.2em;color:#6b6480}.zert h1{font-size:34pt;margin:6px 0 4px}.zert img{width:70mm;margin:8mm 0 6mm}.zert table{width:auto;margin:0 auto 6mm}.zert td{text-align:left;padding:2px 8px;border-bottom:1px solid #e4def2}.zert .unter{display:flex;gap:20mm;margin-top:auto;font-size:9pt;color:#6b6480}.zert .unter span{border-top:1px solid #2a2340;padding-top:4px;min-width:55mm}footer{margin-top:14px;font-size:8pt;color:#6b6480}
 </style></head><body>
-<div class="kopf"><div><h1>${esc(name)}</h1><div>${von?'von '+esc(von)+' · ':''}Parzelle ${d.id} · ${new Date().toLocaleDateString('de-DE')}${d.ex?' · Szenario, Garten und Name erfunden':''}</div></div><div style="text-align:right"><b style="font:400 28pt/1 'Bebas Neue',Impact,sans-serif;color:#4E3D80">${s.emp}</b><br><span class="mut">Empathie-Wert von 100</span></div></div>
-<p style="margin:0 0 6px"><b>Standort:</b> ${esc(ort)}</p>
-<div class="teile">${s.teile.map(t=>`<span>${t[0]}: <b>${Math.round(t[1]*t[2])}/${t[2]}</b></span>`).join('')}</div>
-<h2>Pflanzplan</h2><div class="rahmen"><img src="${plan}" alt="Pflanzplan"></div>
-<p class="mut" style="font-size:9pt;text-align:center">Parzelle 4 × 4 m in 8 × 8 Feldern zu je 50 × 50 cm. Die Zahlen im Plan sind die Nummern der Pflanzliste. Norden ist oben.${s.unter?' Grüne Punkte: '+esc(K[s.gras].n)+' als Untersaat.':''}${s.geteilt?' Dreieck: zweite blühende Art im Feld, kurz blühende Art oben, später blühende unten; beide zur Hälfte pflanzen.':''}</p>
-<div class="legende"><span><svg viewBox="0 0 20 20"><rect x="1" y="1" width="18" height="18" fill="#fff" stroke="#1f1a2e" stroke-width="1.5"/></svg>1 blühende Art</span><span><svg viewBox="0 0 20 20"><rect x="1" y="1" width="18" height="18" fill="#fff" stroke="#1f1a2e" stroke-width="1.5"/><circle cx="14" cy="6" r="2.6" fill="#3f9a3a"/></svg>1 blühende Art + Gras</span><span><svg viewBox="0 0 20 20"><rect x="1" y="1" width="18" height="18" fill="#fff" stroke="#1f1a2e" stroke-width="1.5"/><path d="M1 1 L1 19 L19 19 Z" fill="#1f1a2e"/></svg>2 blühende Arten</span><span><svg viewBox="0 0 20 20"><rect x="1" y="1" width="18" height="18" fill="#fff" stroke="#1f1a2e" stroke-width="1.5"/><path d="M1 1 L1 19 L19 19 Z" fill="#1f1a2e"/><circle cx="14" cy="6" r="2.6" fill="#3f9a3a"/></svg>2 blühende Arten + Gras</span></div>
-<h2 class="seite">Gartenansicht im Juli</h2><img class="szene" src="${szene}" alt="Gartenansicht im Juli">
-<h2>Pflanzliste</h2><p class="hinweis"><b>Beim Einkauf: Wildform kaufen, keine Sorte.</b> Kaufe die Wildart, keine Zuchtsorte (erkennbar an einem Sortennamen in Anführungszeichen). Zuchtsorten haben oft weniger Pollen und Nektar oder schwer erreichbare Blüten. Am besten Pflanzen oder Saatgut aus regionaler Herkunft (Regiosaatgut, Ursprungsgebiet 1 „Nordwestdeutsches Tiefland“).</p><table class="liste"><tr><th>Art</th><th>Nr.</th><th>Felder</th><th>Stück ca.</th><th>Blüte</th><th>Höhe</th></tr>${liste}</table>
-<p class="hinweis"><b>Pflege wie bei Pollinator Pathmaker:</b> Nicht düngen, der Boden soll mager bleiben. Stängel und Samenstände über den Winter stehen lassen, darin überwintern Insekten. Erst im März zurückschneiden und vorher nachsehen, ob Tiere darin Unterschlupf gefunden haben. Das Gras nie auf einmal, sondern nur abschnittsweise mähen, damit Tiere ausweichen können.</p>
-<h2>Bestäuber-Kalender</h2><table class="kal"><tr><th></th>${mon}</tr>${kal}</table>
-<div class="seite"></div><h2>Insektenarten</h2>
-<p style="margin:0 0 6px">Hell: Flugzeit der Art. Kräftig: In diesen Monaten blüht im Garten etwas für sie. Alle Arten sind Fluginsekten (Pterygota). <b>Flugrouten</b>: Wildbienen und Hummeln fliegen feste Routen und brauchen Bänder einer Art. <b>Terrain</b>: Falter, Schwebfliegen und Käfer suchen frei und brauchen größere Flächen. Der Garten hat ${s.ins.bi.bahnen} ${s.ins.bi.bahnen===1?'Band':'Bänder'} und ${s.ins.bi.inseln} ${s.ins.bi.inseln===1?'Fläche':'Flächen'}.</p>
-<table class="ins"><tr><th></th>${mon}<th></th></tr>${ins}</table>
-<div class="seite"></div><div class="zert"><div class="zk">Echtheitszertifikat</div><h1>${esc(name)}</h1>
+
+<section class="deck">
+<div class="kz"><span>New Natures · Stegreif Entwurf III</span><span>${heute}</span></div>
+<div class="marke">Fliegerhorstgärten</div>
+<p class="unter">Pflanzanleitung für den Garten <b>„${esc(name)}“</b> auf Parzelle <b style="white-space:nowrap">${d.id}</b>${von?'<br>für <b>'+esc(von)+'</b>':''}</p>
+<img src="${szene}" alt="Der Garten im Sommer">
+<p class="claim">Erstelle deinen eigenen Garten und werde Teil eines Kunstwerks.</p>
+<div class="fuss"><span>Fliegerhorst Oldenburg · Parzelle ${d.id} · 4 × 4 m<br><span class="mut">${esc(ort)}</span>${d.ex?'<br><span class="mut">Szenario: Garten und Name sind erfunden</span>':''}</span><span style="text-align:right"><b style="font:400 30pt/1 'Bebas Neue',Impact,sans-serif;color:#4E3D80">${s.emp}</b><br><span class="mut">Empathie-Wert von 100</span></span></div>
+</section>
+
+<section class="seite werk">
+<div class="rahmen"><img src="${werkBild}" alt="Das Kunstwerk"></div>
+<div class="schild"><b>${esc(name)}</b>${von?esc(von):'ohne Namen'}, ${new Date().getFullYear()}<br><span class="mut">Lebende Pflanzen für Bestäuber, ${s.sp.length} Arten auf 4 × 4 m · Parzelle ${d.id}<br>Teil des Kunstwerks „Fliegerhorstgärten Oldenburg“</span></div>
+</section>
+
+<section class="seite"><div class="zert"><div class="zk">Echtheitszertifikat</div><h1>${esc(name)}</h1>
 <p style="max-width:140mm;margin:0">ist eine eigene Version des Kunstwerks <b>Fliegerhorstgärten Oldenburg</b>: ein Garten aus vielen Gärten auf dem ehemaligen Fliegerhorst, gestaltet mit Empathie für Bestäuber.</p>
-<img src="${zplan}" alt="Pflanzplan">
+<img src="${werkBild}" alt="Pflanzplan">
 <table><tr><td>Gestaltet von</td><td><b>${von?esc(von):'ohne Namen'}</b></td></tr><tr><td>Parzelle</td><td><b>${d.id}</b> (4 × 4 m)</td></tr><tr><td>Empathie-Wert</td><td><b>${s.emp} von 100</b></td></tr><tr><td>Pflanzenarten</td><td><b>${s.sp.length}</b></td></tr><tr><td>Ausgestellt am</td><td><b>${heute}</b></td></tr><tr><td>Werknummer</td><td><b>${werk}</b></td></tr></table>
 <p style="max-width:140mm;font-size:9pt;margin:0" class="mut">Der Pflanzplan wurde vom Algorithmus der Fliegerhorstgärten für Wildbienen, Hummeln, Falter, Schwebfliegen und Käfer berechnet und von dir gestaltet. Die Werknummer gehört zu genau dieser Anordnung der Pflanzen auf dieser Parzelle.${d.ex?' Dieser Garten gehört zum Szenario, Garten und Name sind erfunden.':''}</p>
 <div class="unter"><span>Algorithmus Fliegerhorstgärten</span><span>${von?esc(von):'Gärtnerin, Gärtner'}</span></div></div>
 <p class="mut" style="font-size:8pt;text-align:center">Studentischer Entwurf im Kurs „New Natures · Stegreif Entwurf III“, angelehnt an Pollinator Pathmaker von Alexandra Daisy Ginsberg. Kein Zertifikat von Pollinator Pathmaker.</p>
+</section>
+
+<section class="seite">${kz('Das Projekt')}<h2>Ein Garten aus vielen Gärten</h2>
+<p>Fliegerhorstgärten überträgt die Idee von Pollinator Pathmaker der Künstlerin Alexandra Daisy Ginsberg auf einen konkreten Ort: den ehemaligen Fliegerhorst in Oldenburg. Wie bei Pathmaker entscheidet nicht der menschliche Geschmack, sondern das, was Bestäuber brauchen: Pflanzen, die von März bis Oktober blühen, mit vielen verschiedenen Blütenformen, und Flugrouten, an denen sich Wildbienen orientieren.</p>
+<p>Ein Raster überzieht alle freien Flächen des Geländes. Bebauung, Wald und Schutzgebiete bleiben ausgespart. Jeder Garten misst 4 × 4 Meter und ist in 64 Felder zu je 50 × 50 cm geteilt, dazwischen liegen 2 Meter breite Wege. Jede Parzelle wird von einer anderen Person geplant. Erst von oben wird sichtbar, dass alle Gärten zusammen ein gemeinsames, lebendes Bild ergeben, das sich mit den Jahreszeiten verändert.</p>
+<p>Der Boden ist sandig und nährstoffarm. Die Alexanderheide auf dem Gelände ist auf ehemaligen Flugsanddünen entstanden und hat einen Sandmagerrasen, der im Stadtgebiet einzigartig ist. Deshalb besteht die Palette fast nur aus heimischen Wildstauden, Zwergsträuchern und Gräsern, die auf diesem Boden wachsen, darunter Heide-Nelke, Hasen-Klee, Silber-Fingerkraut, Scharfer Mauerpfeffer und Kartäuser-Nelke aus der Alexanderheide.</p>
+<p>Der Algorithmus wählt für den Standort jeder Parzelle passende Arten, ordnet sie in Flächen und Bändern an und berechnet einen Empathie-Wert: wie gut der Garten Wildbienen, Hummeln, Falter, Schwebfliegen und Käfer über das Jahr versorgt. Jede Person kann den Plan danach selbst weitermalen.</p>
+<div class="zahlen"><div><b>308 ha</b>Gesamtfläche des Fliegerhorsts</div><div><b>39 ha</b>Naturschutzgebiet Alexanderheide</div><div><b>${P.length} Arten</b>in der Pflanzenpalette</div></div>
+<h3>Dieser Garten</h3><p style="margin:0 0 6px"><b>Standort:</b> ${esc(ort)}</p>
+<div class="teile">${s.teile.map(t=>`<span>${t[0]}: <b>${Math.round(t[1]*t[2])}/${t[2]}</b></span>`).join('')}</div>
+</section>
+
+<section class="seite">${kz('Anleitung')}<h2>Wann und wie du den Garten pflanzt</h2>
+<h3>Wann</h3><p><b>Am besten im Herbst, von September bis Mitte Oktober.</b> Der Boden ist noch warm, und die Pflanzen wurzeln vor dem Winter ein. Im nächsten Frühjahr wachsen sie kräftig an und brauchen kaum Wasser. <b>Alternativ im Frühjahr, von Mitte März bis April</b>, dann im ersten Sommer bei Trockenheit regelmäßig gießen. Nicht bei Frost oder in Hitzeperioden pflanzen.</p>
+<h3>Wie</h3><ol class="schritte">
+<li><b>Fläche vorbereiten.</b> Rasen und Wurzelunkräuter auf 4 × 4 m entfernen, den Boden spatentief lockern. Nicht düngen und keinen Kompost einarbeiten: Der sandige, magere Boden ist genau richtig.</li>
+<li><b>Raster abstecken.</b> Mit Pflöcken und Schnur alle 50 cm ein Raster aus 8 × 8 Feldern spannen. Norden ist im Plan oben, Feld a1 liegt in der Nordwest-Ecke.</li>
+<li><b>Pflanzen auslegen.</b> Nach dem Bepflanzungsplan die Töpfe auf die Felder stellen, so viele je Feld wie in der Pflanzliste steht. In Feldern mit Dreieck stehen zwei Arten: von jeder die Hälfte.</li>
+<li><b>Flugrouten zuerst.</b> Die gestrichelten Bänder im Plan sind Flugrouten aus niedrigen Pflanzen. Sie zuerst pflanzen, damit die Linie durchgehend bleibt.</li>
+<li><b>Einpflanzen.</b> Pflanzloch doppelt so groß wie der Topf, Pflanze so tief setzen wie im Topf, andrücken.</li>
+<li><b>Gras dazu.</b>${gName?` ${esc(gName.n)} kommt nach der Grasmatrix zwischen die Pflanzen der grün markierten Felder.`:' Dieser Garten hat kein Gras als Untersaat.'}</li>
+<li><b>Angießen.</b> Gründlich wässern und im ersten Jahr bei längerer Trockenheit gießen. Danach braucht der Garten kein Wasser mehr.</li></ol>
+<p class="hinweis"><b>Beim Einkauf: Wildform kaufen, keine Sorte.</b> Kaufe die Wildart, keine Zuchtsorte (erkennbar an einem Sortennamen in Anführungszeichen). Zuchtsorten haben oft weniger Pollen und Nektar oder schwer erreichbare Blüten. Am besten Pflanzen oder Saatgut aus regionaler Herkunft (Regiosaatgut, Ursprungsgebiet 1 „Nordwestdeutsches Tiefland“).</p>
+<p class="hinweis"><b>Pflege wie bei Pollinator Pathmaker:</b> Nicht düngen, der Boden soll mager bleiben. Stängel und Samenstände über den Winter stehen lassen, darin überwintern Insekten. Erst im März zurückschneiden und vorher nachsehen, ob Tiere darin Unterschlupf gefunden haben. Das Gras nie auf einmal, sondern nur abschnittsweise mähen, damit Tiere ausweichen können.</p>
+</section>
+
+<section class="seite">${kz('Bepflanzungsplan')}<h2>Bepflanzungsplan</h2>
+<div class="rahmen" style="width:135mm;padding:6mm"><img src="${plan}" alt="Bepflanzungsplan"></div>
+<p class="mut" style="font-size:9pt;text-align:center;margin:0">Parzelle 4 × 4 m in 8 × 8 Feldern zu je 50 × 50 cm. Die Zahlen sind die Nummern der Pflanzliste. Norden ist oben.${s.geteilt?' Dreieck: zweite blühende Art im Feld, kurz blühende Art oben, später blühende unten.':''}</p>
+${legende}<div class="schl">${schluessel}</div>
+</section>
+
+<section class="seite">${kz('Grasmatrix')}<h2>Grasmatrix</h2>
+${gName?`<p>Pro Garten gibt es genau ein Gras: <b>${esc(gName.n)}</b> <i>${esc(gName.l)}</i> (Nr. ${gName.nr}). Es wächst nicht in eigenen Feldern, sondern als Untersaat zwischen den Pflanzen, die im Herbst einziehen oder Gras unter sich vertragen. So bleibt der Boden auch im Winter bedeckt, und Insekten finden Nistplätze. Gefärbt sind die ${s.unter} Felder, in die das Gras kommt.</p>
+<div class="rahmen" style="width:115mm;padding:6mm"><img src="${grasPlan}" alt="Grasmatrix"></div>
+<p class="mut" style="font-size:9pt;text-align:center">${jeFeld(gName)} Grasbüschel je Feld zwischen die blühenden Pflanzen setzen, zusammen ${s.unter*jeFeld(gName)} Stück. Alternativ im September einsäen.</p>`:'<p>Dieser Garten hat kein Gras als Untersaat.</p>'}
+</section>
+
+<section class="seite">${kz('Pflanzliste')}<h2>Pflanzliste</h2>
+<table class="liste"><tr><th>Nr.</th><th>Art</th><th>Felder</th><th>Pflanzen je Feld</th><th>Anzahl</th><th>Blüte</th><th>Höhe</th></tr>${liste}<tr class="summe"><td></td><td>Zusammen ${arten.length} Arten</td><td></td><td></td><td>${summe}</td><td></td><td></td></tr></table>
+<p class="mut" style="font-size:8.5pt">Ein Feld ist 50 × 50 cm groß. Pflanzen je Feld: niedrige Arten dichter, hohe weiter. In geteilten Feldern kommt von jeder Art die Hälfte, aufgerundet. Die Anzahl ist Felder × Pflanzen je Feld.</p>
+</section>
+
+<section class="seite">${kz('Das Kunstwerk im Jahreslauf')}<h2>Das Kunstwerk im Jahreslauf</h2>
+<div class="zeiten">${ZEITEN.map((z,i)=>`<figure><img class="szene" src="${szenen[i]}" alt="${z[0]}"><figcaption><b>${z[0]}</b>${z[1]}: ${(()=>{const b=arten.filter(p=>p.t!=='gras'&&p.b0<=z[2]&&p.b1>=z[2]);return b.length?'es blühen '+b.map(p=>esc(p.n)).join(', '):z[2]===1?'Samenstände, Früchte und Gras bieten Nahrung und Unterschlupf':'noch keine Blüte'})()}</figcaption></figure>`).join('')}</div>
+</section>
+
+<section class="seite">${kz('Bestäuber-Kalender')}<h2>Bestäuber-Kalender</h2>
+<p style="margin:0 0 6px">Wie viel Nahrung der Garten den fünf Bestäubergruppen in jedem Monat bietet: je dunkler, desto mehr.</p>
+<table class="kal"><tr><th></th>${mon}</tr>${kal}</table>
+<div class="legende" style="justify-content:flex-start;margin-top:8px">${STUFE_N.map((n,i)=>`<span><svg viewBox="0 0 20 20"><rect width="20" height="20" fill="${i?'#4E3D80':'#efeaf8'}" opacity="${i?STUFE_A[i]:1}"/></svg>${n}</span>`).join('')}</div>
+</section>
+
+<section class="seite">${kz('Insektenarten')}<h2>Insektenarten</h2>
+<p style="margin:0 0 6px">Hell: Flugzeit der Art. Kräftig: In diesen Monaten blüht im Garten etwas für sie. Alle Arten sind Fluginsekten (Pterygota). <b>Flugrouten</b>: Wildbienen und Hummeln fliegen feste Routen und brauchen Bänder einer Art. <b>Terrain</b>: Falter, Schwebfliegen und Käfer suchen frei und brauchen größere Flächen. Der Garten hat ${s.ins.bi.bahnen} ${s.ins.bi.bahnen===1?'Band':'Bänder'} und ${s.ins.bi.inseln} ${s.ins.bi.inseln===1?'Fläche':'Flächen'}.</p>
+<table class="ins"><tr><th></th>${mon}<th></th></tr>${ins}</table>
 <footer>Fliegerhorstgärten Oldenburg · Studentischer Entwurf, angelehnt an Pollinator Pathmaker von Alexandra Daisy Ginsberg. Standortdaten: © GeoBasis-DE/LGLN 2026 (CC BY 4.0), BK50 © LBEG Hannover. Pflanzen- und Insektenangaben sind eine vereinfachte Einschätzung nach Literatur, keine Kartierung vor Ort.</footer>
+</section>
 </body></html>`;
-  const f=document.createElement('iframe');f.style.cssText='position:fixed;right:0;bottom:0;width:0;height:0;border:0';f.setAttribute('aria-hidden','true');document.body.appendChild(f);
+  return{html,name};
+}
+// Ersatzweg, falls der Browser das Rendern als Bild sperrt: Druckansicht, dort „Als PDF speichern“
+function pdfDrucken(html){const f=document.createElement('iframe');f.style.cssText='position:fixed;right:0;bottom:0;width:0;height:0;border:0';f.setAttribute('aria-hidden','true');document.body.appendChild(f);
   const doc=f.contentDocument;doc.open();doc.write(html);doc.close();
   const los=()=>{f.contentWindow.focus();f.contentWindow.print();setTimeout(()=>f.remove(),60000)};
-  Promise.all([...doc.images].map(i=>i.complete?1:new Promise(r=>{i.onload=i.onerror=r}))).then(()=>setTimeout(los,200));
-}
-$('#pdfBtn').addEventListener('click',()=>pdfErstellen({cells:cur.cells,zwei:cur.zwei,paths:cur.paths,gras:cur.gras,name:$('#gName').value.trim(),von:$('#gBy').value.trim(),id:st.p,ort:st}));
+  Promise.all([...doc.images].map(i=>i.complete?1:new Promise(r=>{i.onload=i.onerror=r}))).then(()=>setTimeout(los,200))}
+// PDF direkt als Datei herunterladen (pdfdatei.js); b = der geklickte Knopf, zeigt solange „PDF wird erstellt …“
+let pdfLaeuft=false;
+async function pdfErstellen(d,b){if(pdfLaeuft)return;pdfLaeuft=true;const alt=b?b.textContent:'';if(b){b.textContent='PDF wird erstellt …';b.disabled=true}
+  const{html,name}=pdfHtml(d);
+  try{await new Promise(r=>setTimeout(r,30));const seiten=await htmlZuSeiten(html);dateiHerunterladen(pdfAusSeiten(seiten,name+' · Pflanzanleitung · Fliegerhorstgärten'),dateiName(name))}
+  catch(e){console.warn('PDF-Datei nicht möglich, Druckansicht stattdessen',e);pdfDrucken(html)}
+  finally{pdfLaeuft=false;if(b){b.textContent=alt;b.disabled=false}}}
+$('#pdfBtn').addEventListener('click',e=>pdfErstellen({cells:cur.cells,zwei:cur.zwei,paths:cur.paths,gras:cur.gras,name:$('#gName').value.trim(),von:$('#gBy').value.trim(),id:st.p,ort:st},e.currentTarget));
 function cellAt(ev){
   const cv=$('#plan'),b=cv.getBoundingClientRect(),w=b.width,pad=Math.max(16,Math.round(w*.055)),s=(w-2*pad)/N;
   const X=Math.floor((ev.clientX-b.left-pad)/s),Y=Math.floor((ev.clientY-b.top-pad)/s);
@@ -293,7 +378,7 @@ function renderInfo(){
   el.innerHTML=h;
   infoSteuerung($('#infoScene'));infoSzene();
   $('#infoReset').addEventListener('click',()=>{Object.assign(gCam,CAM0);infoSzene()});
-  $('#infoPdf').addEventListener('click',()=>pdfErstellen({cells:g.cells,zwei:g.zwei,paths:g.paths,gras:g.gras,name:g.name,von:g.by,id:gSel,ex:g.ex}));
+  $('#infoPdf').addEventListener('click',e=>pdfErstellen({cells:g.cells,zwei:g.zwei,paths:g.paths,gras:g.gras,name:g.name,von:g.by,id:gSel,ex:g.ex},e.currentTarget));
   $('#infoTeilen').addEventListener('click',()=>teilen({p:gSel,cells:g.cells,zwei:g.zwei,gras:g.gras,name:g.name,by:g.by},$('#infoTeilMsg')));
   const ub=$('#infoUebern');if(ub)ub.addEventListener('click',()=>{const t=g;pickParcel(t.p);cur.cells=t.cells.slice();cur.zwei=zweiVon(t.zwei).slice();cur.gras=t.gras;cur.paths=[];hist=[];$('#undo').disabled=true;location.hash='planen';setTimeout(()=>{reglerAusPlan();drawStage();renderStats();renderPalette()},60)});
 }

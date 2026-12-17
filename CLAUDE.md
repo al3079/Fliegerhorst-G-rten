@@ -20,7 +20,7 @@ Alle Texte auf der Seite sind **auf Deutsch**. Antworte der Nutzerin / dem Nutze
 - Reines HTML, CSS und JavaScript, **ohne Build und ohne Framework**. Kein npm nötig.
 - Ansehen: `index.html` im Browser öffnen, oder `python3 -m http.server 8000` und http://localhost:8000 aufrufen.
 - Die JS-Dateien sind **klassische Skripte mit globalen Variablen**. Die Reihenfolge in `index.html` ist wichtig:
-  `hilfen.js → lageplan.js → daten.js → algorithmus.js → zeichnen.js → speicher.js → karte.js → app.js`.
+  `hilfen.js → lageplan.js → daten.js → pathmaker.js → algorithmus.js → zeichnen.js → speicher.js → pdfdatei.js → karte.js → app.js`.
   Eine Funktion aus einer späteren Datei darf in einer früheren nur zur Laufzeit (in Event-Handlern) benutzt werden,
   nicht beim ersten Ausführen.
 - Navigation über den Hash: `#start`, `#planen`, `#gesamtbild`, `#pflanzen`, `#projekt` (Funktion `show()` in `app.js`).
@@ -94,7 +94,7 @@ Alles ist **deterministisch** über Startwerte (`rng(hash(...))`): gleiche Einga
 - Pathmaker-Daten: `pathmaker-daten/pflanzen-deutschland.json` (öffentlicher Pflanzenfinder, api.pollinator.art/plants/all, Region 6). `js/pathmaker.js` (nach daten.js) enthält die einmal berechnete Zuordnung `PM_ZU` (nur gute Treffer, max. 3 je eigener Art), Regeln `PM_FL` → p.flug (Flugroute), p.mx (Gras darunter, null = !w), p.ko (nur im geteilten Feld, z. B. Berg-Aster) und `PM_ORT`/`pmOrt(o)` (Bonus +.8 in choose). Pflanzanleitungen/AGB von Pathmaker wurden bewusst nicht akzeptiert (Lizenz CC BY-NC-ND). Teilen-Zeichensatz ZEI hat Platz für 74 Arten.
 - Pro generiertem Garten ersetzt jede Fliegerhorst-Art höchstens eine Pathmaker-Pflanze (`pmVorbilder` in `pathmaker.js`, `PM_ORT` enthält Indizes in `PM_ZU`); angezeigt in der Feld-Info und der PDF-Pflanzliste.
 - Teilen: `teilLink`/`ausLink` in `app.js`, Hash `#gesamtbild?p=…&z=…&g=…&n=…&v=…` (ein Zeichen aus `ZEI` je Feld = Palettennummer − 1). Neue Arten nur hinten anhängen, sonst ändern sich alte Links.
-- PDF: Hinweis „Wildform kaufen, keine Sorte“ über der Pflanzliste, Echtheitszertifikat als letzte Seite mit Werknummer (Hash aus Parzelle, Feldern, Gras).
+- PDF (Pflanzanleitung, `pdfErstellen`), je Abschnitt eine Seite: Deckblatt mit Sommer-3D-Ansicht → Kunstwerk (Plan ohne Zahlen, `drawPlan` mit `ohneZahl`) mit Name und Künstlername → Echtheitszertifikat mit Werknummer (Hash aus Parzelle, Feldern, Gras) → Projekt → Anleitung (Pflanzzeit, Schritte, Wildform, Pflege) → Bepflanzungsplan mit Nummern → Grasmatrix (`drawPlan` mit `nurGras`) → Pflanzliste mit Gras (Felder, Pflanzen je Feld aus `dens`, Anzahl) → Jahreszeiten (Mai, Juli, September, Januar) → Bestäuber-Kalender → Insektenarten. Download ohne Druckfenster: `pdfHtml` baut das HTML, `js/pdfdatei.js` (vor app.js) rendert jede `<section>` per SVG-foreignObject als Bild (Webschriften als data-URL eingebettet), bricht lange Abschnitte zwischen Zeilen um und schreibt selbst eine A4-PDF mit JPEG-Seiten. Klappt das nicht, öffnet `pdfDrucken` wie früher die Druckansicht.
 
 ## Quellen
 - Kartendaten Lageplan: © OpenStreetMap-Mitwirkende, ODbL. Der Hinweis auf der Karte muss sichtbar bleiben.

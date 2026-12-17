@@ -32,22 +32,24 @@ function drawPlan(cv,cells,o){
   const[x,w]=fit(cv,r0.width);
   const pad=Math.max(16,Math.round(w*.055)),s=(w-2*pad)/N,bee=o.bee;
   x.font='13px Inter, Arial, sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillStyle=css('--mut');
-  for(let i=0;i<N;i++){x.fillText(String.fromCharCode(97+i),pad+s*(i+.5),pad*.5);x.fillText(String(i+1),pad*.45,pad+s*(i+.5))}
-  if(!o.mini)x.fillText('N ↑',pad*.45,pad*.5);
+  // o.ohneZahl: Kunstwerk ohne Nummern, Beschriftung und Graspunkte · o.nurGras: Grasmatrix, nur die Felder mit Gras als Untersaat
+  if(!o.ohneZahl)for(let i=0;i<N;i++){x.fillText(String.fromCharCode(97+i),pad+s*(i+.5),pad*.5);x.fillText(String(i+1),pad*.45,pad+s*(i+.5))}
+  if(!o.mini&&!o.ohneZahl)x.fillText('N ↑',pad*.45,pad*.5);
   x.font=`500 ${Math.max(11,Math.min(17,s*.28))}px Inter, Arial, sans-serif`;
-  const zw=zweiVon(o.zwei),tf=c=>{const v=rgb(c);return .3*v[0]+.59*v[1]+.11*v[2]>.52?'#1f1a2e':'#ffffff'},gross=x.font;
+  const zw=zweiVon(o.zwei),usG=o.nurGras?untersaat(cells,o.gras,o.zwei):null,tf=c=>{const v=rgb(c);return .3*v[0]+.59*v[1]+.11*v[2]>.52?'#1f1a2e':'#ffffff'},gross=x.font;
   for(let i=0;i<N*N;i++){
+    if(usG){const X=pad+(i%N)*s,Y=pad+Math.floor(i/N)*s,g=K[o.gras],gc=g&&usG[i]?cellCol(g,0,bee):'#f4f1ea';x.fillStyle=gc;x.fillRect(X,Y,s+.5,s+.5);if(g&&usG[i]){x.fillStyle=tf(gc);x.fillText(String(g.nr),X+s/2,Y+s/2+1)}continue}
     const p=K[cells[i]],X=pad+(i%N)*s,Y=pad+Math.floor(i/N)*s,c=cellCol(p,0,bee);
     x.fillStyle=c;x.fillRect(X,Y,s+.5,s+.5);if(!p)continue;
     const p2=K[zw[i]];
-    if(!p2){x.fillStyle=tf(c);x.fillText(String(p.nr),X+s/2,Y+s/2+1);continue}
+    if(!p2){if(!o.ohneZahl){x.fillStyle=tf(c);x.fillText(String(p.nr),X+s/2,Y+s/2+1)}continue}
     // zwei blühende Arten: unteres linkes Dreieck in der Farbe der zweiten Art (wie die Legende bei Pollinator Pathmaker)
     const c2=cellCol(p2,0,bee);x.fillStyle=c2;x.beginPath();x.moveTo(X,Y);x.lineTo(X,Y+s+.5);x.lineTo(X+s+.5,Y+s+.5);x.closePath();x.fill();
     x.font=`500 ${Math.max(9,Math.min(14,s*.22))}px Inter, Arial, sans-serif`;
-    x.fillStyle=tf(c);x.fillText(String(p.nr),X+s*.66,Y+s*.36);x.fillStyle=tf(c2);x.fillText(String(p2.nr),X+s*.32,Y+s*.7);x.font=gross;
+    if(!o.ohneZahl){x.fillStyle=tf(c);x.fillText(String(p.nr),X+s*.66,Y+s*.36);x.fillStyle=tf(c2);x.fillText(String(p2.nr),X+s*.32,Y+s*.7)}x.font=gross;
   }
   // Gras als Untersaat: ein grüner Punkt in jedem Feld, unter dem es gesät wird (wie bei Pollinator Pathmaker), oben rechts neben der Nummer
-  if(o.gras&&K[o.gras]){const us=untersaat(cells,o.gras,o.zwei),gc=C('#3f9a3a',bee),r=Math.max(2,s*.065);
+  if(o.gras&&K[o.gras]&&!o.ohneZahl&&!usG){const us=untersaat(cells,o.gras,o.zwei),gc=C('#3f9a3a',bee),r=Math.max(2,s*.065);
     for(let i=0;i<N*N;i++)if(us[i]){const X=pad+(i%N)*s,Y=pad+Math.floor(i/N)*s;
       x.beginPath();x.arc(X+s*.84,Y+s*.16,r*1.1,0,7);x.fillStyle=gc;x.fill()}}
   x.strokeStyle='rgba(31,26,46,.16)';x.lineWidth=1;x.beginPath();
