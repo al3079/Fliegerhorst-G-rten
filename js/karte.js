@@ -21,7 +21,7 @@ function gartenBild(key,cells,m,bee){
   bildCache.set(k,b);return b;
 }
 // Garten einer Zelle: gepflanzt, sonst aus dem Szenario, null = frei
-function zellGarten(F,i,j,c){const id=parzId(F.ci*8+i,F.ri*8+j),g=planted[id];return g?{key:id+g.t,cells:g.cells}:simBelegt(F.ci*8+i,F.ri*8+j)?beispiel(F.ci*8+i,F.ri*8+j,c):null}
+function zellGarten(F,i,j,c){const id=parzId(F.ci*8+i,F.ri*8+j),g=planted[id];return g?{key:id+g.t,cells:g.cells}:simBelegt(F.ci*8+i,F.ri*8+j)?beispiel(F.ci*8+i,F.ri*8+j):null}
 // Eine Farbe für das ganze Feld: alle Pflanzfelder seiner belegten Parzellen zusammengezählt (mindestens eine ist immer belegt)
 const feldCache=new Map();let feldStand='';
 function feldFarbe(F,m,bee){

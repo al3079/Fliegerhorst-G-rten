@@ -57,7 +57,7 @@ Eine Zeile pro Art:
    Frühjahr/Herbst zählen mehr (`MW`). Boni für Spezialistinnen, neue Blütenformen, Winterstand, heimisch, Alexanderheide.
    Ein Gras kommt dazu.
 3. **Anordnen** (`arrange`): Flugbahnen (Bézier-Kurven) aus niedrigen Dauerblühern; Rest als gewichtetes Voronoi mit Rauschen
-   (Regler „Muster": mutige Flächen ↔ kleinteilig); hohe Pflanzen eher nach Norden (oben im Plan).
+   (abgeleitet aus den Reglern „Anlage“ klar ↔ komplex und „Flugrouten oder Terrains“, `abgeleitet()` in `app.js`); hohe Pflanzen eher nach Norden (oben im Plan).
 4. **Kennzahlen** (`stats`): Empathie-Wert 0–100 = Versorgung der vier Gruppen März–Oktober.
 Alles ist **deterministisch** über Startwerte (`rng(hash(...))`): gleiche Eingaben → gleicher Garten.
 
@@ -80,6 +80,9 @@ Alles ist **deterministisch** über Startwerte (`rng(hash(...))`): gleiche Einga
 ## Annahmen, die man kennen sollte
 - **Umriss des Geländes**: nur die Stadtteilgrenze „Fliegerhorst“ aus OpenStreetMap (Relation 3677216, 259 ha), auf allen Karten gestrichelt. Flächen westlich davon gehören nicht dazu (Vorgabe der Nutzerin / des Nutzers).
 - **Standorte je Parzelle** (`BODEN`/`ZONEN`, Klassen in `raster`): **Licht** = mögliche Sonnenstunden (Mitte April bis Mitte September, klarer Himmel), berechnet aus DOM1/DGM1 des LGLN von April 2021; ab 6 h sonnig, 3–6 h halbschattig, darunter schattig. Bäume gelten als undurchsichtig, spätere Bauten und Fällungen fehlen. **Boden** = Bodentyp der BK50 (LBEG, 1 : 50 000): Podsole und Plaggenesch → sandig & mager, Gleye → feucht; `l` (lehmig) kommt nicht vor, weil Lehm nur im Untergrund liegt. Im Planer fest vorgegeben und nicht änderbar.
+- **Standort wie bei Pollinator Pathmaker** (fest je Parzelle, `ortAt(i,j)`): Boden `tex` (K/L/S/T, laut BK50 überall S), pH `ph` (s/n/a: sauer, neutral angenommen nah an Gebäuden/Belag wegen Bauschutt), Licht `sun`, Wind `wind` (g/u aus DOM1/DGM1, Hauptwindrichtung S–NW), Feuchte `fe` (t/f aus dem Bodentyp). Pflanzen tragen dieselben Merkmale (`ANSPRUCH` in `daten.js`, vereinfachte Einschätzung); `passt(p,o)` listet Abweichungen. `soil` bleibt nur für Zeichnung und gespeicherte Gärten.
+- **Empathie-Werkzeuge** wie bei Pollinator Pathmaker: Pflanzenarten (weniger ↔ mehr), Anlage (klar = Generalisten in ruhigen Flächen ↔ komplex = Spezialistinnen, kleinteilig; wirkt in `choose` über `o.komplex`), Flugrouten ↔ Terrains (Bänder für Bienen ↔ große Flächen für Käfer). Dazu Lieblingspflanze.
+- **Empathie-Wert** (`stats(cells,o)`, groß über den Reglern): 25 Nahrung März–Okt., 20 Artenzahl, 25 komplexe Anlage (60 % Regler `komplex`, 40 % Anteil verschiedener Nachbarn im Plan), 10 besondere Ansprüche, 10 Blütenformen, 5 Flugrouten oder Terrains, 5 Standort. Mehr Arten und komplexer = höher. Ändert sich mit jedem Regler und jedem gemalten Feld.
 - **Szenario**: Ein Teil der Parzellen ist von erfundenen Menschen belegt (`BEL`, `simBelegt`, `simGarten` in `algorithmus.js`), je Feld unterschiedlich viele, aber **immer mindestens eine**, damit jedes große Feld eine Farbe hat. Die Gärten sind 40 Vorlagen je Standort, überall als erfunden gekennzeichnet. Freie Parzellen sind hell mit lila Rand und Plus; nur sie lassen sich auswählen (`istFrei`). Auf den Karten sollen **nur die Parzellen farbig auffallen**: Landebahn, Gebäude und Umgebung bleiben neutral.
 - Der **Bienenblick** ist eine vereinfachte Falschfarben-Simulation (Rot = Bienen-Grün, Grün = Blau, Blau = UV).
 

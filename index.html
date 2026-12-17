@@ -54,23 +54,44 @@
         <p class="small" id="pMsg" role="status"></p>
       </div>
       <div>
-        <dl class="ort"><div><dt>Licht</dt><dd id="ortLicht"></dd></div><div><dt>Boden</dt><dd id="ortBoden"></dd></div></dl>
-        <p class="small mut" style="margin:6px 0 0">Durch die Lage der Parzelle vorgegeben, nach amtlichen Daten. <a href="#projekt">Quellen</a></p>
+        <h3>Standort</h3>
+        <div class="ort" id="ort"></div>
+        <p class="small mut" style="margin:6px 0 0">Durch die Lage der Parzelle fest vorgegeben, nach amtlichen Daten. <a href="#projekt">Quellen</a></p>
+      </div>
+      <div class="werkzeuge">
+        <h3>Empathie-Werkzeuge</h3>
+        <div class="emprow"><div class="empbig" id="skala" aria-live="polite"></div><button type="button" class="hilfe" aria-expanded="false" aria-controls="h-emp" aria-label="Wie der Empathie-Wert entsteht">?</button></div>
+        <div class="blase" id="h-emp" hidden>
+          <p style="margin:0 0 6px"><b>So entsteht der Empathie-Wert.</b> Er zeigt, wie viele verschiedene Bestäuber dein Garten versorgt, besonders die, die es schwer haben. Auch selbst gemalte Felder verändern ihn. So setzt er sich gerade zusammen:</p>
+          <div class="teile" id="teile"></div>
+          <p style="margin:10px 0 4px"><b>Was die Teile bedeuten</b></p>
+          <ul class="empliste">
+            <li><b>25 · Nahrung von März bis Oktober:</b> Blüht in jedem Monat genug für Wildbienen, Hummeln, Schmetterlinge und Schwebfliegen?</li>
+            <li><b>20 · Viele Pflanzenarten:</b> Mehr Arten versorgen mehr verschiedene Bestäuber. Ab 11 blühenden Arten gibt es alle Punkte.</li>
+            <li><b>25 · Komplexe Anlage:</b> Allrounder wie Hummeln finden fast überall Futter. Spezialisten brauchen ihre eigenen Pflanzen, kleinteilig gemischt. Zählt zu 60 % aus dem Regler, zu 40 % aus dem Plan.</li>
+            <li><b>10 · Besondere Ansprüche:</b> Pflanzen, auf die bestimmte Wildbienen angewiesen sind, etwa Besenheide für die Heidekraut-Seidenbiene.</li>
+            <li><b>10 · Blütenformen:</b> Verschiedene Rüssellängen brauchen verschiedene Blüten.</li>
+            <li><b>5 · Flugrouten oder Terrains:</b> Bänder für Bienen oder Flächen für Käfer, beides zählt gleich.</li>
+            <li><b>5 · Passt zum Standort:</b> Eine Pflanze, die eingeht, nützt keinem Insekt.</li>
+          </ul>
+          <p style="margin:6px 0 0" class="small">Die Idee stammt von Pollinator Pathmaker. Die Gewichtung ist eine eigene Entwurfsentscheidung.</p>
+        </div>
+        <p class="small mut" style="margin:0">Der Empathie-Wert zeigt, wie viele verschiedene Bestäuber dein Garten versorgt. Er ändert sich mit jedem Regler.</p>
       </div>
       <div>
-        <label class="t" for="arten">Artenzahl: <span id="artenOut">8</span></label>
+        <div class="tz"><label class="t" for="arten">Pflanzenarten: <span id="artenOut">8</span></label><button type="button" class="hilfe" aria-expanded="false" aria-controls="h-arten" aria-label="Erklärung">?</button></div><p class="blase" id="h-arten" hidden>Mehr Arten bieten mehr verschiedenen Bestäubern Nahrung und machen den Garten vielfältiger. Weniger Arten ergeben ruhigere, größere Flächen.</p>
         <input type="range" id="arten" min="4" max="12" step="1" value="8">
-        <div class="ends"><span>Weniger Arten</span><span>Mehr Arten</span></div>
+        <div class="ends"><span>Weniger</span><span>Mehr</span></div>
       </div>
       <div>
-        <label class="t" for="muster">Muster</label>
-        <input type="range" id="muster" min="0" max="100" step="1" value="40">
-        <div class="ends"><span>Mutige Flächen</span><span>Kleinteilig</span></div>
+        <div class="tz"><label class="t" for="anlage">Anlage</label><button type="button" class="hilfe" aria-expanded="false" aria-controls="h-anlage" aria-label="Erklärung">?</button></div><p class="blase" id="h-anlage" hidden>In einer klaren Anlage wachsen vor allem Pflanzen, die viele verschiedene Bestäuber anlocken, in großen, ruhigen Flächen. Eine komplexe Anlage besteht aus Blumen, die jeweils von bestimmten, oft spezialisierten Bestäubern besucht werden, kleinteilig gemischt.</p>
+        <input type="range" id="anlage" min="0" max="100" step="1" value="40">
+        <div class="ends"><span>Klar</span><span>Komplex</span></div>
       </div>
       <div>
-        <label class="t" for="pfade">Flugbahnen: <span id="pfadeOut">1</span></label>
-        <input type="range" id="pfade" min="0" max="3" step="1" value="1">
-        <div class="ends"><span>Keine</span><span>Drei</span></div>
+        <div class="tz"><label class="t" for="routen">Flugrouten oder Terrains</label><button type="button" class="hilfe" aria-expanded="false" aria-controls="h-routen" aria-label="Erklärung">?</button></div><p class="blase" id="h-routen" hidden>Bestäuber suchen unterschiedlich nach Futter. Bienen merken sich, wo Blüten stehen, und fliegen feste Routen von Blüte zu Blüte (Traplines). Käfer suchen Blütenflächen eher frei und zufällig ab. Flugrouten legt Bänder durch den Garten, Terrains legt größere zusammenhängende Flächen an.</p>
+        <input type="range" id="routen" min="0" max="100" step="1" value="50">
+        <div class="ends"><span>Flugrouten</span><span>Terrains</span></div>
       </div>
       <div>
         <label class="t" for="fav">Deine Lieblingspflanze (optional)</label>
@@ -81,14 +102,16 @@
 
     <div class="stage">
       <div class="bar">
-        <div class="tabs" role="group" aria-label="Ansicht"><button type="button" id="tabPlan" aria-pressed="true">Pflanzplan</button><button type="button" id="tabScene" aria-pressed="false">Gartenansicht</button></div>
+        <div class="tabs" role="group" aria-label="Ansicht"><button type="button" id="tabScene" aria-pressed="true">Gartenansicht</button><button type="button" id="tabPlan" aria-pressed="false">Pflanzplan</button></div>
         <label class="tog"><input type="checkbox" id="bee"> Bienenblick</label>
         <label class="tog"><input type="checkbox" id="showPaths" checked> Flugbahnen</label>
       </div>
       <div class="bar month" id="monBar"><label for="mon" class="small mut">Monat</label><input type="range" id="mon" min="1" max="12" value="6"><output id="monOut" for="mon">Juni</output></div>
       <div class="canvasbox">
         <canvas id="plan" role="img" aria-label="Pflanzplan der Parzelle, 8 mal 8 Felder"></canvas>
-        <canvas id="scene" role="img" aria-label="Gartenansicht in Perspektive"></canvas>
+        <canvas id="scene" role="img" aria-label="Gartenansicht in 3D. Ziehen oder Pfeiltasten drehen, Mausrad, zwei Finger oder Plus und Minus zoomen"></canvas>
+        <div class="kzoom" id="szBtns"><button type="button" id="szIn" aria-label="Hineinzoomen">+</button><button type="button" id="szOut" aria-label="Herauszoomen">−</button><button type="button" id="szReset" aria-label="Ganze Ansicht">⤢</button></div>
+        <p id="szTipp" class="small mut" style="margin:8px 0 0;text-align:center">Ziehen zum Drehen und Kippen · Mausrad oder zwei Finger zum Hineinzoomen</p>
         <p id="cellinfo" class="mut">Tippe auf ein Feld, um die Pflanze zu sehen.</p>
       </div>
       <p id="beeNote" class="small mut" hidden>Bienenblick ist eine vereinfachte Falschfarben-Simulation: Rot zeigt, was Bienen als Grün sehen, Grün ihr Blau und Blau ihr Ultraviolett. Rote Blüten wirken dunkel, viele gelbe leuchten im UV.</p>
@@ -100,7 +123,6 @@
       </div>
       <p class="note" id="relaxNote" hidden></p>
       <div class="res">
-        <div class="emp"><b id="emp">0</b><span class="mut small">Empathie-Wert: wie gut der Garten die vier Bestäubergruppen von März bis Oktober versorgt (0–100).</span></div>
         <div>
           <h3 style="margin-bottom:8px">Bestäuber-Kalender</h3>
           <div class="kal" id="kal"></div>
@@ -201,6 +223,7 @@
     <li><a href="https://www.oldenburg.de/fliegerhorst">Stadt Oldenburg: Fliegerhorst</a> (Broschüre 2024: Fläche, Geschichte, frühere Namen)</li>
     <li><a href="https://www.openstreetmap.org/copyright">OpenStreetMap-Mitwirkende</a> (Kartendaten des Lageplans, Lizenz ODbL)</li>
     <li><a href="https://nibis.lbeg.de/cardomap3/">NIBIS® Kartenserver</a> (2026): Bodenkarte von Niedersachsen 1 : 50 000 (BK50). © Landesamt für Bergbau, Energie und Geologie (LBEG), Hannover. Die Bodentypen sind den Bodenarten des Planers zugeordnet: Podsole und Plaggenesch als sandig und mager, Gleye als feucht. Lehm liegt laut Karte nur im Untergrund. Der Maßstab ist grob, und Bauarbeiten können den Boden verändert haben.</li>
+    <li>Standort je Parzelle: Boden laut BK50 überall Sand, pH-Wert dort sauer (Podsole und Gleye auf Sand). In der Nähe von Gebäuden und befestigten Flächen ist der pH-Wert als neutral angenommen, weil dort oft Bauschutt im Boden liegt. Wind: geschützt, wenn Bäume oder Gebäude aus Süd bis Nordwest, der Hauptwindrichtung, Schutz geben (aus DOM1 und DGM1 berechnet). Die Standortansprüche der Pflanzen sind eine vereinfachte Einschätzung.</li>
     <li>Digitales Oberflächen- und Geländemodell <a href="https://dom.stac.lgln.niedersachsen.de/">DOM1</a> und <a href="https://dgm.stac.lgln.niedersachsen.de/">DGM1</a>, Befliegung April 2021. © GeoBasis-DE/LGLN 2026, <a href="https://creativecommons.org/licenses/by/4.0/deed.de">CC BY 4.0</a>, Daten verändert. Daraus sind die möglichen Sonnenstunden jeder Parzelle berechnet, gemittelt von Mitte April bis Mitte September: ab 6 Stunden sonnig, 3 bis 6 halbschattig, darunter schattig.</li>
     <li><a href="https://dorfbienen.biozentrum.uni-wuerzburg.de/App_Themes/assets/files/Spezialisten_f%C3%B6rdern.pdf">Uni Würzburg: Spezialisten fördern</a> und <a href="https://www.wildbienen.info/downloads/Stauden-fuer-Wildbienen-2025-8.pdf">wildbienen.info: Stauden für Wildbienen</a> (spezialisierte Wildbienen, nach Westrich)</li>
   </ul>

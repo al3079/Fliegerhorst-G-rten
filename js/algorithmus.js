@@ -4,13 +4,18 @@
 
 // ---------- Algorithmus ----------
 const MW=[.3,.4,1.4,1.4,1.1,.9,.9,.9,1.2,1.2,.4,.3];
-function candidates(sun,soil,want){want=Math.max(6,want||9);
-  const relaxed=new Set();const list=P.filter(p=>p.s.includes(sun)&&p.bo.includes(soil));
+// Arten für einen Standort o = {sun, tex, ph, fe, wind}. aus = ausgeschlossene Kürzel.
+// Zuerst nur Arten, die überall passen; sind es zu wenige, kommen Arten mit einer, dann zwei Abweichungen dazu,
+// zuletzt Arten des Nachbar-Lichts. relaxed: Kürzel → was nicht ganz passt.
+function candidates(o,want,aus){want=Math.max(6,want||9);aus=aus||[];
+  const pool=P.filter(p=>!aus.includes(p.k)),relaxed=new Map(),list=[];
   const nf=()=>list.filter(p=>p.t!=='gras').length;
-  const add=f=>{for(const p of P)if(!list.includes(p)&&f(p)){list.push(p);relaxed.add(p.k)}};
-  if(nf()<want)add(p=>p.s.includes(sun)&&p.t!=='gras');
-  const nb={S:'H',H:'S',T:'H'}[sun];
-  if(nf()<want)add(p=>p.s.includes(nb)&&p.bo.includes(soil)&&p.t!=='gras');
+  const add=(f,grund)=>{for(const p of pool)if(!list.includes(p)&&f(p)){list.push(p);if(grund)relaxed.set(p.k,grund(p))}};
+  add(p=>p.s.includes(o.sun)&&!passt(p,o).length);
+  if(nf()<want)add(p=>p.s.includes(o.sun)&&p.t!=='gras'&&passt(p,o).length===1,p=>passt(p,o));
+  if(nf()<want)add(p=>p.s.includes(o.sun)&&p.t!=='gras'&&passt(p,o).length===2,p=>passt(p,o));
+  const nb={S:'H',H:'S',T:'H'}[o.sun];
+  if(nf()<want)add(p=>p.s.includes(nb)&&p.t!=='gras'&&passt(p,o).length<=1,p=>['Licht',...passt(p,o)]);
   return{list,relaxed};
 }
 function choose(cand,o,R){
@@ -25,7 +30,9 @@ function choose(cand,o,R){
     for(const p of fl){
       if(sel.includes(p))continue;
       let g0=0;for(let g=0;g<4;g++)for(let m=p.b0;m<=p.b1;m++)g0+=MW[m-1]*(sat(cov[g][m-1]+p.p[g])-sat(cov[g][m-1]));
-      if(p.sp)g0+=.9;if(!forms.has(p.t))g0+=.35;if(p.w&&!sel.some(q=>q.w))g0+=.3;
+      // Anlage: klar bevorzugt Generalisten (viele Bestäubergruppen), komplex Spezialistinnen und Blüten für wenige Gruppen
+      const k=o.komplex===undefined?.5:o.komplex,breit=p.p.filter(v=>v>=2).length;g0+=(1-k)*.4*breit+(breit<=2?k*.9:0);
+      if(p.sp)g0+=.2+2.5*k;if(!forms.has(p.t))g0+=.35;if(p.w&&!sel.some(q=>q.w))g0+=.3;
       g0+=p.nat?.15:-.35;if(p.lok)g0+=.15;if(cand.relaxed.has(p.k))g0-=.6;
       g0*=1+(R()-.5)*.4;
       if(g0>bv){bv=g0;best=p}
@@ -65,32 +72,54 @@ function arrange(sel,o,R,tag){
   return{cells,paths};
 }
 function generate(o,seed){
-  const R=rng(seed),cand=candidates(o.sun,o.soil,o.arten),sel=choose(cand,o,R),r=arrange(sel,o,R,seed);
+  const R=rng(seed),cand=candidates(o,o.arten,o.aus),sel=choose(cand,o,R),r=arrange(sel,o,R,seed);
   return{cells:r.cells,paths:r.paths,sel:sel.map(p=>p.k),relaxed:[...cand.relaxed].filter(k=>sel.some(p=>p.k===k))};
 }
-function stats(cells){
+// Empathie-Skala 0–100: wie gut der Garten Bestäuber versorgt. Ändert sich mit jeder Einstellung und jedem gemalten Feld.
+// Teile: Nahrung März–Oktober, Artenzahl, besondere Ansprüche, Komplexität der Anlage, Blütenformen, Flugrouten und Terrains, Standort.
+// Mehr Arten und eine komplexere Anlage erhöhen den Wert: sie versorgen auch Bestäuber, die nur wenige Pflanzen nutzen. (o = Standort der Parzelle).
+function bahnenUndInseln(cells){
+  const seen=new Array(N*N).fill(false);let bahnen=0,inseln=0;
+  for(let s=0;s<N*N;s++){if(seen[s]||!cells[s]||K[cells[s]].t==='gras')continue;
+    const q=[s];seen[s]=true;let x0=9,x1=-1,y0=9,y1=-1;
+    for(const c of q){const x=c%N,y=Math.floor(c/N);x0=Math.min(x0,x);x1=Math.max(x1,x);y0=Math.min(y0,y);y1=Math.max(y1,y);
+      for(const n of[x>0?c-1:-1,x<N-1?c+1:-1,c-N,c+N])if(n>=0&&n<N*N&&!seen[n]&&cells[n]===cells[s]){seen[n]=true;q.push(n)}}
+    const l=Math.max(x1-x0,y1-y0)+1;if(q.length>=5&&l>=5&&q.length<=2*l+2)bahnen++;else if(q.length>=4)inseln++;}
+  return{bahnen,inseln};
+}
+function stats(cells,o){
   const cnt={};cells.forEach(k=>cnt[k]=(cnt[k]||0)+1);
   const sp=Object.keys(cnt).map(k=>K[k]).filter(Boolean);
   const cov=[0,1,2,3].map(g=>MON.map((_,m)=>sp.reduce((a,p)=>a+(blooms(p,m+1)?p.p[g]*Math.min(1,cnt[p.k]/3):0),0)));
   let tot=0,c=0;for(let g=0;g<4;g++)for(let m=2;m<10;m++){tot+=Math.min(1,cov[g][m]/3);c++}
-  return{cnt,sp,cov,emp:Math.round(100*tot/c),spec:sp.filter(p=>p.sp)};
+  const fl=sp.filter(p=>p.t!=='gras'),spec=sp.filter(p=>p.sp),bi=bahnenUndInseln(cells);
+  const ort=o?cells.filter(k=>K[k].s.includes(o.sun)&&!passt(K[k],o).length).length/cells.length:1;
+  // Komplexität: wie kleinteilig verschiedene Arten nebeneinander stehen (Anteil Nachbarpaare mit verschiedenen Pflanzen)
+  let pa=0,ve=0;for(let s=0;s<N*N;s++){const x=s%N;for(const n of[x<N-1?s+1:-1,s+N])if(n>=0&&n<N*N){pa++;if(cells[n]!==cells[s])ve++}}
+  const eng=fl.filter(p=>p.sp||p.p.filter(v=>v>=2).length<=2).length;
+  // Anlage: der Regler (o.komplex) zählt zu 60 %, die tatsächliche Mischung im Plan zu 40 %, so wirkt auch das Malen
+  const mi=Math.max(0,Math.min(1,(ve/pa-.25)/.45)),an=o&&typeof o.komplex==='number'?.6*o.komplex+.4*mi:mi;
+  const teile=[['Nahrung von März bis Oktober',tot/c,25],['Viele Pflanzenarten',Math.max(0,Math.min(1,(fl.length-2)/9)),20],
+    ['Komplexe Anlage',an,25],['Bestäuber mit besonderen Ansprüchen',Math.min(1,spec.length/3*.7+eng/5*.3),10],
+    ['Verschiedene Blütenformen',Math.min(1,new Set(fl.map(p=>p.t)).size/6),10],['Flugrouten oder Terrains',Math.min(1,bi.bahnen+bi.inseln*.5),5],['Passt zum Standort',ort,5]];
+  return{cnt,sp,cov,spec,teile,bi,emp:Math.round(teile.reduce((a,t)=>a+t[1]*t[2],0))};
 }
 const dens=p=>p.t==='gras'?7:p.h<=30?9:p.h<=80?6:4;
 
 // Beispielgärten für das simulierte Gesamtbild: je Standort 40 Vorlagen, zufällig über das Gelände verteilt.
 // Jede Vorlage hat eine andere Lieblingspflanze, damit die Gärten verschieden aussehen.
 const VORL={};
-function vorlage(kl,v){
-  const z=ZONEN[kl],key='ex'+z.sun+z.soil+'-'+v;if(VORL[key])return VORL[key];
-  const R=rng(hash(key)),o={sun:z.sun,soil:z.soil,arten:4+Math.floor(R()*7),muster:R(),pfade:Math.floor(R()*3),fav:''};
-  const l=candidates(o.sun,o.soil,99).list.filter(p=>p.t!=='gras');o.fav=l[(v*7+3)%l.length].k;o.dom=v%7===0?'gras':o.fav; // eine Art prägt den Garten
-  return VORL[key]={...generate(o,hash('g'+key)),key,ex:1,name:'Beispielgarten',sun:z.sun,soil:z.soil};
+function vorlage(o,v){
+  const key='ex'+ortKey(o)+'-'+v;if(VORL[key])return VORL[key];
+  const R=rng(hash(key)),g={sun:o.sun,tex:o.tex,ph:o.ph,fe:o.fe,wind:o.wind,arten:4+Math.floor(R()*7),komplex:R(),muster:R(),pfade:Math.floor(R()*3),fav:''};
+  const l=candidates(g,99).list.filter(p=>p.t!=='gras');g.fav=l[(v*7+3)%l.length].k;g.dom=v%7===0?'gras':g.fav; // eine Art prägt den Garten
+  return VORL[key]={...generate(g,hash('g'+key)),key,ex:1,name:'Beispielgarten',sun:o.sun,soil:o.soil};
 }
 // Leitvorlage je Feld: gut die Hälfte der Gärten eines Feldes folgt ihr, manche Felder übernehmen sie vom Nachbarn.
 // So hat jedes Feld eine eigene vorherrschende Farbe, und es entstehen zusammenhängende Farbinseln wie im Pflanzplan.
 const LEIT=new Map();
 function leit(a,b){const k=a*512+b;let v=LEIT.get(k);if(v===undefined){const r=nz(a,b,5);v=r<.22&&a>0?leit(a-1,b):r<.44&&b>0?leit(a,b-1):Math.floor(nz(a,b,9)*40);LEIT.set(k,v)}return v}
-function beispiel(i,j,kl){return vorlage(kl,nz(i,j,4)<.55?leit(i>>3,j>>3):Math.floor(nz(i,j,3)*40))}
+function beispiel(i,j){return vorlage(ortAt(i,j),nz(i,j,4)<.55?leit(i>>3,j>>3):Math.floor(nz(i,j,3)*40))}
 
 // Szenario: Ein Teil der Parzellen ist schon von (erfundenen) Menschen belegt, der Rest ist frei.
 // Je Feld unterschiedlich viele, aber immer mindestens eine, damit jedes Feld auf der Karte eine Farbe bekommt.
@@ -107,4 +136,4 @@ const simBelegt=(i,j)=>BEL[j*RA.nx+i]===1;
 const SIM_VON=['Mila','Jonte','Familie Aydın','Henrike','Tarek','Wiebke','Lotta und Emil','Olena','Fenja','Karim','Grundschulklasse 3b','Ingrid','Noah','Hausgemeinschaft Nord','Paula','Deniz','Swantje','Minh','Greta','Theo','Amira','Onno','Kita-Gruppe Hummel','Rosa'];
 const SIM_NAME=['Summwiese','Heidetraum','Sandbienen-Insel','Falterzimmer','Wilde Ecke','Hummelhof','Nektarbar','Blütenraster','Kleine Landebahn','Abendduft','Bienenblick','Flugpause','Sommerteppich','Distelglück','Silberheide','Landeplatz','Violette Stunde','Pollenpost','Stille Wiese','Blauer Faden'];
 // Belegter Garten des Szenarios mit erfundenem Namen; ex kennzeichnet ihn als Simulation
-function simGarten(i,j,kl){return{...beispiel(i,j,kl),name:SIM_NAME[Math.floor(nz(i,j,31)*SIM_NAME.length)],by:SIM_VON[Math.floor(nz(i,j,32)*SIM_VON.length)]}}
+function simGarten(i,j){return{...beispiel(i,j),name:SIM_NAME[Math.floor(nz(i,j,31)*SIM_NAME.length)],by:SIM_VON[Math.floor(nz(i,j,32)*SIM_VON.length)]}}

@@ -6,6 +6,8 @@ const MON=['Jan','Feb','Mär','Apr','Mai','Jun','Jul','Aug','Sep','Okt','Nov','D
 const MONL=['Januar','Februar','März','April','Mai','Juni','Juli','August','September','Oktober','November','Dezember'];
 const GR=[{n:'Wildbienen',c:'#7a5cf0',d:'Mehr als die Hälfte der Arten steht auf der Roten Liste, fast die Hälfte nistet im Boden – offene Sandstellen sind deshalb wertvoll. Manche sammeln Pollen nur an einer Pflanzengattung.'},{n:'Hummeln',c:'#4E3D80',d:'Kräftig und pelzig, schon bei Kühle unterwegs. Mit langem Rüssel erreichen sie Nektar in Lippen- und Glockenblüten.'},{n:'Schmetterlinge',c:'#d0569b',d:'Sehr lange Rüssel für tiefe Röhren wie bei Nelken und Flockenblumen. Ihre Raupen brauchen eigene Futterpflanzen.'},{n:'Schwebfliegen',c:'#d99a0b',d:'Kurze Mundwerkzeuge: Sie lieben offene, flache Blüten wie Dolden und Körbchen. Ihre Larven fressen Blattläuse.'}];
 const SUN={S:'sonnig',H:'halbschattig',T:'schattig'},SOIL={s:'sandig & mager',l:'lehmig',f:'feucht'};
+// Standortmerkmale wie bei Pollinator Pathmaker (Boden, pH, Licht, Wind) und dazu die Feuchte
+const TEX={K:'Kalk',L:'Lehm',S:'Sand',T:'Ton'},PH={s:'sauer',n:'neutral',a:'alkalisch'},WIND={g:'geschützt',u:'ungeschützt'},FEU={t:'trocken bis frisch',f:'feucht'};
 const FORM={korb:'Körbchen',schale:'Schale',nelke:'Nelke',dolde:'Dolde',koepfchen:'Köpfchen',glocke:'Glocke',lippe:'Lippenblüte',aehre:'Ähre',schmetterling:'Schmetterlingsblüte',heide:'Heideblüte',gras:'Gras'};
 // k, Name, Latein, von, bis, Höhe cm, Farbe, Farbe 2, Licht, Boden, Form, [Wildbienen, Hummeln, Falter, Schwebfliegen], Spezialistin, heimisch, Alexanderheide, Winterstand, UV-Saftmal, Notiz
 const RAW=[
@@ -60,6 +62,12 @@ const K=Object.fromEntries(P.map(p=>[p.k,p]));
 // kräftiger als in echt). Nummer nr: Position in der Palette. Neue Arten brauchen hier auch einen Eintrag.
 const PF={ne:'#4b35ff',wi:'#a98bff',rg:'#7a86ff',pg:'#a9c2ff',ws:'#5a22c4',sg:'#f3e6bd',rf:'#ffcb00',wf:'#b81fd1',hk:'#ff9d00',hn:'#ff2f6d',kn:'#d6007f',hs:'#ffc2d9',sf:'#f6f58a',mp:'#e2ff00',lk:'#ffe94a',bh:'#dd8ce8',th:'#c45cff',sd:'#5c9dff',wm:'#dfe8c6',wg:'#38b6ff',mg:'#fbf4dc',fk:'#ffb300',do:'#e77ad0',bw:'#ff1fb4',wd:'#eaa6d6',gw:'#ffd91f',ms:'#ead9a0',gu:'#2b2fd6',lu:'#8d4bea',tn:'#cf4f9f',hl:'#ffdf00',sb:'#fff05c',mm:'#ff9ccc',jk:'#f5b800',ba:'#8f6bff',fh:'#ef6bff',ak:'#4a2d9c',wz:'#9c1f6b',sh:'#ff5f93',rb:'#ff7a1a',sz:'#b9f5c0',fo:'#97f584',rs:'#b4ea3c'};
 P.forEach((p,i)=>{p.f=PF[p.k]||p.c;p.nr=i+1});
+// Standortansprüche je Art: [Bodenarten (K Kalk, L Lehm, S Sand, T Ton), pH (s sauer, n neutral, a alkalisch), Wasser (t trocken bis frisch, f feucht), verträgt Wind (u) oder nur geschützt ('')]
+// Vereinfachte Einschätzung nach gärtnerischer Literatur; noch nicht mit den Ellenberg-Zeigerwerten abgeglichen.
+const ANSPRUCH={ne:['SLK','na','t','u'],wi:['SLK','na','t','u'],rg:['SL','sna','t','u'],pg:['LK','na','t',''],ws:['LK','na','t','u'],sg:['SLK','sna','t','u'],rf:['SLT','na','tf','u'],wf:['SLK','sna','tf','u'],hk:['SLK','sna','tf','u'],hn:['S','s','t','u'],kn:['SK','na','t','u'],hs:['S','s','t','u'],sf:['S','sn','t','u'],mp:['SK','sna','t','u'],lk:['SLK','na','t','u'],bh:['S','s','tf','u'],th:['S','sn','t','u'],sd:['S','s','t','u'],wm:['SLK','sna','t','u'],wg:['SLK','na','t','u'],mg:['SLK','sna','t','u'],fk:['SK','na','t','u'],do:['SLK','na','t','u'],bw:['SLT','sna','f','u'],wd:['SLT','na','f','u'],gw:['SLT','sn','f','u'],ms:['SLT','sna','f','u'],gu:['LT','sn','tf','u'],lu:['LK','na','t',''],tn:['LT','na','tf',''],hl:['LTK','na','tf','u'],sb:['LK','na','t','u'],mm:['SL','sn','t','u'],jk:['SLK','sna','t','u'],ba:['LK','a','t','u'],fh:['SL','s','t',''],ak:['LK','na','t',''],wz:['LT','na','tf',''],sh:['L','n','t','u'],rb:['L','n','tf','u'],sz:['S','s','t','u'],fo:['S','sn','t','u'],rs:['SLT','sna','tf','u']};
+P.forEach(p=>{const a=ANSPRUCH[p.k]||['SLKT','sna','tf','u'];p.tx=a[0];p.ph=a[1];p.fe=a[2];p.wi=a[3]});
+// Was an einem Standort nicht passt (leer = passt): Licht prüft candidates() getrennt
+function passt(p,o){const m=[];if(!p.tx.includes(o.tex))m.push('Boden');if(!p.ph.includes(o.ph))m.push('pH');if(!p.fe.includes(o.fe))m.push('Wasser');if(o.wind==='u'&&!p.wi)m.push('Wind');return m}
 P.forEach(p=>{p.leaf=p.t==='gras'?'#94a98d':LEAVES[hash(p.k)%LEAVES.length]});
 
 const blooms=(p,m)=>m>=p.b0&&m<=p.b1;
@@ -72,24 +80,29 @@ const val=p=>p.p[0]+p.p[1]+p.p[2]+p.p[3]+(p.sp?2:0);
 const N=8;
 // Standort je Parzelle aus amtlichen Daten: Licht = Sonnenstunden am Tag (Mitte April bis Mitte September) aus den Höhendaten des LGLN,
 // ab 6 sonnig, 3–6 halbschattig, darunter schattig. Boden = Bodentyp der Bodenkarte BK50 des LBEG, hier den drei Bodenarten zugeordnet.
+// Bodentyp → Bodenart der Oberfläche (laut BK50 überall Sand) und Feuchte (Gleye: Grundwasser nah, also feucht)
 const BODEN=[['Gley-Podsol','s'],['Pseudogley-Podsol','s'],['Plaggenesch über Podsol','s'],['Gley','f'],['Podsol-Gley','f'],['Gley mit Niedermoor','f']];
-const ZONEN=[null,...BODEN.flatMap(([z,soil])=>['S','H','T'].map(sun=>({sun,soil,z})))];
+const ZONEN=[null,...BODEN.flatMap(([z,soil])=>['S','H','T'].map(sun=>({sun,soil,z,tex:'S',fe:soil==='f'?'f':'t'})))];
 const RA=(()=>{
   const r=LAGEPLAN.raster,k=new Uint8Array(r.nx*r.ny);let p=0;
   for(const t of r.rle.split(' ')){const l=parseInt(t.slice(1),36);k.fill(parseInt(t[0],36),p,p+l);p+=l}
+  const e=new Uint8Array(r.nx*r.ny);p=0;for(const t of r.zus.split(' ')){const l=parseInt(t.slice(1),36);e.fill(parseInt(t[0],36),p,p+l);p+=l}
   const F=new Map(),anz=ZONEN.map(()=>0);
   for(let j=0;j<r.ny;j++)for(let i=0;i<r.nx;i++){const c=k[j*r.nx+i];if(!c)continue;anz[c]++;
     const ci=i>>3,ri=j>>3,id=ci+','+ri;if(!F.has(id))F.set(id,{ci,ri,x:r.x0+ci*48,y:r.y0+ri*48,n:0,z:[]});const f=F.get(id);f.n++;f.z.push([i&7,j&7,c])}
-  return{s:r.s,x0:r.x0,y0:r.y0,nx:r.nx,ny:r.ny,k,felder:[...F.values()],anz,frei:anz.reduce((a,b)=>a+b),box:[1382,607,3494,2674]}; // box: Ausdehnung der Fliegerhorst-Grenze in Metern
+  return{e,s:r.s,x0:r.x0,y0:r.y0,nx:r.nx,ny:r.ny,k,felder:[...F.values()],anz,frei:anz.reduce((a,b)=>a+b),box:[1382,607,3494,2674]}; // box: Ausdehnung der Fliegerhorst-Grenze in Metern
 })();
 const spalte=c=>(c>=26?String.fromCharCode(64+Math.floor(c/26)):'')+String.fromCharCode(65+c%26);
 const parzId=(i,j)=>`${spalte(i>>3)}${(j>>3)+1}-${'abcdefgh'[i&7]}${(j&7)+1}`;
+// Standort einer Rasterzelle: Licht, Bodentyp, Boden, Feuchte, pH, Wind
+function ortAt(i,j){const q=j*RA.nx+i,z=ZONEN[RA.k[q]],e=RA.e[q]-1;return z?{...z,wind:e&1?'g':'u',ph:e&2?'n':'s'}:null}
+const ortKey=o=>o.sun+o.tex+o.ph+o.fe+o.wind;
 // Name → Parzelle mit Standort und Mittelpunkt in Metern; null, wenn es sie nicht gibt oder die Fläche gesperrt ist
 function parz(id){
   const t=/^([A-Z]{1,2})(\d{1,2})-([a-h])([1-8])$/.exec(String(id));if(!t)return null;
   const c=t[1].length===2?(t[1].charCodeAt(0)-64)*26+t[1].charCodeAt(1)-65:t[1].charCodeAt(0)-65;
   const i=c*8+t[3].charCodeAt(0)-97,j=(t[2]-1)*8+(+t[4])-1;if(i>=RA.nx||j<0||j>=RA.ny)return null;
-  const z=RA.k[j*RA.nx+i];return z?{id,i,j,kl:z,x:RA.x0+i*6+3,y:RA.y0+j*6+3,...ZONEN[z]}:null;
+  const z=RA.k[j*RA.nx+i];return z?{id,i,j,kl:z,x:RA.x0+i*6+3,y:RA.y0+j*6+3,...ortAt(i,j)}:null;
 }
 function parzAn(X,Y){const i=Math.floor((X-RA.x0)/6),j=Math.floor((Y-RA.y0)/6);return i>=0&&j>=0&&i<RA.nx&&j<RA.ny&&RA.k[j*RA.nx+i]?parzId(i,j):null}
 function parzNahe(X,Y,rad,ok){let b=null,bd=rad;for(const f of RA.felder){if(Math.abs(f.x+24-X)>rad+24||Math.abs(f.y+24-Y)>rad+24)continue;for(const[i,j]of f.z){const d=Math.hypot(f.x+i*6+3-X,f.y+j*6+3-Y);if(d<bd&&(!ok||ok(parzId(f.ci*8+i,f.ri*8+j)))){bd=d;b=parzId(f.ci*8+i,f.ri*8+j)}}}return b}

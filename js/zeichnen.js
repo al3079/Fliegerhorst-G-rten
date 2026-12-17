@@ -69,14 +69,24 @@ function sprite(x,X,Y,H,s,p,m,bee,R){
   }else if((m>p.b1||winter)&&p.w)dot(x,tx,ty,r*.45,C('#8a6a44',bee));
   else if(!winter)dot(x,tx,ty,r*.3,C(mix(p.leaf,'#ffffff',.25),bee));
 }
+// Gartenansicht in 3D wie bei Pollinator Pathmaker: Kamera kreist um die Mitte der Parzelle.
+// o.cam = {th: Drehung, el: Blickwinkel über dem Boden, d: Abstand in Feldern}. Kleiner Abstand = mitten zwischen den Pflanzen.
+const CAM0={th:0,el:.62,d:11.5};
 function drawScene(cv,cells,o){
   if(cv.getBoundingClientRect().width<50)return;
-  const[x,w,h]=fit(cv);const n=N,D0=n*1.05,F=.92*w*D0/n,hor=h*.06,kf=F/D0,camH=(.93*h-hor)/kf;
-  const P3=(X,Y,Z)=>{const k=F/(Z+D0);return[w/2+(X-n/2)*k,hor+(camH-Y)*k,k]};
-  const soil={s:'#e6dbc1',l:'#b49a7a',f:'#8f8170'}[o.soil||'s'];
-  const q=[P3(0,0,n),P3(n,0,n),P3(n,0,0),P3(0,0,0)],lip=kf*.18;
-  x.fillStyle=o.bee?'#7d8aa3':'#bdb6cc';x.beginPath();x.moveTo(q[3][0],q[3][1]);x.lineTo(q[2][0],q[2][1]);x.lineTo(q[2][0],q[2][1]+lip);x.lineTo(q[3][0],q[3][1]+lip);x.closePath();x.fill();
-  x.fillStyle=C(soil,o.bee);x.beginPath();q.forEach((p,i)=>i?x.lineTo(p[0],p[1]):x.moveTo(p[0],p[1]));x.closePath();x.fill();
+  const[x,w,h]=fit(cv),cam=o.cam||CAM0,n=N,c=n/2,f=w*.95,cs=Math.cos(cam.th),sn=Math.sin(cam.th),ce=Math.cos(cam.el),se=Math.sin(cam.el),y0=h*.5+h*.1*ce,NEAR=.35;
+  // Welt (X quer, Y hoch, Z in die Tiefe; Z=0 ist die vordere Kante) → Kamera
+  const V=(X,Y,Z)=>{const dx=X-c,dz=Z-c,rx=dx*cs-dz*sn,rz=dx*sn+dz*cs;return[rx,Y*ce+rz*se,-Y*se+rz*ce+cam.d]};
+  const S=([rx,up,dp])=>{const k=f/dp;return[w/2+rx*k,y0-up*k,k]};
+  // Polygon an der vorderen Schnittebene kappen, damit nichts hinter der Kamera gezeichnet wird
+  const poly=(pts,col)=>{const v=pts.map(p=>V(...p)),out=[];for(let i=0;i<v.length;i++){const a=v[i],b=v[(i+1)%v.length],ia=a[2]>=NEAR,ib=b[2]>=NEAR;if(ia)out.push(a);if(ia!==ib){const t=(NEAR-a[2])/(b[2]-a[2]);out.push([a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t,NEAR])}}
+    if(out.length<3)return;x.fillStyle=col;x.beginPath();out.forEach((p,i)=>{const q=S(p);i?x.lineTo(q[0],q[1]):x.moveTo(q[0],q[1])});x.closePath();x.fill()};
+  const soil={s:'#e6dbc1',l:'#b49a7a',f:'#8f8170'}[o.soil||'s'],L=-.18;
+  // Weg rund um die Parzelle und Seitenkanten
+  const wg=1;poly([[-wg,L,-wg],[n+wg,L,-wg],[n+wg,L,n+wg],[-wg,L,n+wg]],C('#d9d2e6',o.bee));
+  const ec=[[0,0],[n,0],[n,n],[0,n]],sides=[];for(let i=0;i<4;i++){const[a,b]=[ec[i],ec[(i+1)%4]];sides.push({d:V((a[0]+b[0])/2,0,(a[1]+b[1])/2)[2],p:[[a[0],0,a[1]],[b[0],0,b[1]],[b[0],L,b[1]],[a[0],L,a[1]]]})}
+  sides.sort((a,b)=>b.d-a.d).forEach(sd=>poly(sd.p,o.bee?'#7d8aa3':'#bdb6cc'));
+  poly([[0,0,0],[n,0,0],[n,0,n],[0,0,n]],C(soil,o.bee));
   const winter=o.m<=2||o.m>=11,items=[];
   for(let y=0;y<n;y++)for(let X=0;X<n;X++){
     const p=K[cells[y*n+X]];if(!p)continue;const R=rng((y*n+X)*733+5),Z0=n-y-1;
@@ -84,9 +94,28 @@ function drawScene(cv,cells,o){
     const cnt=p.t==='gras'?3:p.h>80?3:p.h>35?5:7;
     for(let j=0;j<cnt;j++)items.push({p,X:X+.08+R()*.84,Z:Z0+.08+R()*.84,R:rng((y*n+X)*97+j*13+1),hj:.8+R()*.35});
   }
-  items.sort((a,b)=>b.Z-a.Z);
-  for(const it of items){const[sx,sy,k]=P3(it.X,0,it.Z);
-    if(it.f){x.fillStyle=C(mix(it.p.leaf,'#000000',.1),o.bee);x.beginPath();x.ellipse(sx,sy-k*it.r*.35,k*it.r,k*it.r*.45,0,0,7);x.fill();continue}
-    sprite(x,sx,sy,it.p.h/50*k*it.hj,k,it.p,o.m,o.bee,it.R)}
-  x.strokeStyle=o.bee?'#9fe0ff':'#c9b6ff';x.lineWidth=3;x.shadowColor='#B49CFC';x.shadowBlur=12;x.beginPath();x.moveTo(q[3][0],q[3][1]);x.lineTo(q[2][0],q[2][1]);x.stroke();x.shadowBlur=0;
+  for(const it of items)it.v=V(it.X,0,it.Z);
+  items.sort((a,b)=>b.v[2]-a.v[2]);
+  for(const it of items){if(it.v[2]<NEAR+.15)continue;const[sx,sy,k]=S(it.v);if(sx<-k*2||sx>w+k*2||sy<-k*.5)continue;
+    if(it.f){x.fillStyle=C(mix(it.p.leaf,'#000000',.1),o.bee);x.beginPath();x.ellipse(sx,sy-k*it.r*.35*se,k*it.r,Math.max(.3,k*it.r*Math.max(.12,se)*.6),0,0,7);x.fill();continue}
+    sprite(x,sx,sy,it.p.h/50*k*it.hj*(.55+.45*ce),k,it.p,o.m,o.bee,it.R)}
+  if(!o.bee&&imkerAn(cam))imkerBlick(x,w,h,o.t||0); // im Bienenblick kein Imkerschleier
+}
+// Easter Egg: ganz nah auf Augenhöhe schaut man durch einen Imkerschleier, Bienen fliegen vorbei
+const imkerAn=cam=>(cam.el<.45&&cam.d<6.5)||cam.d<4.6; // flach und nah, oder von oben ganz nah
+function imkerBlick(x,w,h,t){
+  // Bienen zwischen Schleier und Garten
+  for(let i=0;i<5;i++){const nah=i<2,s=(nah?.05:.022)*w,bx=w*(.5+.38*Math.sin(t*(.35+i*.11)+i*2.1)),by=h*(.5+.22*Math.sin(t*(.6+i*.17)+i*1.3)+(nah?.05:0)),a=Math.sin(t*(.6+i*.17)+i)*.4,fl=Math.sin(t*40+i)*.5+.5;
+    x.save();x.translate(bx,by);x.rotate(a);
+    x.fillStyle=`rgba(255,255,255,${.45+.25*fl})`;x.beginPath();x.ellipse(-s*.15,-s*.55,s*.42,s*(.18+.12*fl),-.5,0,7);x.ellipse(s*.2,-s*.55,s*.38,s*(.16+.1*fl),.5,0,7);x.fill();
+    x.fillStyle='#e8b23a';x.beginPath();x.ellipse(0,0,s*.62,s*.38,0,0,7);x.fill();
+    x.fillStyle='#2a1f12';for(const d of[-.18,.12])x.fillRect(s*d,-s*.36,s*.13,s*.72);x.beginPath();x.arc(s*.6,0,s*.24,0,7);x.fill();x.restore()}
+  // feines Netz des Schleiers
+  x.save();x.strokeStyle='rgba(25,22,30,.22)';x.lineWidth=1;const g=Math.max(4,w/150);x.beginPath();
+  for(let i=-h;i<w+h;i+=g){x.moveTo(i,0);x.lineTo(i+h*.08,h)}for(let j=0;j<h;j+=g){x.moveTo(0,j);x.lineTo(w,j+w*.02)}x.stroke();
+  // Rand: dunkler Schleierstoff, oben die Hutkrempe
+  const r=x.createRadialGradient(w/2,h*.55,Math.min(w,h)*.25,w/2,h*.55,Math.max(w,h)*.72);r.addColorStop(0,'rgba(20,18,24,0)');r.addColorStop(.65,'rgba(20,18,24,.35)');r.addColorStop(1,'rgba(20,18,24,.85)');x.fillStyle=r;x.fillRect(0,0,w,h);
+  x.fillStyle='#e9dcb8';x.beginPath();x.moveTo(0,0);x.lineTo(w,0);x.lineTo(w,h*.04);x.quadraticCurveTo(w/2,h*.2,0,h*.04);x.closePath();x.fill();
+  x.strokeStyle='#b9a77a';x.lineWidth=Math.max(2,h*.012);x.beginPath();x.moveTo(0,h*.04);x.quadraticCurveTo(w/2,h*.2,w,h*.04);x.stroke();
+  x.fillStyle='rgba(255,255,255,.85)';x.font=`600 ${Math.max(11,w*.016)}px Inter,Arial,sans-serif`;x.textAlign='left';x.fillText('🐝 Imkerblick',w*.025,h-w*.025);x.restore();
 }

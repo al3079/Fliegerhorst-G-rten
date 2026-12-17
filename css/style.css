@@ -78,7 +78,7 @@ select,input[type=text]{width:100%;min-height:44px;font:16px Inter,Arial,sans-se
 .chip{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 12px 0 8px;border:1px solid var(--line);border-radius:999px;background:var(--bg);color:var(--ink);font:500 14px Inter,Arial,sans-serif;cursor:pointer}
 .chip i{width:18px;height:18px;border-radius:50%;flex:none;border:1px solid rgba(0,0,0,.12)}
 .chip[aria-pressed=true]{border-color:var(--plum);box-shadow:inset 0 0 0 2px var(--plum)}
-.res{display:grid;grid-template-columns:minmax(0,200px) minmax(0,1fr);gap:20px;align-items:start}
+.res{display:grid;grid-template-columns:minmax(0,1fr);gap:20px;align-items:start}
 @media(max-width:640px){.res{grid-template-columns:minmax(0,1fr)}}
 .emp b{display:block;font:400 80px/0.9 'Bebas Neue',Impact,sans-serif;color:var(--plum)}
 .kal{display:grid;grid-template-columns:7.5em repeat(12,minmax(0,1fr));gap:3px;align-items:center;font-size:13px}
@@ -156,8 +156,41 @@ footer b{font:400 20px/1 'Bebas Neue',Impact,sans-serif;letter-spacing:.3em;colo
 .lg span{display:inline-flex;align-items:center;gap:7px}
 .lg i{width:16px;height:16px;flex:none;border:1.5px solid var(--lila);background:var(--k-frei);display:grid;place-items:center;font:600 13px/1 Inter,Arial,sans-serif;color:var(--plum)}
 .lg i.b{border:0;background:conic-gradient(#ffcb00 25%,#4b35ff 0 50%,#ff2f6d 0 75%,#dd8ce8 0)}
-/* feste Standortangaben je Parzelle */
-.ort{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0}
-.ort div{background:var(--fl,var(--k-frei));border-radius:10px;padding:10px 12px}
-.ort dt{font-size:13px;color:var(--mut)}
-.ort dd{margin:0;font-weight:600}
+/* Standort je Parzelle: alle Möglichkeiten, der feste Wert markiert (klein, weil nur Info) */
+#ort p{font-size:12px}
+.ort{display:grid;gap:5px}
+.ort>div{display:grid;grid-template-columns:4.6em minmax(0,1fr);gap:6px;align-items:center}
+.ortl{font-weight:600;font-size:12px}
+.opts{display:flex;flex-wrap:wrap;gap:3px}
+.opts span{padding:1px 7px;border:1px solid var(--line);border-radius:999px;font-size:11px;line-height:1.5;color:var(--mut)}
+.opts .an{background:var(--plum);border-color:var(--plum);color:var(--bg);font-weight:600}
+/* Empathie-Skala */
+.skala{display:flex;align-items:center;gap:10px;margin:2px 0 10px}
+.skbar{flex:1;min-width:60px;height:12px;border-radius:999px;background:var(--line);overflow:hidden}
+.skbar i{display:block;height:100%;background:linear-gradient(90deg,var(--lila),var(--plum));border-radius:inherit;transition:width .35s}
+.skala b{font:400 30px/1 'Bebas Neue',Impact,sans-serif;color:var(--plum);min-width:1.6em;text-align:right}
+.delta{font-weight:600;color:var(--plum);opacity:0;min-width:2.2em}
+.delta.zeig{animation:dl 2.4s}
+@keyframes dl{0%,70%{opacity:1}100%{opacity:0}}
+.teile{display:grid;gap:5px;margin-top:10px;font-size:13px}
+.teile div{display:grid;grid-template-columns:minmax(0,1fr) 70px 3.2em;gap:8px;align-items:center}
+.teile .skbar{height:8px}
+/* Empathie-Wert groß bei den Werkzeugen, Erklärungen wie bei Pollinator Pathmaker */
+.werkzeuge h3{margin-bottom:4px}
+.empbig{display:flex;align-items:center;gap:12px;margin:2px 0 6px}
+.empbig b{font:400 84px/.85 'Bebas Neue',Impact,sans-serif;color:var(--plum);min-width:1.25em}
+.empr{flex:1;display:grid;gap:6px}
+.empbig .skbar{height:14px}
+.empbig .delta{font-size:20px}
+.emp h3 b{font:inherit;color:var(--plum)}
+.tz{display:flex;align-items:center;gap:8px}
+.tz label.t{margin:0}
+.hilfe{width:26px;height:26px;border-radius:50%;border:1.5px solid var(--ink);background:transparent;color:var(--ink);font:600 14px/1 Inter,Arial,sans-serif;cursor:pointer;padding:0;position:relative}
+.hilfe::after{content:'';position:absolute;inset:-9px}
+.blase{background:light-dark(#d6e9f8,#24384b);color:var(--ink);padding:12px 14px;border-radius:4px;margin:8px 0 4px;font-size:15px}
+.emprow{display:flex;align-items:center;gap:10px}
+.emprow .empbig{flex:1}
+.empliste{margin:0;padding-left:18px;display:grid;gap:4px}
+#szBtns[hidden]{display:none}
+#scene{cursor:grab;touch-action:none}
+#szReset:disabled{opacity:.4;cursor:default}
