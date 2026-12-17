@@ -35,11 +35,21 @@ function drawPlan(cv,cells,o){
   for(let i=0;i<N;i++){x.fillText(String.fromCharCode(97+i),pad+s*(i+.5),pad*.5);x.fillText(String(i+1),pad*.45,pad+s*(i+.5))}
   if(!o.mini)x.fillText('N ↑',pad*.45,pad*.5);
   x.font=`500 ${Math.max(11,Math.min(17,s*.28))}px Inter, Arial, sans-serif`;
+  const zw=zweiVon(o.zwei),tf=c=>{const v=rgb(c);return .3*v[0]+.59*v[1]+.11*v[2]>.52?'#1f1a2e':'#ffffff'},gross=x.font;
   for(let i=0;i<N*N;i++){
     const p=K[cells[i]],X=pad+(i%N)*s,Y=pad+Math.floor(i/N)*s,c=cellCol(p,0,bee);
     x.fillStyle=c;x.fillRect(X,Y,s+.5,s+.5);if(!p)continue;
-    const v=rgb(c);x.fillStyle=.3*v[0]+.59*v[1]+.11*v[2]>.52?'#1f1a2e':'#ffffff';x.fillText(String(p.nr),X+s/2,Y+s/2+1);
+    const p2=K[zw[i]];
+    if(!p2){x.fillStyle=tf(c);x.fillText(String(p.nr),X+s/2,Y+s/2+1);continue}
+    // zwei blühende Arten: unteres linkes Dreieck in der Farbe der zweiten Art (wie die Legende bei Pollinator Pathmaker)
+    const c2=cellCol(p2,0,bee);x.fillStyle=c2;x.beginPath();x.moveTo(X,Y);x.lineTo(X,Y+s+.5);x.lineTo(X+s+.5,Y+s+.5);x.closePath();x.fill();
+    x.font=`500 ${Math.max(9,Math.min(14,s*.22))}px Inter, Arial, sans-serif`;
+    x.fillStyle=tf(c);x.fillText(String(p.nr),X+s*.66,Y+s*.36);x.fillStyle=tf(c2);x.fillText(String(p2.nr),X+s*.32,Y+s*.7);x.font=gross;
   }
+  // Gras als Untersaat: ein grüner Punkt in jedem Feld, unter dem es gesät wird (wie bei Pollinator Pathmaker), oben rechts neben der Nummer
+  if(o.gras&&K[o.gras]){const us=untersaat(cells,o.gras,o.zwei),gc=C('#3f9a3a',bee),r=Math.max(2,s*.065);
+    for(let i=0;i<N*N;i++)if(us[i]){const X=pad+(i%N)*s,Y=pad+Math.floor(i/N)*s;
+      x.beginPath();x.arc(X+s*.84,Y+s*.16,r*1.1,0,7);x.fillStyle=gc;x.fill()}}
   x.strokeStyle='rgba(31,26,46,.16)';x.lineWidth=1;x.beginPath();
   for(let i=0;i<=N;i++){x.moveTo(pad+i*s,pad);x.lineTo(pad+i*s,pad+N*s);x.moveTo(pad,pad+i*s);x.lineTo(pad+N*s,pad+i*s)}x.stroke();
   if(o.paths&&o.pathList)for(const pp of o.pathList)for(const[c,b]of[['#fff',5],['#1f1a2e',2]]){x.save();x.setLineDash(b===2?[7,6]:[]);x.lineWidth=b;x.strokeStyle=c;x.globalAlpha=.8;x.beginPath();pp.pts.forEach((q,k)=>{const X=pad+q[0]*s,Y=pad+q[1]*s;k?x.lineTo(X,Y):x.moveTo(X,Y)});x.stroke();x.restore()}
@@ -87,12 +97,13 @@ function drawScene(cv,cells,o){
   const ec=[[0,0],[n,0],[n,n],[0,n]],sides=[];for(let i=0;i<4;i++){const[a,b]=[ec[i],ec[(i+1)%4]];sides.push({d:V((a[0]+b[0])/2,0,(a[1]+b[1])/2)[2],p:[[a[0],0,a[1]],[b[0],0,b[1]],[b[0],L,b[1]],[a[0],L,a[1]]]})}
   sides.sort((a,b)=>b.d-a.d).forEach(sd=>poly(sd.p,o.bee?'#7d8aa3':'#bdb6cc'));
   poly([[0,0,0],[n,0,0],[n,0,n],[0,0,n]],C(soil,o.bee));
-  const winter=o.m<=2||o.m>=11,items=[];
+  const winter=o.m<=2||o.m>=11,items=[],zw=zweiVon(o.zwei),us=untersaat(cells,o.gras,zw);
   for(let y=0;y<n;y++)for(let X=0;X<n;X++){
-    const p=K[cells[y*n+X]];if(!p)continue;const R=rng((y*n+X)*733+5),Z0=n-y-1;
-    if(!winter&&p.t!=='gras')for(let j=0;j<4;j++)items.push({f:1,p,X:X+.1+R()*.8,Z:Z0+.1+R()*.8,r:.16+R()*.1});
-    const cnt=p.t==='gras'?3:p.h>80?3:p.h>35?5:7;
-    for(let j=0;j<cnt;j++)items.push({p,X:X+.08+R()*.84,Z:Z0+.08+R()*.84,R:rng((y*n+X)*97+j*13+1),hj:.8+R()*.35});
+    const p1=K[cells[y*n+X]];if(!p1)continue;const R=rng((y*n+X)*733+5),Z0=n-y-1,p2=K[zw[y*n+X]],pk=j=>p2&&j%2?p2:p1; // zweite Art: jede zweite Pflanze im Feld
+    if(!winter&&p1.t!=='gras')for(let j=0;j<4;j++)items.push({f:1,p:pk(j),X:X+.1+R()*.8,Z:Z0+.1+R()*.8,r:.16+R()*.1});
+    const cnt=p1.t==='gras'?3:p1.h>80?3:p1.h>35?5:7;
+    for(let j=0;j<cnt+(p2?1:0);j++)items.push({p:pk(j),X:X+.08+R()*.84,Z:Z0+.08+R()*.84,R:rng((y*n+X)*97+j*13+1),hj:.8+R()*.35});
+    if(us[y*n+X])for(let j=0;j<3;j++)items.push({p:K[o.gras],X:X+.08+R()*.84,Z:Z0+.08+R()*.84,R:rng((y*n+X)*71+j*17+3),hj:.5+R()*.25}); // Untersaat
   }
   for(const it of items)it.v=V(it.X,0,it.Z);
   // Flugbahnen in 3D: gestrichelt auf Höhe der Blüten, Höhe folgt den Pflanzen darunter (1 Einheit = 50 cm).

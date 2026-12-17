@@ -119,6 +119,7 @@
       <div class="canvasbox">
         <div class="rahmen" id="planRahmen"><canvas id="plan" role="img" aria-label="Pflanzplan der Parzelle, 8 mal 8 Felder"></canvas>
           <svg class="pinselz" id="pinselZ" viewBox="0 0 64 64" aria-hidden="true"><path d="M26 38 L46 18" stroke="#a8743f" stroke-width="9" stroke-linecap="round"/><path d="M30 34 L44 20" stroke="#c99560" stroke-width="3" stroke-linecap="round" opacity=".7"/><path d="M17 47 L27 37" stroke="#c4c0cf" stroke-width="12"/><path d="M13 44 C9 49 6 54 4 60 C10 58 15 55 20 51 Z" fill="var(--c,#4E3D80)" stroke="rgba(0,0,0,.3)" stroke-width="1"/></svg></div>
+      <div class="legende" id="planLeg"><span><svg viewBox="0 0 20 20"><rect x="1" y="1" width="18" height="18" fill="#fff" stroke="#1f1a2e" stroke-width="1.5"/></svg>1 blühende Art</span><span><svg viewBox="0 0 20 20"><rect x="1" y="1" width="18" height="18" fill="#fff" stroke="#1f1a2e" stroke-width="1.5"/><circle cx="14" cy="6" r="2.6" fill="#3f9a3a"/></svg>1 blühende Art + Gras</span><span><svg viewBox="0 0 20 20"><rect x="1" y="1" width="18" height="18" fill="#fff" stroke="#1f1a2e" stroke-width="1.5"/><path d="M1 1 L1 19 L19 19 Z" fill="#1f1a2e"/></svg>2 blühende Arten</span><span><svg viewBox="0 0 20 20"><rect x="1" y="1" width="18" height="18" fill="#fff" stroke="#1f1a2e" stroke-width="1.5"/><path d="M1 1 L1 19 L19 19 Z" fill="#1f1a2e"/><circle cx="14" cy="6" r="2.6" fill="#3f9a3a"/></svg>2 blühende Arten + Gras</span></div>
         <canvas id="scene" role="img" aria-label="Gartenansicht in 3D. Ziehen oder Pfeiltasten drehen, Mausrad, zwei Finger oder Plus und Minus zoomen"></canvas>
         <div class="kzoom" id="szBtns"><button type="button" id="szIn" aria-label="Hineinzoomen">+</button><button type="button" id="szOut" aria-label="Herauszoomen">−</button><button type="button" id="szReset" aria-label="Ganze Ansicht">⤢</button></div>
         <p id="szTipp" class="small mut" style="margin:8px 0 0;text-align:center">Ziehen zum Drehen und Kippen · Mausrad oder zwei Finger zum Hineinzoomen</p>
@@ -135,18 +136,20 @@
         <div class="swadd" id="swAdd" hidden></div>
       </div>
       <p class="note" id="relaxNote" hidden></p>
+      <p class="small mut" id="winterNote" style="margin:6px 0 0"></p>
       <div class="res">
         <div>
           <h3 style="margin-bottom:8px">Bestäuber-Kalender</h3>
           <div class="kal" id="kal"></div>
           <div class="kalleg" id="kalLeg" aria-label="Legende Futtermenge"></div>
           <p class="small" id="specLine" style="margin-top:10px"></p>
-          <p class="small mut" style="margin-top:6px">Pflanzliste mit Stückzahlen und die Insektenarten, die dein Garten versorgt, stehen ausführlich im PDF.</p>
+          <p class="small mut" style="margin-top:6px">Pflanzliste mit Stückzahlen, Einkaufshinweis (Wildform, keine Sorte), die Insektenarten, die dein Garten versorgt, und ein Echtheitszertifikat stehen im PDF.</p>
         </div>
       </div>
       <form id="plantForm" class="plantform">
-        <button class="btn alt" type="button" id="pdfBtn">Als PDF herunterladen</button><button class="btn" type="submit" id="plantBtn">Garten pflanzen</button>
+        <button class="btn alt" type="button" id="teilBtn">Garten teilen</button><button class="btn alt" type="button" id="pdfBtn">Als PDF herunterladen</button><button class="btn" type="submit" id="plantBtn">Garten pflanzen</button>
       </form>
+      <p id="teilMsg" class="small mut" role="status"></p>
       <p id="msg" role="status"></p>
     </div>
   </div>
@@ -181,7 +184,7 @@
 <section id="v-pflanzen" class="view" aria-labelledby="t-pfl">
 <div class="band"><div class="wrap">
   <h2 id="t-pfl">Pflanzen &amp; Bestäuber</h2>
-  <p class="mut">Die Pflanzenpalette für den Fliegerhorst: überwiegend heimische Arten für sandige, magere Böden – dazu Arten für Lehm, feuchte Senken und Schatten. Die Bestäuber-Werte sind eine vereinfachte Einschätzung.</p>
+  <p class="mut">Die Pflanzenpalette für den Fliegerhorst: überwiegend heimische Arten für sandige, magere Böden – dazu Arten für Lehm, feuchte Senken und Schatten. Die Bestäuber-Werte sind eine vereinfachte Einschätzung. Beim Einkauf immer die Wildform wählen, keine Zuchtsorte.</p>
   <div class="groups" id="groups"></div>
   <div class="filters">
     <div><label class="small mut" for="q">Suche</label><input type="text" id="q" placeholder="Name oder lateinisch" autocomplete="off"></div>
@@ -220,7 +223,7 @@
       <div class="facts">
         <div><b>308 ha</b><span>Gesamtfläche des Fliegerhorsts, davon 192 ha im Stadtgebiet Oldenburg</span></div>
         <div><b>39 ha</b><span>Naturschutzgebiet Alexanderheide auf dem Gelände</span></div>
-        <div><b>43</b><span>Arten in der Pflanzenpalette dieses Prototyps</span></div>
+        <div><b>56</b><span>Arten in der Pflanzenpalette dieses Prototyps</span></div>
       </div>
       <p>Der Boden ist vielerorts sandig und nährstoffarm: Die Alexanderheide ist auf ehemaligen Flugsanddünen entstanden und hat einen Sandmagerrasen, der im Stadtgebiet einzigartig ist. Heide-Nelke, Hasen-Klee, Silber-Fingerkraut, Scharfer Mauerpfeffer und Kartäuser-Nelke wachsen dort – sie sind deshalb Teil der Palette. Frühere Namen des Areals erzählen davon: Heidfeld, Schafjücken, Alexanderheide.</p>
     </div>
@@ -230,9 +233,24 @@
     </div>
   </div>
 </div></div>
+<div class="band"><div class="wrap">
+  <h2>Woher die Pflanzen kommen</h2>
+  <div class="herkunft">
+    <p>Die Palette hat 56 Pflanzen. Fast alle sind heimische Wildstauden, Zwergsträucher und Gräser, die auf dem sandigen, mageren Boden des Fliegerhorsts wachsen können. Ausgewählt sind sie in vier Schritten:</p>
+    <ol>
+      <li><b>Prinzip von Pollinator Pathmaker.</b> Wie bei Alexandra Daisy Ginsberg zählt nicht, was Menschen schön finden, sondern was Bestäuber brauchen: Pflanzen, die von März bis Oktober blühen, mit vielen verschiedenen Blütenformen.</li>
+      <li><b>Lebensräume vor Ort.</b> Die Alexanderheide auf dem Gelände ist laut NLWKN ein Sandmagerrasen auf ehemaligen Flugsanddünen. Dort wachsen unter anderem Heide-Nelke, Hasen-Klee, Silber-Fingerkraut, Scharfer Mauerpfeffer und Kartäuser-Nelke. Diese fünf bevorzugt der Algorithmus deutlich, sie kommen in fast jeden Garten, in dem sie wachsen können. Dazu kommen Arten, die laut FloraWeb typisch für Sandmagerrasen und Heiden sind und Bestäubern viel bieten: Ferkelkraut, Kleines Habichtskraut, Grasnelke, Sand-Strohblume, Sand-Thymian, Berg-Sandglöckchen, Besenheide und Silbergras. Für Parzellen mit feuchtem Gley-Boden laut Bodenkarte stehen Blutweiderich, Wasserdost, Gilbweiderich und Mädesüß in der Palette.</li>
+      <li><b>Spezialisierte Wildbienen.</b> Manche Wildbienen sammeln Pollen nur an einer Pflanzengattung. Nach Westrich (über Uni Würzburg und wildbienen.info) stehen deshalb zum Beispiel Natternkopf, Glockenblumen, Wiesen-Witwenblume, Heidekraut und Gilbweiderich in der Palette.</li>
+      <li><b>Werte geprüft mit FloraWeb.</b> Blühmonate und Wuchshöhe (nach Rothmaler) sowie die Zeigerwerte nach Ellenberg für Licht, Bodenreaktion und Feuchte stammen aus FloraWeb des Bundesamts für Naturschutz. Daraus ist abgeleitet, wo eine Pflanze im Planer passt: Lichtzahl für sonnig, halbschattig oder schattig, Reaktionszahl für sauer, neutral oder kalkhaltig, Feuchtezahl für trocken bis frisch oder feucht.</li>
+    </ol>
+    <p><b>Winter und Gräser wie bei Pollinator Pathmaker.</b> Bibernell-Rose und Preiselbeere tragen Früchte bis in den Winter, viele Stauden behalten ihre Samenstände. Gräser bekommen keine eigenen Felder: Pro Garten wird genau ein Gras als Untersaat unter die Pflanzen gesät, die im Herbst ganz einziehen, passend zum Standort aus acht heimischen Gräsern und Seggen. Im Pflanzplan ist das wie bei Pathmaker mit einem grünen Punkt markiert. Wie bei Pathmaker teilt sich in manchen Feldern eine kurz blühende Art den Platz mit einer später blühenden, damit es dort länger Nahrung gibt. Im Plan ist das ein Dreieck in der Farbe der zweiten Art. Je komplexer die Anlage, desto mehr solche Felder. Mehr als zwei blühende Arten stehen nie in einem Feld, das Gras kann dazukommen. So bleibt der Boden das ganze Jahr bedeckt.</p>
+    <p><b>Beim Einkauf:</b> immer die Wildform kaufen, keine Zuchtsorte. Zuchtsorten werden auf Eigenschaften gezüchtet, die Menschen gefallen, und bieten oft weniger Pollen und Nektar. Am besten regionale Herkunft (Regiosaatgut aus dem Nordwestdeutschen Tiefland).</p>
+    <p>Vier Arten sind nicht heimisch, aber nicht invasiv, wie es auch Pollinator Pathmaker erlaubt: Purpur-Sonnenhut und Gewöhnlicher Sonnenhut aus Nordamerika (laut FloraWeb nur unbeständig verwildert) sowie Echter Ysop und Echter Lavendel aus Südeuropa (laut FloraWeb eingebürgert bzw. dabei, sich anzusiedeln). Sie blühen lange und spät und sind als Ausnahme markiert: Der Algorithmus wählt sie seltener als heimische Arten. Für die Bodenart und den Wind gibt es keine Zeigerwerte. Diese Angaben und die Bestäuberwerte von 0 bis 3 bleiben eine vereinfachte Einschätzung.</p>
+  </div>
+</div></div>
 <div class="band" style="background:var(--soft)"><div class="wrap">
   <h2>Zwei Blicke auf den Garten</h2>
-  <div class="two">
+  <div class="two blicke">
     <figure><img src="img/panorama.jpg" width="2165" height="721" alt="Panorama der Gärten aus der gewölbten Sicht einer Biene" loading="lazy"><figcaption>Bienenblick: das Raster als Ganzes, gewölbt wie durch ein Facettenauge.</figcaption></figure>
     <figure><img src="img/closeup.jpg" width="1672" height="941" alt="Blick durch einen Imkerschleier auf Sonnenhut, Schafgarbe und Astern, Hände mit Handschuhen und Gartenschere" loading="lazy"><figcaption>Imkerblick: ganz nah an Blüten, Werkzeug und Pflege.</figcaption></figure>
   </div>
@@ -247,6 +265,7 @@
     <li><a href="https://nibis.lbeg.de/cardomap3/">NIBIS® Kartenserver</a> (2026): Bodenkarte von Niedersachsen 1 : 50 000 (BK50). © Landesamt für Bergbau, Energie und Geologie (LBEG), Hannover. Die Bodentypen sind den Bodenarten des Planers zugeordnet: Podsole und Plaggenesch als sandig und mager, Gleye als feucht. Lehm liegt laut Karte nur im Untergrund. Der Maßstab ist grob, und Bauarbeiten können den Boden verändert haben.</li>
     <li>Standort je Parzelle: Boden laut BK50 überall Sand, pH-Wert dort sauer (Podsole und Gleye auf Sand). In der Nähe von Gebäuden und befestigten Flächen ist der pH-Wert als neutral angenommen, weil dort oft Bauschutt im Boden liegt. Wind: geschützt, wenn Bäume oder Gebäude aus Süd bis Nordwest, der Hauptwindrichtung, Schutz geben (aus DOM1 und DGM1 berechnet). Die Standortansprüche der Pflanzen sind eine vereinfachte Einschätzung.</li>
     <li>Digitales Oberflächen- und Geländemodell <a href="https://dom.stac.lgln.niedersachsen.de/">DOM1</a> und <a href="https://dgm.stac.lgln.niedersachsen.de/">DGM1</a>, Befliegung April 2021. © GeoBasis-DE/LGLN 2026, <a href="https://creativecommons.org/licenses/by/4.0/deed.de">CC BY 4.0</a>, Daten verändert. Daraus sind die möglichen Sonnenstunden jeder Parzelle berechnet, gemittelt von Mitte April bis Mitte September: ab 6 Stunden sonnig, 3 bis 6 halbschattig, darunter schattig.</li>
+    <li><a href="https://www.floraweb.de/">FloraWeb</a>, Bundesamt für Naturschutz (2026): Pflanzensteckbriefe mit Blühmonaten und Wuchshöhe nach Rothmaler und Zeigerwerten nach Ellenberg, für alle heimischen Arten der Palette</li>
     <li><a href="https://dorfbienen.biozentrum.uni-wuerzburg.de/App_Themes/assets/files/Spezialisten_f%C3%B6rdern.pdf">Uni Würzburg: Spezialisten fördern</a> und <a href="https://www.wildbienen.info/downloads/Stauden-fuer-Wildbienen-2025-8.pdf">wildbienen.info: Stauden für Wildbienen</a> (spezialisierte Wildbienen, nach Westrich)</li>
   </ul>
   <p class="small mut">Studentischer Entwurf im Kurs New Natures · Stegreif Entwurf III. Inspiriert von Pollinator Pathmaker; kein Projekt von Alexandra Daisy Ginsberg oder der Stadt Oldenburg. Pflanzen-, Standort- und Bestäuberdaten sind für den Prototyp vereinfacht.</p>

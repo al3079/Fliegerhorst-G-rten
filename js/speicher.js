@@ -14,7 +14,8 @@ function loadOwn(){try{return JSON.parse(localStorage.getItem(LS)||'{}')||{}}cat
 function clean(v){
   if(!v||typeof v!=='object')return null;const p=String(v.p||'');if(!parz(p))return null;
   const cells=String(v.cells||'').split(',').filter(k=>K[k]);if(cells.length!==N*N)return null;
-  return{p,cells,paths:[],name:String(v.name||'Ohne Namen').slice(0,40),by:String(v.by||'').slice(0,40),t:Number(v.t)||0,sun:'SHT'.includes(v.sun)&&v.sun?v.sun:'S',soil:'slf'.includes(v.soil)&&v.soil?v.soil:'s'};
+  const zw=String(v.zwei||'').split(','),zwei=zw.length===N*N?zw.map(k=>K[k]&&K[k].t!=='gras'?k:''):zweiVon();
+  return{p,cells,zwei,paths:[],gras:K[v.gras]&&K[v.gras].t==='gras'?v.gras:'',name:String(v.name||'Ohne Namen').slice(0,40),by:String(v.by||'').slice(0,40),t:Number(v.t)||0,sun:'SHT'.includes(v.sun)&&v.sun?v.sun:'S',soil:'slf'.includes(v.soil)&&v.soil?v.soil:'s'};
 }
 function localPlanted(){const o=loadOwn(),r={};for(const k in o){const v=clean(o[k]);if(v)r[v.p]=v}return r}
 planted=localPlanted();

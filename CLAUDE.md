@@ -87,10 +87,18 @@ Alles ist **deterministisch** über Startwerte (`rng(hash(...))`): gleiche Einga
 - **Szenario**: Ein Teil der Parzellen ist von erfundenen Menschen belegt (`BEL`, `simBelegt`, `simGarten` in `algorithmus.js`), je Feld unterschiedlich viele, aber **immer mindestens eine**, damit jedes große Feld eine Farbe hat. Die Gärten sind 40 Vorlagen je Standort, überall als erfunden gekennzeichnet. Freie Parzellen sind hell mit lila Rand und Plus; nur sie lassen sich auswählen (`istFrei`). Auf den Karten sollen **nur die Parzellen farbig auffallen**: Landebahn, Gebäude und Umgebung bleiben neutral.
 - Der **Bienenblick** ist eine vereinfachte Falschfarben-Simulation (Rot = Bienen-Grün, Grün = Blau, Blau = UV).
 
+## Winter, Untersaat, Teilen, Zertifikat (wie Pollinator Pathmaker)
+- `FRUCHT` in `daten.js`: Arten mit Früchten bis in den Winter (Bibernell-Rose, Preiselbeere); `choose` gibt einen Bonus, bis eine davon dabei ist.
+- Gräser haben keine eigenen Felder mehr: `generate` liefert `gras`, `untersaat(cells,gras)` markiert Felder mit Pflanzen ohne Winterstand (`!p.w`). Im Plan vier Punkte je Feld, in 3D kurze Grashalme. `stats(cells,o,gras)` und `insektenCheck(cells,gras)` zählen das Gras mit. Gärten speichern `gras`.
+- Alexanderheide: `lok` = laut NLWKN prägende Art (Heide-Nelke, Hasen-Klee, Silber-Fingerkraut, Scharfer Mauerpfeffer, Kartäuser-Nelke); `choose` gibt großen Bonus, bis zwei davon gewählt sind. `SANDTYP` = typisch für Sandmagerrasen (kleiner Bonus). Nicht heimisch, nicht invasiv: Sonnenhüte, Ysop, Lavendel (Malus im Algorithmus). Untersaat im Plan: grüner Punkt oben rechts im Feld (ohne Rand). Zwei blühende Arten pro Feld: `zweitArten` (kurz blühende Art ≤3 Monate + später blühende, Anteil steigt mit komplex), Feld `zwei` (64 Einträge, '' = keine) läuft durch generate, stats(…,zwei), drawPlan/drawScene (o.zwei), Speichern (`zwei` als Komma-Liste), Teilen (Parameter w, '-' = keine). Plan: unteres linkes Dreieck = zweite Art; Legende wie bei Pathmaker (#planLeg, PDF). Malen setzt immer nur eine Art.
+- Teilen: `teilLink`/`ausLink` in `app.js`, Hash `#gesamtbild?p=…&z=…&g=…&n=…&v=…` (ein Zeichen aus `ZEI` je Feld = Palettennummer − 1). Neue Arten nur hinten anhängen, sonst ändern sich alte Links.
+- PDF: Hinweis „Wildform kaufen, keine Sorte“ über der Pflanzliste, Echtheitszertifikat als letzte Seite mit Werknummer (Hash aus Parzelle, Feldern, Gras).
+
 ## Quellen
 - Kartendaten Lageplan: © OpenStreetMap-Mitwirkende, ODbL. Der Hinweis auf der Karte muss sichtbar bleiben.
 - Licht: © GeoBasis-DE/LGLN 2026, DOM1/DGM1, CC BY 4.0, Daten verändert. Boden: NIBIS® Kartenserver (2026), BK50, © LBEG Hannover. Beide Hinweise müssen auf der Website bleiben; eine kommerzielle Veröffentlichung braucht eine Genehmigung des LBEG.
 - Pollinator Pathmaker – How it works: https://pollinator.art/about/how-it-works
 - NLWKN, Naturschutzgebiet „Alexanderheide": https://www.nlwkn.niedersachsen.de/naturschutzgebiete/naturschutzgebiet-alexanderheide-127104.html
 - Stadt Oldenburg, Fliegerhorst: https://www.oldenburg.de/fliegerhorst
+- FloraWeb (BfN): Blühmonate und Wuchshöhe (Rothmaler), Ellenberg-Zeigerwerte L/R/F, Stand Dez. 2026 abgeglichen. Licht: L≥8 sonnig (nie schattig), L7 sonnig + halbschattig, L5–6 auch halbschattig, L≤4 nicht sonnig. pH: R1–2 sauer, R3–6 sauer/neutral, R7–8 neutral/kalk, R9 kalk, Rx alle. Wasser: F≤5 trocken bis frisch, F6 beides, F≥7 feucht, Fx beides.
 - Spezialisierte Wildbienen: Uni Würzburg „Spezialisten fördern", wildbienen.info „Stauden für Wildbienen" (nach Westrich)
