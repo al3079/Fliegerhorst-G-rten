@@ -23,6 +23,7 @@ Alle Texte auf der Seite sind **auf Deutsch**. Antworte der Nutzerin / dem Nutze
   `hilfen.js → lageplan.js → daten.js → pathmaker.js → algorithmus.js → zeichnen.js → speicher.js → pdfdatei.js → karte.js → app.js`.
   Eine Funktion aus einer späteren Datei darf in einer früheren nur zur Laufzeit (in Event-Handlern) benutzt werden,
   nicht beim ersten Ausführen.
+- **Zugangscode** (`js/zugang.js`, im `<head>` vor allen anderen Skripten): Abdeckung mit Codefeld, gespeichert nur der SHA-256-Prüfwert `ZUGANG_HASH` von "fliegerhorst|"+Code. Leer = aus; auf localhost nie aktiv. Setzen nur über `zugangscode-setzen.ps1` (Nutzerin/Nutzer tippt den Code selbst, nie im Chat erfragen). Nur Sichtschutz, keine echte Sicherung.
 - Navigation über den Hash: `#start`, `#planen`, `#gesamtbild`, `#pflanzen`, `#projekt` (Funktion `show()` in `app.js`).
 
 ## Dateien
