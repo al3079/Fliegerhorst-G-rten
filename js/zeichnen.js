@@ -95,8 +95,20 @@ function drawScene(cv,cells,o){
     for(let j=0;j<cnt;j++)items.push({p,X:X+.08+R()*.84,Z:Z0+.08+R()*.84,R:rng((y*n+X)*97+j*13+1),hj:.8+R()*.35});
   }
   for(const it of items)it.v=V(it.X,0,it.Z);
+  // Flugbahnen in 3D: gestrichelt auf Höhe der Blüten, Höhe folgt den Pflanzen darunter (1 Einheit = 50 cm).
+  // Jeder Strich ist ein eigenes Teil, das mit den Pflanzen nach Tiefe sortiert wird; so verschwindet die Bahn hinter Blüten.
+  if(o.paths&&o.pathList)for(const pp of o.pathList){
+    const pts=[];pp.pts.forEach((q,i)=>{const a=i>0?pp.pts[i-1]:q,st=Math.max(1,Math.ceil(Math.hypot(q[0]-a[0],q[1]-a[1])/.18));for(let j=i?1:0;j<=st;j++){const t=i?j/st:0;pts.push([a[0]+(q[0]-a[0])*t,a[1]+(q[1]-a[1])*t])}});
+    const roh=pts.map(q=>{const p=K[cells[Math.min(n-1,Math.max(0,Math.floor(q[1])))*n+Math.min(n-1,Math.max(0,Math.floor(q[0])))]];return p?Math.max(.5,Math.min(2.6,p.h/50+.15)):.5});
+    const hY=roh.map((_,i)=>{let a=0,c=0;for(let j=-4;j<=4;j++){const r=roh[i+j];if(r!==undefined){a+=r;c++}}return a/c});
+    for(let i=0;i+1<pts.length;i+=2){const v1=V(pts[i][0],hY[i],n-pts[i][1]),v2=V(pts[i+1][0],hY[i+1],n-pts[i+1][1]);items.push({seg:[v1,v2],v:[0,0,(v1[2]+v2[2])/2-.6]})}
+  }
   items.sort((a,b)=>b.v[2]-a.v[2]);
-  for(const it of items){if(it.v[2]<NEAR+.15)continue;const[sx,sy,k]=S(it.v);if(sx<-k*2||sx>w+k*2||sy<-k*.5)continue;
+  const dk=Math.max(1.8,w/420);
+  for(const it of items){if(it.v[2]<NEAR+.15)continue;
+    if(it.seg){const[a1,a2]=it.seg;if(a1[2]<NEAR+.1||a2[2]<NEAR+.1)continue;const p1=S(a1),p2=S(a2),k=(p1[2]+p2[2])/2,lw=Math.min(dk*2.5,Math.max(dk,k*.02));x.lineCap='round';
+      x.strokeStyle=o.bee?'#9fe0ff':'#ffffff';x.lineWidth=lw*2.2;x.globalAlpha=.85;x.beginPath();x.moveTo(p1[0],p1[1]);x.lineTo(p2[0],p2[1]);x.stroke();
+      x.strokeStyle=o.bee?'#ffffff':'#4E3D80';x.lineWidth=lw;x.globalAlpha=1;x.beginPath();x.moveTo(p1[0],p1[1]);x.lineTo(p2[0],p2[1]);x.stroke();continue}const[sx,sy,k]=S(it.v);if(sx<-k*2||sx>w+k*2||sy<-k*.5)continue;
     if(it.f){x.fillStyle=C(mix(it.p.leaf,'#000000',.1),o.bee);x.beginPath();x.ellipse(sx,sy-k*it.r*.35*se,k*it.r,Math.max(.3,k*it.r*Math.max(.12,se)*.6),0,0,7);x.fill();continue}
     sprite(x,sx,sy,it.p.h/50*k*it.hj*(.55+.45*ce),k,it.p,o.m,o.bee,it.R)}
   if(!o.bee&&imkerAn(cam))imkerBlick(x,w,h,o.t||0); // im Bienenblick kein Imkerschleier

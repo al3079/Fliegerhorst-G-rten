@@ -28,7 +28,7 @@ function favOptions(){
 // Regler → Anordnung: komplex und Flugrouten machen das Muster kleinteiliger, Flugrouten legt bis zu drei Bänder, Terrains große Flächen
 function abgeleitet(){st.muster=Math.min(1,.85*st.komplex+.15*st.routen);st.pfade=Math.round(st.routen*3)}
 function regen(){abgeleitet();
-  abgeleitet();cur=generate(st,hash(st.p+'|'+st.seed+'|'+ortKey(st)+st.aus.join('')+st.arten+'|'+Math.round(st.komplex*100)+'|'+Math.round(st.routen*100)+'|'+st.fav));
+  abgeleitet();cur=generate(st,hash(st.p+'|'+st.seed+'|'+ortKey(st)+st.aus.join('')+st.arten+'|'+Math.round(st.komplex*100)+'|'+Math.round(st.routen*100)+'|'+st.fav));basis={st:{arten:st.arten,komplex:st.komplex,routen:st.routen},m:messe(cur.cells)};
   hist=[];$('#undo').disabled=true;brush=null;
   try{localStorage.setItem('fg-planer',JSON.stringify({arten:st.arten,komplex:st.komplex,routen:st.routen}))}catch(e){}
   renderPlanner();
@@ -49,29 +49,96 @@ function drawStage(){
   const o={m:+$('#mon').value,bee:$('#bee').checked,paths:$('#showPaths').checked,pathList:cur.paths,hl:hlCell,soil:st.soil};
   if(view==='plan')drawPlan($('#plan'),cur.cells,o);else drawScene($('#scene'),cur.cells,{...o,cam:SZ,t:performance.now()/1000});imkerLauf();
 }
+// Selbst gestalten: kleine Farbpalette. Tippen wählt den Pinsel, lange drücken zeigt Name und Bild, „+“ fügt Arten hinzu.
+const passtHier=p=>p.s.includes(st.sun)&&!passt(p,st).length;
 function renderPalette(){
-  const ks=[...new Set([...cur.sel,...cur.cells])];
-  $('#palette').innerHTML=ks.map(k=>`<button type="button" class="chip" data-k="${k}" aria-pressed="${brush===k}"><i style="background:${K[k].f}"></i>${K[k].nr} · ${esc(K[k].n)}</button>`).join('');
-  const others=P.filter(p=>!ks.includes(p.k)).sort((a,b)=>a.n.localeCompare(b.n,'de'));
-  $('#addSp').innerHTML='<option value="">Art wählen …</option>'+others.map(p=>`<option value="${p.k}">${esc(p.n)}${p.s.includes(st.sun)&&!passt(p,st).length?'':' (passt nicht ideal)'}</option>`).join('');
+  if(!cur.pal){cur.pal=[...new Set([...cur.sel,...cur.cells])];$('#swAdd').hidden=true;$('#swPop').hidden=true}
+  $('#palette').innerHTML=cur.pal.map(k=>`<button type="button" class="sw" data-k="${k}" aria-pressed="${brush===k}" aria-label="${esc(K[k].n)}${brush===k?', Pinsel aktiv':''}" style="--c:${K[k].f}"></button>`).join('')+`<button type="button" class="sw plus" id="swPlus" aria-label="${$('#swAdd').hidden?'Pflanze zur Palette hinzufügen':'Auswahl schließen'}" aria-expanded="${!$('#swAdd').hidden}">${$('#swAdd').hidden?'+':'−'}</button>`;
+  $('#brushName').textContent=brush?`Pinsel: ${K[brush].nr} · ${K[brush].n}`:'Kein Pinsel gewählt. Tippe eine Farbe an, lange drücken zeigt die Pflanze.';
 }
+function pflanzenBild(cv,p){const[x,w,h]=fit(cv);const m=Math.round((p.b0+p.b1)/2),s=w*.42,R=rng(hash(p.k));x.fillStyle=C(mix(p.leaf,'#ffffff',.55),false);x.fillRect(0,h*.86,w,h*.14);const H=Math.min(h*.75,(p.h/150)*h*.75+h*.18);for(let i=0;i<5;i++)sprite(x,w*(.28+i*.11)+(R()-.5)*w*.04,h*.88,H*(.8+R()*.25),s,p,m,false,R)}
+function pinselSetzen(k){brush=k;renderPalette();$('#cellinfo').textContent=brush?`Pinsel: ${K[brush].n}. Male auf den Plan.`:'Tippe auf ein Feld, um die Pflanze zu sehen.';if(brush&&view!=='plan')setView('plan')}
+function popZeigen(b){const k=b.dataset.k,p=K[k],pop=$('#swPop');pop.dataset.k=k;
+  pop.innerHTML=`<canvas aria-hidden="true"></canvas><b>${p.nr} · ${esc(p.n)}</b><i class="mut">${esc(p.l)}</i><span class="small mut">Blüte ${MON[p.b0-1]}–${MON[p.b1-1]} · ${p.h} cm${passtHier(p)?'':' · passt nicht ideal hierher'}</span><button type="button" class="popweg" data-a="weg">Entfernen</button>`;
+  pop.hidden=false;const r=b.getBoundingClientRect(),pr=$('#malen').getBoundingClientRect();pop.style.left=Math.max(0,Math.min(pr.width-pop.offsetWidth,r.left-pr.left+r.width/2-pop.offsetWidth/2))+'px';pop.style.top=(r.top-pr.top-pop.offsetHeight-8)+'px';
+  pflanzenBild(pop.querySelector('canvas'),p)}
+function addZeigen(){const a=$('#swAdd');a.hidden=!a.hidden;if(a.hidden){renderPalette();return}
+  const l=P.filter(p=>!cur.pal.includes(p.k)).sort((x,y)=>(passtHier(y)-passtHier(x))||x.n.localeCompare(y.n,'de'));
+  a.innerHTML=`<p class="small mut" style="margin:0 0 8px">Pflanze antippen, um sie zur Palette hinzuzufügen.</p><div class="addgrid">${l.map(p=>`<button type="button" data-k="${p.k}"><canvas aria-hidden="true"></canvas><span><i style="background:${p.f}"></i>${esc(p.n)}</span>${passtHier(p)?'':'<small class="mut">passt nicht ideal</small>'}</button>`).join('')}</div>`;
+  a.querySelectorAll('button[data-k]').forEach(b=>pflanzenBild(b.querySelector('canvas'),K[b.dataset.k]));renderPalette()}
+// Futtermenge im Kalender in vier deutlich getrennten Stufen, einheitlich in Lila, damit die Stufen gut lesbar sind
+const stufe=v=>v<=0?0:v<1?1:v<2?2:v<3?3:4,STUFE_A=[1,.18,.42,.7,1],STUFE_N=['kein Futter','wenig','mittel','gut','reichlich'];
 let lastEmp=null;
 function renderStats(){
   const s=stats(cur.cells,st);
   const d=lastEmp===null||lastEmp===s.emp?'':(s.emp>lastEmp?'+':'−')+Math.abs(s.emp-lastEmp);lastEmp=s.emp;
   $('#skala').innerHTML=`<b>${s.emp}</b><span class="empr"><span class="small mut">Empathie-Wert von 100</span><span class="skbar"><i style="width:${s.emp}%"></i></span></span><span class="delta${d?' zeig':''}" key="${Date.now()}">${d}</span>`;
   $('#teile').innerHTML=s.teile.map(t=>`<div><span>${t[0]}</span><span class="skbar"><i style="width:${Math.round(t[1]*100)}%"></i></span><span class="mut">${Math.round(t[1]*t[2])}/${t[2]}</span></div>`).join('');
-  $('#kal').innerHTML='<span></span>'+MON.map(m=>`<span class="m">${m[0]}</span>`).join('')+GR.map((g,i)=>`<span>${g.n}</span>`+s.cov[i].map((v,m)=>`<i title="${g.n} im ${MONL[m]}" style="background:${v>0?g.c:''};opacity:${v>0?.25+.75*Math.min(1,v/3):1}"></i>`).join('')).join('');
+  $('#kalLeg').innerHTML=STUFE_N.map((n,i)=>`<span><i style="background:${i?'var(--plum)':''};opacity:${STUFE_A[i]}"></i>${n}</span>`).join('');
+  $('#kal').innerHTML='<span></span>'+MON.map(m=>`<span class="m">${m[0]}</span>`).join('')+GR.map((g,i)=>`<span>${g.n}</span>`+s.cov[i].map((v,m)=>`<i style="background:${v>0?'var(--plum)':''};opacity:${STUFE_A[stufe(v)]}" title="${g.n} im ${MONL[m]}: ${STUFE_N[stufe(v)]}"></i>`).join('')).join('');
   $('#specLine').innerHTML=s.spec.length?`<b>Spezialistinnen im Garten:</b> ${s.spec.map(p=>esc(p.sp)).join(' · ')}`:'Noch keine Pflanze für spezialisierte Wildbienen dabei.';
-  const rows=s.sp.sort((a,b)=>s.cnt[b.k]-s.cnt[a.k]).map(p=>`<tr><td><span class="dot" style="background:${p.f}"></span>${esc(p.n)}</td><td>${p.nr}</td><td>${s.cnt[p.k]}</td><td>${Math.ceil(s.cnt[p.k]*.25*dens(p))}</td><td>${MON[p.b0-1]}–${MON[p.b1-1]}</td><td>${p.h} cm</td></tr>`);
-  $('#liste').innerHTML=rows.join('');
+  // Die Pflanzliste steht nur im PDF (pdfErstellen)
 }
+// PDF zum Herunterladen: Druckansicht mit Pflanzplan, Gartenansicht, Pflanzliste, Bestäuber-Kalender und den Insektenarten im Detail.
+// Der Browser speichert sie über „Als PDF speichern“ im Druckdialog; so braucht die Seite keine Zusatzbibliothek.
+function bildVon(zeichne,w,h){const cv=document.createElement('canvas');cv.style.cssText=`position:fixed;left:-99999px;top:0;width:${w}px;height:${h}px`;document.body.appendChild(cv);zeichne(cv);const u=cv.toDataURL('image/png');cv.remove();return u}
+function pdfErstellen(){
+  const s=stats(cur.cells,st),pc=parz(st.p),name=$('#gName').value.trim()||'Garten '+st.p,von=$('#gBy').value.trim(),o={m:+$('#mon').value,bee:false,paths:true,pathList:cur.paths,hl:-1,soil:st.soil};
+  const plan=bildVon(cv=>drawPlan(cv,cur.cells,o),900,900),szene=bildVon(cv=>drawScene(cv,cur.cells,{...o,m:7,cam:CAM0}),1400,788);
+  const mon=MON.map(m=>`<th>${m[0]}</th>`).join(''),zelle=(c,a)=>`<td style="background:${c};opacity:${a}"></td>`;
+  const kal=GR.map((g,i)=>`<tr><th class="l">${g.n}</th>${s.cov[i].map(v=>v>0?zelle('#4E3D80',STUFE_A[stufe(v)]):'<td></td>').join('')}</tr>`).join('');
+  const liste=s.sp.slice().sort((a,b)=>s.cnt[b.k]-s.cnt[a.k]).map(p=>`<tr><td><span class="dot" style="background:${p.f}"></span>${esc(p.n)} <i>${esc(p.l)}</i></td><td>${p.nr}</td><td>${s.cnt[p.k]}</td><td>${Math.ceil(s.cnt[p.k]*.25*dens(p))}</td><td>${MON[p.b0-1]}–${MON[p.b1-1]}</td><td>${p.h} cm</td></tr>`).join('');
+  const ins=ORDNUNG.map(([de,la],oi)=>{const l=s.ins.liste.filter(z=>ORD_VON_GR[z.g]===oi).sort((x,y)=>(x.st>y.st)-(x.st<y.st));if(!l.length)return'';
+    return`<tr class="ord"><th colspan="15">${de} <i>${la}</i></th></tr>`+l.map(z=>{const g=GR[z.g],t=z.ok?'versorgt':z.anteil>0?'teilweise':'kein Futter';
+      const info=[z.st==='da'?'schon da':'neu ansiedeln',SUCHE_N[z.su]+(z.struktur?'':' (Struktur fehlt)'),z.sp?'Spezialist':'',z.im.length?'Futter im Garten: '+z.im.map(k=>K[k].n).join(', '):'braucht: '+z.futter.map(k=>K[k].n).join(', '),z.raupeOk===null?'':(z.raupeOk?'Raupenfutter da':'Raupenfutter fehlt: '+z.raupe.map(k=>K[k].n).join(', '))].filter(Boolean).join(' · ');
+      return`<tr><td class="l"><b>${esc(z.n)}</b> <i>${esc(z.l)}</i><br><small>${esc(info)}</small></td>${MON.map((_,m)=>{const fl=z.fm.includes(m+1),gu=z.gut.includes(m+1);return fl?zelle(g.c,gu?1:.22):'<td></td>'}).join('')}<td class="st">${t}</td></tr>`}).join('')}).join('');
+  const ort=`${TEX[pc.tex]}, pH ${PH[pc.ph]}, ${SUN[pc.sun]}, Wind ${WIND[pc.wind]}, ${FEU[pc.fe]} · Bodentyp ${pc.z}`;
+  const html=`<!DOCTYPE html><html lang="de"><head><meta charset="utf-8"><title>${esc(name)} · Fliegerhorstgärten</title><style>
+@page{size:A4;margin:14mm}*{-webkit-print-color-adjust:exact;print-color-adjust:exact;box-sizing:border-box}
+body{font:10.5pt/1.4 Inter,Arial,sans-serif;color:#2a2340;margin:0}h1{font:400 30pt/1 'Bebas Neue',Impact,sans-serif;color:#4E3D80;margin:0 0 4px}h2{font:400 16pt/1 'Bebas Neue',Impact,sans-serif;color:#4E3D80;margin:18px 0 6px}
+.kopf{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:2px solid #B49CFC;padding-bottom:8px;margin-bottom:10px}.mut{color:#6b6480}
+.bilder{display:grid;grid-template-columns:1fr 1.55fr;gap:10px;align-items:center}.bilder img{width:100%;border-radius:6px;background:#f4f0ff}
+table{width:100%;border-collapse:collapse}td,th{padding:3px 5px;text-align:left;vertical-align:middle}.liste td{border-bottom:1px solid #e4def2}
+.kal td,.ins td{border:1px solid #fff;height:14px;background:#efeaf8}.kal th,.ins th{font-size:8pt;color:#6b6480;text-align:center;font-weight:600}.kal th.l,.ins td.l{text-align:left;width:auto}
+.kal td{width:6.5%}.ins td:not(.l):not(.st){width:3.6%}.ins td.l{width:44%}.ins td.st{font-size:8.5pt;font-weight:600;text-align:center;background:none;width:9%}
+.ins tr.ord th{text-align:left;font-size:10pt;color:#2a2340;padding-top:10px}.ins small{color:#6b6480;font-size:8pt}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px}.teile{display:grid;grid-template-columns:repeat(3,1fr);gap:2px 14px;font-size:9pt}
+.seite{break-before:page}footer{margin-top:14px;font-size:8pt;color:#6b6480}
+</style></head><body>
+<div class="kopf"><div><h1>${esc(name)}</h1><div>${von?'von '+esc(von)+' · ':''}Parzelle ${st.p} · ${new Date().toLocaleDateString('de-DE')}</div></div><div style="text-align:right"><b style="font:400 28pt/1 'Bebas Neue',Impact,sans-serif;color:#4E3D80">${s.emp}</b><br><span class="mut">Empathie-Wert von 100</span></div></div>
+<p style="margin:0 0 6px"><b>Standort:</b> ${esc(ort)}</p>
+<div class="teile">${s.teile.map(t=>`<span>${t[0]}: <b>${Math.round(t[1]*t[2])}/${t[2]}</b></span>`).join('')}</div>
+<h2>Pflanzplan und Gartenansicht</h2><div class="bilder"><img src="${plan}" alt="Pflanzplan"><img src="${szene}" alt="Gartenansicht im Juli"></div>
+<p class="mut" style="font-size:9pt">Parzelle 4 × 4 m in 8 × 8 Feldern zu je 50 × 50 cm. Die Zahlen im Plan sind die Nummern der Pflanzliste. Norden ist oben.</p>
+<h2>Pflanzliste</h2><table class="liste"><tr><th>Art</th><th>Nr.</th><th>Felder</th><th>Stück ca.</th><th>Blüte</th><th>Höhe</th></tr>${liste}</table>
+<h2>Bestäuber-Kalender</h2><table class="kal"><tr><th></th>${mon}</tr>${kal}</table>
+<div class="seite"></div><h2>Insektenarten</h2>
+<p style="margin:0 0 6px">Hell: Flugzeit der Art. Kräftig: In diesen Monaten blüht im Garten etwas für sie. Alle Arten sind Fluginsekten (Pterygota). <b>Flugrouten</b>: Wildbienen und Hummeln fliegen feste Routen und brauchen Bänder einer Art. <b>Terrain</b>: Falter, Schwebfliegen und Käfer suchen frei und brauchen größere Flächen. Der Garten hat ${s.ins.bi.bahnen} ${s.ins.bi.bahnen===1?'Band':'Bänder'} und ${s.ins.bi.inseln} ${s.ins.bi.inseln===1?'Fläche':'Flächen'}.</p>
+<table class="ins"><tr><th></th>${mon}<th></th></tr>${ins}</table>
+<footer>Fliegerhorstgärten Oldenburg · Studentischer Entwurf, angelehnt an Pollinator Pathmaker von Alexandra Daisy Ginsberg. Standortdaten: © GeoBasis-DE/LGLN 2026 (CC BY 4.0), BK50 © LBEG Hannover. Pflanzen- und Insektenangaben sind eine vereinfachte Einschätzung nach Literatur, keine Kartierung vor Ort.</footer>
+</body></html>`;
+  const f=document.createElement('iframe');f.style.cssText='position:fixed;right:0;bottom:0;width:0;height:0;border:0';f.setAttribute('aria-hidden','true');document.body.appendChild(f);
+  const d=f.contentDocument;d.open();d.write(html);d.close();
+  const los=()=>{f.contentWindow.focus();f.contentWindow.print();setTimeout(()=>f.remove(),60000)};
+  Promise.all([...d.images].map(i=>i.complete?1:new Promise(r=>{i.onload=i.onerror=r}))).then(()=>setTimeout(los,200));
+}
+$('#pdfBtn').addEventListener('click',pdfErstellen);
 function cellAt(ev){
   const cv=$('#plan'),b=cv.getBoundingClientRect(),w=b.width,pad=Math.max(16,Math.round(w*.055)),s=(w-2*pad)/N;
   const X=Math.floor((ev.clientX-b.left-pad)/s),Y=Math.floor((ev.clientY-b.top-pad)/s);
   return X>=0&&Y>=0&&X<N&&Y<N?Y*N+X:-1;
 }
-function paint(i){if(i<0||!brush||cur.cells[i]===brush)return;cur.cells[i]=brush;drawStage();renderStats()}
+// Regler folgen dem selbst gemalten Plan: gemessen wird, was sich gegenüber dem erzeugten Plan verändert hat
+function messe(cells){const fl=new Set(cells.filter(k=>K[k].t!=='gras'));let pa=0,ve=0;
+  for(let s=0;s<N*N;s++){const x=s%N;for(const n of[x<N-1?s+1:-1,s+N])if(n>=0&&n<N*N){pa++;if(cells[n]!==cells[s])ve++}}
+  const bi=bahnenUndInseln(cells),sp=[...fl].filter(k=>K[k].sp).length;return{arten:fl.size,mix:ve/pa,sp,bahnen:bi.bahnen,inseln:bi.inseln}}
+let basis=null;
+function reglerAusPlan(){if(!basis)return;const m=messe(cur.cells),k=v=>Math.max(0,Math.min(1,v));
+  st.arten=Math.max(1,basis.st.arten+m.arten-basis.m.arten);
+  st.komplex=k(basis.st.komplex+(m.mix-basis.m.mix)*1.6+(m.sp-basis.m.sp)*.12);
+  st.routen=k(basis.st.routen+(m.bahnen-basis.m.bahnen)*.2-(m.inseln-basis.m.inseln)*.12);
+  $('#arten').value=Math.max(4,Math.min(12,st.arten));$('#artenOut').textContent=st.arten;$('#anlage').value=Math.round(st.komplex*100);$('#routen').value=Math.round((1-st.routen)*100)}
+function paint(i){if(i<0||!brush||cur.cells[i]===brush)return;cur.cells[i]=brush;reglerAusPlan();drawStage();renderStats()}
 $('#plan').addEventListener('pointerdown',ev=>{
   const i=cellAt(ev);if(i<0)return;
   if(brush){hist.push(cur.cells.slice());if(hist.length>60)hist.shift();$('#undo').disabled=false;painting=true;$('#plan').setPointerCapture(ev.pointerId);paint(i)}
@@ -80,9 +147,24 @@ $('#plan').addEventListener('pointerdown',ev=>{
 $('#plan').addEventListener('pointermove',ev=>{if(painting)paint(cellAt(ev))});
 const endPaint=()=>{if(painting){painting=false;renderStats();renderPalette()}};
 $('#plan').addEventListener('pointerup',endPaint);$('#plan').addEventListener('pointercancel',endPaint);
-$('#palette').addEventListener('click',ev=>{const b=ev.target.closest('.chip');if(!b)return;brush=brush===b.dataset.k?null:b.dataset.k;renderPalette();$('#cellinfo').textContent=brush?`Pinsel: ${K[brush].n}. Male auf den Plan.`:'Tippe auf ein Feld, um die Pflanze zu sehen.';if(brush&&view!=='plan')setView('plan')});
-$('#addSp').addEventListener('change',e=>{const k=e.target.value;if(!k)return;brush=k;cur.sel.push(k);renderPalette();$('#cellinfo').textContent=`Pinsel: ${K[k].n}. Male auf den Plan.`;if(view!=='plan')setView('plan')});
-$('#undo').addEventListener('click',()=>{const h=hist.pop();if(h){cur.cells=h;drawStage();renderStats();renderPalette()}$('#undo').disabled=!hist.length});
+{let tm=0,lang=false;const pal=$('#palette');
+  pal.addEventListener('pointerdown',ev=>{const b=ev.target.closest('.sw:not(.plus)');if(!b)return;lang=false;clearTimeout(tm);tm=setTimeout(()=>{lang=true;popZeigen(b)},450)});
+  const stop=()=>clearTimeout(tm);pal.addEventListener('pointerup',stop);pal.addEventListener('pointerleave',stop);pal.addEventListener('pointercancel',stop);
+  // Mit der Maus: kurz auf einer Farbe ruhen lassen zeigt Bild und Name, Wegfahren blendet es wieder aus
+  let hv=0,weg=0;const pop=$('#swPop');
+  pal.addEventListener('pointerover',ev=>{if(ev.pointerType!=='mouse')return;const b=ev.target.closest('.sw:not(.plus)');if(!b)return;clearTimeout(weg);clearTimeout(hv);if(!pop.hidden&&pop.dataset.k===b.dataset.k)return;hv=setTimeout(()=>popZeigen(b),!pop.hidden?150:700)});
+  pal.addEventListener('pointerout',ev=>{if(ev.pointerType!=='mouse'||!ev.target.closest('.sw'))return;clearTimeout(hv);weg=setTimeout(()=>{if(!pop.matches(':hover'))pop.hidden=true},350)});
+  pop.addEventListener('pointerleave',ev=>{if(ev.pointerType==='mouse')weg=setTimeout(()=>{if(!pal.matches(':hover'))pop.hidden=true},350)});
+  pop.addEventListener('pointerenter',()=>clearTimeout(weg));
+  pal.addEventListener('contextmenu',ev=>{if(ev.target.closest('.sw'))ev.preventDefault()});
+  pal.addEventListener('click',ev=>{const b=ev.target.closest('.sw');if(!b)return;if(b.id==='swPlus'){$('#swPop').hidden=true;addZeigen();return}if(lang){lang=false;return}clearTimeout(hv);$('#swPop').hidden=true;pinselSetzen(brush===b.dataset.k?null:b.dataset.k)});
+  pal.addEventListener('keydown',ev=>{const b=ev.target.closest('.sw:not(.plus)');if(b&&(ev.key==='i'||ev.key==='ContextMenu')){ev.preventDefault();popZeigen(b)}});
+  $('#swPop').addEventListener('click',ev=>{const a=ev.target.closest('button');if(!a)return;const k=$('#swPop').dataset.k;$('#swPop').hidden=true;
+    if(a.dataset.a==='pinsel')pinselSetzen(k);else{cur.pal=cur.pal.filter(x=>x!==k);if(brush===k)pinselSetzen(null);else renderPalette()}});
+  $('#swAdd').addEventListener('click',ev=>{const b=ev.target.closest('button[data-k]');if(!b)return;cur.pal.push(b.dataset.k);$('#swAdd').hidden=true;pinselSetzen(b.dataset.k)});
+  document.addEventListener('pointerdown',ev=>{if(!$('#swPop').hidden&&!ev.target.closest('#swPop,.sw'))$('#swPop').hidden=true});
+  document.addEventListener('keydown',ev=>{if(ev.key==='Escape'){$('#swPop').hidden=true;if(!$('#swAdd').hidden){$('#swAdd').hidden=true;renderPalette()}}});}
+$('#undo').addEventListener('click',()=>{const h=hist.pop();if(h){cur.cells=h;reglerAusPlan();drawStage();renderStats();renderPalette()}$('#undo').disabled=!hist.length});
 $('#reroll').addEventListener('click',()=>{st.seed++;regen()});
 let reF=0;const regenBald=()=>{if(!reF)reF=requestAnimationFrame(()=>{reF=0;regen()})}; // Regler wirken schon beim Schieben
 $('#arten').addEventListener('input',e=>{st.arten=+e.target.value;$('#artenOut').textContent=st.arten;regenBald()});
@@ -90,8 +172,8 @@ $('#anlage').addEventListener('input',e=>{st.komplex=e.target.value/100;regenBal
 $('#routen').addEventListener('input',e=>{st.routen=1-e.target.value/100;regenBald()});
 document.querySelectorAll('.hilfe').forEach(b=>b.addEventListener('click',()=>{const t=$('#'+b.getAttribute('aria-controls')),auf=t.hidden;t.hidden=!auf;b.setAttribute('aria-expanded',auf)}));
 $('#fav').addEventListener('change',e=>{st.fav=e.target.value;regen()});
-function setView(v){view=v;$('#tabPlan').setAttribute('aria-pressed',v==='plan');$('#tabScene').setAttribute('aria-pressed',v==='scene');$('#plan').style.display=v==='plan'?'block':'none';$('#scene').style.display=v==='scene'?'block':'none';$('#cellinfo').hidden=v!=='plan';$('#szBtns').hidden=v!=='scene';$('#szTipp').hidden=v!=='scene';$('#monBar').style.display=v==='scene'?'':'none';drawStage()}
-$('#tabPlan').addEventListener('click',()=>setView('plan'));
+function setView(v){view=v;$('#tabPlan').setAttribute('aria-pressed',v==='plan');$('#tabScene').setAttribute('aria-pressed',v==='scene');$('#plan').style.display=v==='plan'?'block':'none';$('#scene').style.display=v==='scene'?'block':'none';$('#cellinfo').hidden=v!=='plan';$('#szBtns').hidden=v!=='scene';$('#szTipp').hidden=v!=='scene';$('#malen').hidden=v!=='plan';$('#malHinweis').hidden=v==='plan';$('#monBar').style.display=v==='scene'?'':'none';drawStage()}
+$('#tabPlan').addEventListener('click',()=>setView('plan'));$('#zumPlan').addEventListener('click',()=>{setView('plan');$('.stage').scrollIntoView({behavior:'smooth'})});
 // Gartenansicht wie bei Pollinator Pathmaker: Ziehen dreht und kippt, Mausrad, zwei Finger oder + und − fahren hinein
 const SZ={...CAM0};
 // Imkerblick: solange er an ist, fliegen die Bienen (ohne Animation bei reduzierter Bewegung)
@@ -201,7 +283,7 @@ ${p.sp?`<div class="sp">Spezialistin: ${esc(p.sp)}</div>`:''}
 <div class="tags">${p.nat?'<span class="tag">heimisch</span>':'<span class="tag">nicht heimisch</span>'}${p.lok?'<span class="tag">wächst in der Alexanderheide</span>':''}${p.w?'<span class="tag">Samenstände im Winter</span>':''}<span class="tag">Boden: ${[...p.tx].map(c=>TEX[c]).join(', ')}</span><span class="tag">pH ${[...p.ph].map(c=>PH[c]).join(', ')}</span><span class="tag">${p.wi?'verträgt Wind':'braucht Schutz vor Wind'}</span></div></article>`).join('');
   drawIcons();
 }
-function drawIcons(){document.querySelectorAll('#cards canvas').forEach(cv=>{const p=K[cv.dataset.k];const[x,w,h]=fit(cv);const m=Math.round((p.b0+p.b1)/2),s=w*.42,R=rng(hash(p.k));x.fillStyle=C(mix(p.leaf,'#ffffff',.55),false);x.fillRect(0,h*.86,w,h*.14);const H=Math.min(h*.75,(p.h/150)*h*.75+h*.18);for(let i=0;i<5;i++)sprite(x,w*(.28+i*.11)+(R()-.5)*w*.04,h*.88,H*(.8+R()*.25),s,p,m,false,R)})}
+function drawIcons(){document.querySelectorAll('#cards canvas').forEach(cv=>pflanzenBild(cv,K[cv.dataset.k]))}
 ['q','fG','fS','fB','fM'].forEach(id=>$('#'+id).addEventListener(id==='q'?'input':'change',renderCards));
 
 // ---------- Projekt ----------
@@ -226,7 +308,7 @@ function redraw(){
   else if(current==='pflanzen')drawIcons();
 }
 syncInputs();favOptions();$('#monBar').style.display='none'; // der Pflanzplan gilt das ganze Jahr
-abgeleitet();cur=generate(st,hash(st.p+'|'+st.seed+'|'+ortKey(st)+st.aus.join('')+st.arten+'|'+Math.round(st.komplex*100)+'|'+Math.round(st.routen*100)+'|'));
+abgeleitet();cur=generate(st,hash(st.p+'|'+st.seed+'|'+ortKey(st)+st.aus.join('')+st.arten+'|'+Math.round(st.komplex*100)+'|'+Math.round(st.routen*100)+'|'));basis={st:{arten:st.arten,komplex:st.komplex,routen:st.routen},m:messe(cur.cells)};
 renderCards();
 window.addEventListener('hashchange',show);
 let rzT=null,lastW=0;const ro=new ResizeObserver(e=>{const w=Math.round(e[0].contentRect.width);if(w===lastW)return;lastW=w;clearTimeout(rzT);rzT=setTimeout(redraw,80)});ro.observe(document.body);

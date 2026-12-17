@@ -12,7 +12,7 @@ h1,h2,h3{font-family:'Bebas Neue',Impact,'Arial Narrow',sans-serif;font-weight:4
 h2{font-size:clamp(34px,4.6vw,52px);letter-spacing:.02em}h3{font-size:26px;letter-spacing:.02em}
 p{margin:0 0 1em;max-width:68ch}a{color:var(--plum)}
 .band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
-.wrap{max-width:1240px;margin:0 auto}
+.wrap{max-width:2000px;margin:0 auto}
 .mut{color:var(--mut)}.small{font-size:14px}
 .view{display:none}.view.on{display:block}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 20px;border-radius:999px;border:2px solid var(--plum);background:var(--plum);color:var(--bg);font:600 16px Inter,Arial,sans-serif;cursor:pointer;text-decoration:none}
@@ -51,7 +51,7 @@ header nav a[aria-current=page]{background:var(--soft);color:var(--plum)}
 @media(max-width:900px){.hero{height:auto;min-height:0}#startMap{height:clamp(230px,35vh,460px)}.hero .kzoom{position:absolute;top:calc(clamp(230px,35vh,460px) - 52px);right:auto;left:8px;grid-auto-flow:column}.wahl{min-height:0;margin-bottom:12px}.lp-fuss{position:static;justify-content:flex-end;border-radius:0}.herotext{position:static;transform:none;width:auto;border-radius:0;padding:12px 16px 28px}.hero .claim{font-size:18px;margin-bottom:.6em}.herotext .btn{width:100%;max-width:420px}}
 
 /* ===== Garten planen ===== */
-.planer{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:clamp(18px,3vw,40px);align-items:start}
+.planer{display:grid;grid-template-columns:minmax(0,380px) minmax(0,1fr);gap:clamp(18px,3vw,40px);align-items:start}
 @media(max-width:900px){.planer{grid-template-columns:minmax(0,1fr)}}
 .ctl{display:grid;gap:22px}
 .ctl h3{margin:0 0 6px;font-size:24px}
@@ -72,7 +72,7 @@ select,input[type=text]{width:100%;min-height:44px;font:16px Inter,Arial,sans-se
 .month input{flex:1 1 140px;width:auto}.month output{min-width:5.5em;font-weight:600;color:var(--plum)}
 .canvasbox{position:relative;background:var(--soft);border-radius:14px;padding:clamp(8px,1.5vw,16px)}
 #plan{display:block;width:100%;max-width:640px;aspect-ratio:1;margin:0 auto;touch-action:none}
-#scene{display:none;width:100%;aspect-ratio:16/9}
+#scene{display:none;width:100%;aspect-ratio:16/9;max-height:78vh}
 #cellinfo{min-height:1.6em;text-align:center;margin:6px 0 0;font-size:15px}
 .palette{display:flex;flex-wrap:wrap;gap:6px}
 .chip{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 12px 0 8px;border:1px solid var(--line);border-radius:999px;background:var(--bg);color:var(--ink);font:500 14px Inter,Arial,sans-serif;cursor:pointer}
@@ -89,7 +89,10 @@ th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line);vertic
 th{font-size:14px;color:var(--mut);font-weight:500}
 td .dot{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:8px;vertical-align:-1px}
 .note{background:var(--soft);border-radius:10px;padding:10px 14px;font-size:15px}
-.plantform{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;gap:10px;align-items:end}
+.plantform{display:flex;justify-content:flex-end;flex-wrap:wrap;gap:10px}
+.namen{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:10px;align-items:end}
+.namen #gName{font:400 26px/1.1 'Bebas Neue',Impact,sans-serif;letter-spacing:.02em;color:var(--plum)}
+@media(max-width:640px){.namen{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:640px){.plantform{grid-template-columns:minmax(0,1fr)}}
 #msg{min-height:1.5em;font-weight:500;color:var(--plum)}
 
@@ -110,7 +113,7 @@ td .dot{display:inline-block;width:12px;height:12px;border-radius:50%;margin-rig
 #status{font-size:14px}
 
 /* ===== Pflanzen & Bestäuber ===== */
-.groups{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:28px}
+.groups{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;margin-bottom:28px}
 @media(max-width:900px){.groups{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:520px){.groups{grid-template-columns:minmax(0,1fr)}}
 .groups div{border-top:4px solid var(--g);padding-top:10px}
@@ -194,3 +197,42 @@ footer b{font:400 20px/1 'Bebas Neue',Impact,sans-serif;letter-spacing:.3em;colo
 #szBtns[hidden]{display:none}
 #scene{cursor:grab;touch-action:none}
 #szReset:disabled{opacity:.4;cursor:default}
+.linkbtn{background:none;border:0;padding:0;font:inherit;color:var(--plum);text-decoration:underline;cursor:pointer}
+#malen[hidden],#malHinweis[hidden]{display:none}
+/* Insektenarten im Planer */
+#insekten h4{margin:14px 0 4px;font-size:14px}
+.ins{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr) 6.5em;gap:10px;align-items:center;padding:6px 0;border-top:1px solid var(--line)}
+.ins.kopf{border:0;padding:0;font-size:11px;color:var(--mut)}
+.insn{font-size:14px;line-height:1.3}
+.insm{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:2px;text-align:center}
+.insm i{height:14px;border-radius:3px;background:var(--line)}
+.inst{font-size:12px;font-weight:600;text-align:center;padding:2px 6px;border-radius:999px}
+.inst.ok{background:#2f8a64;color:#fff}.inst.halb{background:light-dark(#f2e3b3,#5a4a1a)}.inst.nein{background:var(--line);color:var(--mut)}
+@media(max-width:640px){.ins{grid-template-columns:minmax(0,1fr) 5.8em}.ins .insm{grid-column:1/-1;grid-row:2}.ins.kopf .insm{grid-column:1/-1}}
+.su{display:inline-block;font-size:11px;font-weight:600;padding:0 7px;border-radius:999px;line-height:1.6;white-space:nowrap}
+.su.route{background:light-dark(#e8e2ff,#2e2750);color:var(--plum)}
+.su.terrain{background:light-dark(#dcefe5,#1e3a2e);color:light-dark(#1f6b4b,#9fdcc0)}
+.su.fehlt{text-decoration:line-through;opacity:.6}
+.st{display:inline-block;font-size:11px;font-weight:600;padding:0 7px;border-radius:999px;line-height:1.6;white-space:nowrap;border:1px solid var(--line)}
+.st.neu{border-color:var(--plum);color:var(--plum)}
+.kalleg{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:8px;font-size:12px;color:var(--mut)}
+.kalleg span{display:flex;align-items:center;gap:5px}
+.kalleg i{width:16px;height:12px;border-radius:3px;background:var(--line)}
+/* Farbpalette zum Selbstgestalten */
+#malen{position:relative}
+.swpal{display:flex;flex-wrap:wrap;gap:8px}
+.sw{width:44px;height:44px;border-radius:10px;border:1px solid rgba(0,0,0,.14);background:var(--c);cursor:pointer;padding:0;touch-action:manipulation;-webkit-touch-callout:none;user-select:none;transition:transform .12s}
+.sw[aria-pressed=true]{box-shadow:0 0 0 3px var(--bg),0 0 0 6px var(--plum);transform:scale(1.06)}
+.sw.plus{background:var(--bg);border:1.5px dashed var(--plum);color:var(--plum);font:500 24px/1 Inter,Arial,sans-serif}
+.sw.plus[aria-expanded=true]{background:var(--soft)}
+.swpop{position:absolute;z-index:20;width:240px;background:var(--bg);border:1px solid var(--line);border-radius:14px;box-shadow:0 10px 30px rgba(30,20,60,.18);padding:10px;display:grid;gap:3px}
+.swpop[hidden],.swadd[hidden]{display:none}
+.swpop canvas{width:100%;height:120px;border-radius:8px;background:var(--soft);margin-bottom:4px}
+.popweg{justify-self:end;margin-top:2px;background:none;border:0;padding:4px 2px;font:500 12px Inter,Arial,sans-serif;color:var(--mut);text-decoration:underline;cursor:pointer}
+.popweg:hover{color:var(--plum)}
+.swadd{margin-top:12px;border:1px solid var(--line);border-radius:14px;padding:12px;max-height:420px;overflow:auto}
+.addgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px}
+.addgrid button{display:grid;gap:4px;padding:6px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font:500 13px/1.25 Inter,Arial,sans-serif;text-align:left;cursor:pointer}
+.addgrid button:hover,.addgrid button:focus-visible{border-color:var(--plum)}
+.addgrid canvas{width:100%;height:80px;border-radius:6px;background:var(--soft)}
+.addgrid span{display:flex;gap:6px;align-items:flex-start}.addgrid span i{width:12px;height:12px;border-radius:3px;flex:none;margin-top:2px}

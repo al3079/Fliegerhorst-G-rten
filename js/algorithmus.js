@@ -20,16 +20,16 @@ function candidates(o,want,aus){want=Math.max(6,want||9);aus=aus||[];
 }
 function choose(cand,o,R){
   const fl=cand.list.filter(p=>p.t!=='gras'),sel=[],forms=new Set();
-  const cov=[0,1,2,3].map(()=>new Array(12).fill(0));
+  const cov=GR.map(()=>new Array(12).fill(0));
   const sat=v=>1-Math.exp(-v/2.2);
-  const add=p=>{sel.push(p);forms.add(p.t);for(let g=0;g<4;g++)for(let m=p.b0;m<=p.b1;m++)cov[g][m-1]+=p.p[g]};
+  const add=p=>{sel.push(p);forms.add(p.t);for(let g=0;g<GR.length;g++)for(let m=p.b0;m<=p.b1;m++)cov[g][m-1]+=p.p[g]};
   if(o.fav&&fl.includes(K[o.fav]))add(K[o.fav]);
   const want=Math.min(o.arten,fl.length);
   while(sel.length<want){
     let best=null,bv=-1e9;
     for(const p of fl){
       if(sel.includes(p))continue;
-      let g0=0;for(let g=0;g<4;g++)for(let m=p.b0;m<=p.b1;m++)g0+=MW[m-1]*(sat(cov[g][m-1]+p.p[g])-sat(cov[g][m-1]));
+      let g0=0;for(let g=0;g<GR.length;g++)for(let m=p.b0;m<=p.b1;m++)g0+=MW[m-1]*(sat(cov[g][m-1]+p.p[g])-sat(cov[g][m-1]));
       // Anlage: klar bevorzugt Generalisten (viele Bestäubergruppen), komplex Spezialistinnen und Blüten für wenige Gruppen
       const k=o.komplex===undefined?.5:o.komplex,breit=p.p.filter(v=>v>=2).length;g0+=(1-k)*.4*breit+(breit<=2?k*.9:0);
       if(p.sp)g0+=.2+2.5*k;if(!forms.has(p.t))g0+=.35;if(p.w&&!sel.some(q=>q.w))g0+=.3;
@@ -87,11 +87,23 @@ function bahnenUndInseln(cells){
     const l=Math.max(x1-x0,y1-y0)+1;if(q.length>=5&&l>=5&&q.length<=2*l+2)bahnen++;else if(q.length>=4)inseln++;}
   return{bahnen,inseln};
 }
+// Welche Insektenarten der Garten versorgt: Anteil der Flugmonate, in denen eine ihrer Futterpflanzen im Garten blüht
+function insektenCheck(cells){
+  const da=new Set(cells),bi=bahnenUndInseln(cells);
+  const liste=INSEKTEN.map(z=>{const fm=[];for(let m=z.f[0];m<=z.f[1];m++)fm.push(m);
+    const im=z.futter.filter(k=>da.has(k)),gut=fm.filter(m=>im.some(k=>blooms(K[k],m)));
+    const anteil=gut.length/fm.length,raupeOk=z.raupe?z.raupe.some(k=>da.has(k)):null;
+    const su=SUCHE[z.g],struktur=su==='route'?bi.bahnen>0:bi.inseln>0;
+    return{...z,su,struktur,fm,gut,im,anteil,raupeOk,ok:anteil>=.5&&raupeOk!==false}});
+  // neue Arten ansiedeln zählt etwas mehr als vorhandene unterstützen
+  const w=z=>z.st==='neu'?1.5:1,sum=liste.reduce((a,z)=>a+w(z),0);
+  return{liste,wert:liste.reduce((a,z)=>a+w(z)*Math.min(1,z.anteil/.75)*(z.raupeOk===false?.6:1)*(z.struktur?1:.8),0)/sum,bi};
+}
 function stats(cells,o){
   const cnt={};cells.forEach(k=>cnt[k]=(cnt[k]||0)+1);
   const sp=Object.keys(cnt).map(k=>K[k]).filter(Boolean);
-  const cov=[0,1,2,3].map(g=>MON.map((_,m)=>sp.reduce((a,p)=>a+(blooms(p,m+1)?p.p[g]*Math.min(1,cnt[p.k]/3):0),0)));
-  let tot=0,c=0;for(let g=0;g<4;g++)for(let m=2;m<10;m++){tot+=Math.min(1,cov[g][m]/3);c++}
+  const cov=GR.map((_,g)=>MON.map((_,m)=>sp.reduce((a,p)=>a+(blooms(p,m+1)?p.p[g]*Math.min(1,cnt[p.k]/3):0),0)));
+  let tot=0,c=0;for(let g=0;g<GR.length;g++)for(let m=2;m<10;m++){tot+=Math.min(1,cov[g][m]/3);c++}
   const fl=sp.filter(p=>p.t!=='gras'),spec=sp.filter(p=>p.sp),bi=bahnenUndInseln(cells);
   const ort=o?cells.filter(k=>K[k].s.includes(o.sun)&&!passt(K[k],o).length).length/cells.length:1;
   // Komplexität: wie kleinteilig verschiedene Arten nebeneinander stehen (Anteil Nachbarpaare mit verschiedenen Pflanzen)
@@ -99,10 +111,11 @@ function stats(cells,o){
   const eng=fl.filter(p=>p.sp||p.p.filter(v=>v>=2).length<=2).length;
   // Anlage: der Regler (o.komplex) zählt zu 60 %, die tatsächliche Mischung im Plan zu 40 %, so wirkt auch das Malen
   const mi=Math.max(0,Math.min(1,(ve/pa-.25)/.45)),an=o&&typeof o.komplex==='number'?.6*o.komplex+.4*mi:mi;
+  const ins=insektenCheck(cells);
   const teile=[['Nahrung von März bis Oktober',tot/c,25],['Viele Pflanzenarten',Math.max(0,Math.min(1,(fl.length-2)/9)),20],
-    ['Komplexe Anlage',an,25],['Bestäuber mit besonderen Ansprüchen',Math.min(1,spec.length/3*.7+eng/5*.3),10],
+    ['Komplexe Anlage',an,25],['Insektenarten versorgt',ins.wert,10],
     ['Verschiedene Blütenformen',Math.min(1,new Set(fl.map(p=>p.t)).size/6),10],['Flugrouten oder Terrains',Math.min(1,bi.bahnen+bi.inseln*.5),5],['Passt zum Standort',ort,5]];
-  return{cnt,sp,cov,spec,teile,bi,emp:Math.round(teile.reduce((a,t)=>a+t[1]*t[2],0))};
+  return{cnt,sp,cov,spec,teile,bi,ins,emp:Math.round(teile.reduce((a,t)=>a+t[1]*t[2],0))};
 }
 const dens=p=>p.t==='gras'?7:p.h<=30?9:p.h<=80?6:4;
 

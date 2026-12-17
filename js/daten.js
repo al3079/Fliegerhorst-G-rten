@@ -4,7 +4,7 @@
 
 const MON=['Jan','Feb','Mär','Apr','Mai','Jun','Jul','Aug','Sep','Okt','Nov','Dez'];
 const MONL=['Januar','Februar','März','April','Mai','Juni','Juli','August','September','Oktober','November','Dezember'];
-const GR=[{n:'Wildbienen',c:'#7a5cf0',d:'Mehr als die Hälfte der Arten steht auf der Roten Liste, fast die Hälfte nistet im Boden – offene Sandstellen sind deshalb wertvoll. Manche sammeln Pollen nur an einer Pflanzengattung.'},{n:'Hummeln',c:'#4E3D80',d:'Kräftig und pelzig, schon bei Kühle unterwegs. Mit langem Rüssel erreichen sie Nektar in Lippen- und Glockenblüten.'},{n:'Schmetterlinge',c:'#d0569b',d:'Sehr lange Rüssel für tiefe Röhren wie bei Nelken und Flockenblumen. Ihre Raupen brauchen eigene Futterpflanzen.'},{n:'Schwebfliegen',c:'#d99a0b',d:'Kurze Mundwerkzeuge: Sie lieben offene, flache Blüten wie Dolden und Körbchen. Ihre Larven fressen Blattläuse.'}];
+const GR=[{n:'Wildbienen',c:'#7a5cf0',d:'Mehr als die Hälfte der Arten steht auf der Roten Liste, fast die Hälfte nistet im Boden – offene Sandstellen sind deshalb wertvoll. Manche sammeln Pollen nur an einer Pflanzengattung.'},{n:'Hummeln',c:'#4E3D80',d:'Kräftig und pelzig, schon bei Kühle unterwegs. Mit langem Rüssel erreichen sie Nektar in Lippen- und Glockenblüten.'},{n:'Schmetterlinge',c:'#d0569b',d:'Sehr lange Rüssel für tiefe Röhren wie bei Nelken und Flockenblumen. Ihre Raupen brauchen eigene Futterpflanzen.'},{n:'Schwebfliegen',c:'#d99a0b',d:'Kurze Mundwerkzeuge: Sie lieben offene, flache Blüten wie Dolden und Körbchen. Ihre Larven fressen Blattläuse.'},{n:'Käfer',c:'#d8c07e',d:'Krabbeln über offene Dolden, Körbchen und Schalen und fressen Pollen. Sie suchen Blütenflächen eher zufällig ab, darum helfen ihnen große zusammenhängende Flächen (Terrains).'}];
 const SUN={S:'sonnig',H:'halbschattig',T:'schattig'},SOIL={s:'sandig & mager',l:'lehmig',f:'feucht'};
 // Standortmerkmale wie bei Pollinator Pathmaker (Boden, pH, Licht, Wind) und dazu die Feuchte
 const TEX={K:'Kalk',L:'Lehm',S:'Sand',T:'Ton'},PH={s:'sauer',n:'neutral',a:'alkalisch'},WIND={g:'geschützt',u:'ungeschützt'},FEU={t:'trocken bis frisch',f:'feucht'};
@@ -65,6 +65,37 @@ P.forEach((p,i)=>{p.f=PF[p.k]||p.c;p.nr=i+1});
 // Standortansprüche je Art: [Bodenarten (K Kalk, L Lehm, S Sand, T Ton), pH (s sauer, n neutral, a alkalisch), Wasser (t trocken bis frisch, f feucht), verträgt Wind (u) oder nur geschützt ('')]
 // Vereinfachte Einschätzung nach gärtnerischer Literatur; noch nicht mit den Ellenberg-Zeigerwerten abgeglichen.
 const ANSPRUCH={ne:['SLK','na','t','u'],wi:['SLK','na','t','u'],rg:['SL','sna','t','u'],pg:['LK','na','t',''],ws:['LK','na','t','u'],sg:['SLK','sna','t','u'],rf:['SLT','na','tf','u'],wf:['SLK','sna','tf','u'],hk:['SLK','sna','tf','u'],hn:['S','s','t','u'],kn:['SK','na','t','u'],hs:['S','s','t','u'],sf:['S','sn','t','u'],mp:['SK','sna','t','u'],lk:['SLK','na','t','u'],bh:['S','s','tf','u'],th:['S','sn','t','u'],sd:['S','s','t','u'],wm:['SLK','sna','t','u'],wg:['SLK','na','t','u'],mg:['SLK','sna','t','u'],fk:['SK','na','t','u'],do:['SLK','na','t','u'],bw:['SLT','sna','f','u'],wd:['SLT','na','f','u'],gw:['SLT','sn','f','u'],ms:['SLT','sna','f','u'],gu:['LT','sn','tf','u'],lu:['LK','na','t',''],tn:['LT','na','tf',''],hl:['LTK','na','tf','u'],sb:['LK','na','t','u'],mm:['SL','sn','t','u'],jk:['SLK','sna','t','u'],ba:['LK','a','t','u'],fh:['SL','s','t',''],ak:['LK','na','t',''],wz:['LT','na','tf',''],sh:['L','n','t','u'],rb:['L','n','tf','u'],sz:['S','s','t','u'],fo:['S','sn','t','u'],rs:['SLT','sna','tf','u']};
+// Käfer (fünfte Gruppe): offene Dolden, Körbchen und Schalen sind für sie gut erreichbar. Vereinfachte Einschätzung.
+const KAEFER={sg:3,rf:3,wm:3,do:2,wd:2,ms:3,lk:2,mg:3,fk:3,wf:1,wg:1,hl:1,ba:1,sh:2,rb:2,sf:2,mp:1,gw:2,mm:2,jk:2,wi:2,sd:1,ne:1,bw:1,hk:1};
+P.forEach(p=>{if(p.p.length<5)p.p.push(p.t==='gras'?0:(KAEFER[p.k]||0))});
+// Insektenarten, die der Garten unterstützen soll. da = in Nordwestdeutschland auf Sandböden verbreitet, am Fliegerhorst zu erwarten;
+// neu = Zielart, die sich mit passenden Pflanzen ansiedeln könnte. Flugzeit in Monaten, Futter = Blüten für die Erwachsenen, raupe = Futter der Larven.
+// Vereinfachte Einschätzung nach Literatur, keine Kartierung am Fliegerhorst.
+// Suchverhalten wie bei Pollinator Pathmaker: Flugrouten-Insekten (Wildbienen, Hummeln) merken sich Blütenstandorte und fliegen feste Routen (Traplines);
+// Terrain-Insekten (Falter, Schwebfliegen, Käfer) suchen Blütenflächen frei und eher zufällig ab. Feste Routen sind bei heimischen Faltern nicht belegt.
+const SUCHE=['route','route','terrain','terrain','terrain'],SUCHE_N={route:'Flugrouten',terrain:'Terrain'};
+// Alle Arten sind Fluginsekten (Pterygota). Ordnung je Gruppe: Wildbienen und Hummeln = Hautflügler, dann Schmetterlinge, Zweiflügler, Käfer.
+const ORDNUNG=[['Hautflügler','Hymenoptera'],['Schmetterlinge','Lepidoptera'],['Zweiflügler','Diptera'],['Käfer','Coleoptera']],ORD_VON_GR=[0,0,1,2,3];
+const INSEKTEN=[
+ {n:'Ackerhummel',l:'Bombus pascuorum',g:1,st:'da',f:[4,10],futter:['ws','tn','gu','hk','wz','do','th','ak','fh','wf','bw','lu']},
+ {n:'Dunkle Erdhummel',l:'Bombus terrestris',g:1,st:'da',f:[3,10],futter:['bh','wf','ne','bw','hk','th','mm','lu','gu']},
+ {n:'Gemeine Sandbiene',l:'Andrena flavipes',g:0,st:'da',f:[4,8],futter:['hl','sg','rf','mg','fk','wm','hk','sf','jk']},
+ {n:'Hauhechel-Bläuling',l:'Polyommatus icarus',g:2,st:'da',f:[5,9],futter:['th','hk','do','wf','sd','fk'],raupe:['hk']},
+ {n:'Kleiner Feuerfalter',l:'Lycaena phlaeas',g:2,st:'da',f:[4,10],futter:['th','sg','fk','hk','ba','bh','wg']},
+ {n:'Tagpfauenauge',l:'Aglais io',g:2,st:'da',f:[3,10],futter:['wd','do','bw','wf','sh','ba','hl']},
+ {n:'Hain-Schwebfliege',l:'Episyrphus balteatus',g:3,st:'da',f:[3,10],futter:['sg','wm','rf','mg','fk','sf','mp','jk','hl']},
+ {n:'Kleiner Heufalter',l:'Coenonympha pamphilus',g:2,st:'da',f:[5,9],futter:['th','hk','sd','fk','sg','hs'],raupe:['fo','rs']},
+ {n:'Mistbiene',l:'Eristalis tenax',g:3,st:'da',f:[3,10],futter:['sg','wm','rf','fk','mg','wd','do','hl']},
+ {n:'Goldglänzender Rosenkäfer',l:'Cetonia aurata',g:4,st:'da',f:[5,8],futter:['wm','sg','rf','mg','ms','do','mm']},
+ {n:'Roter Weichkäfer',l:'Rhagonycha fulva',g:4,st:'da',f:[6,8],futter:['wm','sg','rf','do','ms','wd']},
+ {n:'Heidekraut-Seidenbiene',l:'Colletes succinctus',g:0,st:'neu',f:[8,9],futter:['bh'],sp:1},
+ {n:'Glockenblumen-Scherenbiene',l:'Chelostoma rapunculi',g:0,st:'neu',f:[6,8],futter:['rg','pg'],sp:1},
+ {n:'Natternkopf-Mauerbiene',l:'Osmia adunca',g:0,st:'neu',f:[6,7],futter:['ne'],sp:1},
+ {n:'Knautien-Sandbiene',l:'Andrena hattorfiana',g:0,st:'neu',f:[6,8],futter:['wi'],sp:1},
+ {n:'Ockerbindiger Samtfalter',l:'Hipparchia semele',g:2,st:'neu',f:[7,9],futter:['bh','th','do'],raupe:['fo','sz']},
+ {n:'Sechsfleck-Widderchen',l:'Zygaena filipendulae',g:2,st:'neu',f:[6,8],futter:['wf','wi','th','do'],raupe:['hk']},
+ {n:'Gemeiner Bienenkäfer',l:'Trichodes apiarius',g:4,st:'neu',f:[5,7],futter:['wm','sg','do','ms','rf']}
+];
 P.forEach(p=>{const a=ANSPRUCH[p.k]||['SLKT','sna','tf','u'];p.tx=a[0];p.ph=a[1];p.fe=a[2];p.wi=a[3]});
 // Was an einem Standort nicht passt (leer = passt): Licht prüft candidates() getrennt
 function passt(p,o){const m=[];if(!p.tx.includes(o.tex))m.push('Boden');if(!p.ph.includes(o.ph))m.push('pH');if(!p.fe.includes(o.fe))m.push('Wasser');if(o.wind==='u'&&!p.wi)m.push('Wind');return m}
