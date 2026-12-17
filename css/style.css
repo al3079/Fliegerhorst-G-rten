@@ -236,3 +236,15 @@ footer b{font:400 20px/1 'Bebas Neue',Impact,sans-serif;letter-spacing:.3em;colo
 .addgrid button:hover,.addgrid button:focus-visible{border-color:var(--plum)}
 .addgrid canvas{width:100%;height:80px;border-radius:6px;background:var(--soft)}
 .addgrid span{display:flex;gap:6px;align-items:flex-start}.addgrid span i{width:12px;height:12px;border-radius:3px;flex:none;margin-top:2px}
+/* Pflanzplan als Kunstwerk: dunkler Rahmen mit hellem Passepartout */
+.rahmen{position:relative;max-width:660px;margin:0 auto;padding:clamp(12px,3.2%,30px);background:#fbf8f1;border:clamp(9px,1.5vw,16px) solid #2b2433;border-radius:3px;
+  box-shadow:inset 0 0 0 1px rgba(0,0,0,.06),inset 0 2px 8px rgba(0,0,0,.12),0 2px 0 1px #4a3f57,0 16px 34px rgba(30,20,60,.28)}
+.rahmen::before{content:'';position:absolute;inset:-1px;border:1px solid rgba(255,255,255,.12);pointer-events:none}
+.rahmen #plan{max-width:none;box-shadow:0 0 0 1px rgba(0,0,0,.08)}
+/* Pinsel beim Malen */
+.pinselz{position:absolute;width:40px;height:40px;pointer-events:none;opacity:0;transform-origin:2.5px 37.5px;transition:opacity .12s;filter:drop-shadow(0 3px 3px rgba(0,0,0,.25));z-index:3}
+.pinselz.an{opacity:1}
+.pinselz.malt{animation:streich .32s ease-in-out infinite alternate}
+@keyframes streich{from{transform:rotate(-9deg) translate(-2px,1px)}to{transform:rotate(7deg) translate(2px,-1px)}}
+#plan.malmodus{cursor:none}
+@media(prefers-reduced-motion:reduce){.pinselz.malt{animation:none}}

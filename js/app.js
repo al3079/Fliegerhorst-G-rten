@@ -141,11 +141,16 @@ function reglerAusPlan(){if(!basis)return;const m=messe(cur.cells),k=v=>Math.max
 function paint(i){if(i<0||!brush||cur.cells[i]===brush)return;cur.cells[i]=brush;reglerAusPlan();drawStage();renderStats()}
 $('#plan').addEventListener('pointerdown',ev=>{
   const i=cellAt(ev);if(i<0)return;
-  if(brush){hist.push(cur.cells.slice());if(hist.length>60)hist.shift();$('#undo').disabled=false;painting=true;$('#plan').setPointerCapture(ev.pointerId);paint(i)}
+  if(brush){hist.push(cur.cells.slice());if(hist.length>60)hist.shift();$('#undo').disabled=false;painting=true;$('#plan').setPointerCapture(ev.pointerId);paint(i);pinselZeiger(ev)}
   else{hlCell=i;const p=K[cur.cells[i]];$('#cellinfo').textContent=`Feld ${String.fromCharCode(97+i%N)}${Math.floor(i/N)+1}: ${p.nr} · ${p.n} (${p.l}) · blüht ${MON[p.b0-1]}–${MON[p.b1-1]} · ${p.h} cm`;drawStage()}
 });
-$('#plan').addEventListener('pointermove',ev=>{if(painting)paint(cellAt(ev))});
-const endPaint=()=>{if(painting){painting=false;renderStats();renderPalette()}};
+$('#plan').addEventListener('pointermove',ev=>{if(painting)paint(cellAt(ev));pinselZeiger(ev)});
+// Pinsel als Mauszeiger: folgt dem Zeiger, solange ein Pinsel gewählt ist, und streicht beim Malen hin und her
+function pinselZeiger(ev){const z=$('#pinselZ'),cv=$('#plan');if(!brush||(ev.pointerType!=='mouse'&&!painting)){z.classList.remove('an');cv.classList.remove('malmodus');return}
+  const r=$('#planRahmen').getBoundingClientRect();z.style.setProperty('--c',K[brush].f);z.style.left=(ev.clientX-r.left-2.5)+'px';z.style.top=(ev.clientY-r.top-37.5)+'px';z.classList.add('an');z.classList.toggle('malt',painting);cv.classList.add('malmodus')}
+$('#plan').addEventListener('pointerleave',()=>{if(!painting){$('#pinselZ').classList.remove('an');$('#plan').classList.remove('malmodus')}});
+$('#plan').addEventListener('pointerenter',pinselZeiger);
+const endPaint=ev=>{if(painting){painting=false;renderStats();renderPalette();$('#pinselZ').classList.remove('malt');if(ev&&ev.pointerType!=='mouse')$('#pinselZ').classList.remove('an')}};
 $('#plan').addEventListener('pointerup',endPaint);$('#plan').addEventListener('pointercancel',endPaint);
 {let tm=0,lang=false;const pal=$('#palette');
   pal.addEventListener('pointerdown',ev=>{const b=ev.target.closest('.sw:not(.plus)');if(!b)return;lang=false;clearTimeout(tm);tm=setTimeout(()=>{lang=true;popZeigen(b)},450)});
@@ -172,7 +177,7 @@ $('#anlage').addEventListener('input',e=>{st.komplex=e.target.value/100;regenBal
 $('#routen').addEventListener('input',e=>{st.routen=1-e.target.value/100;regenBald()});
 document.querySelectorAll('.hilfe').forEach(b=>b.addEventListener('click',()=>{const t=$('#'+b.getAttribute('aria-controls')),auf=t.hidden;t.hidden=!auf;b.setAttribute('aria-expanded',auf)}));
 $('#fav').addEventListener('change',e=>{st.fav=e.target.value;regen()});
-function setView(v){view=v;$('#tabPlan').setAttribute('aria-pressed',v==='plan');$('#tabScene').setAttribute('aria-pressed',v==='scene');$('#plan').style.display=v==='plan'?'block':'none';$('#scene').style.display=v==='scene'?'block':'none';$('#cellinfo').hidden=v!=='plan';$('#szBtns').hidden=v!=='scene';$('#szTipp').hidden=v!=='scene';$('#malen').hidden=v!=='plan';$('#malHinweis').hidden=v==='plan';$('#monBar').style.display=v==='scene'?'':'none';drawStage()}
+function setView(v){view=v;$('#planRahmen').style.display=v==='plan'?'':'none';$('#tabPlan').setAttribute('aria-pressed',v==='plan');$('#tabScene').setAttribute('aria-pressed',v==='scene');$('#plan').style.display=v==='plan'?'block':'none';$('#scene').style.display=v==='scene'?'block':'none';$('#cellinfo').hidden=v!=='plan';$('#szBtns').hidden=v!=='scene';$('#szTipp').hidden=v!=='scene';$('#malen').hidden=v!=='plan';$('#malHinweis').hidden=v==='plan';$('#monBar').style.display=v==='scene'?'':'none';drawStage()}
 $('#tabPlan').addEventListener('click',()=>setView('plan'));$('#zumPlan').addEventListener('click',()=>{setView('plan');$('.stage').scrollIntoView({behavior:'smooth'})});
 // Gartenansicht wie bei Pollinator Pathmaker: Ziehen dreht und kippt, Mausrad, zwei Finger oder + und − fahren hinein
 const SZ={...CAM0};
@@ -214,7 +219,7 @@ $('#plantForm').addEventListener('submit',async ev=>{
 
 // ---------- Gesamtbild ----------
 let gSel=null,playT=null;
-const gVoll=()=>!$('#gNur').checked;
+const gVoll=()=>true; // das Szenario ist im Gesamtbild immer zu sehen
 const kBig=karte($('#bigMap'),{rad:false,m:()=>+$('#gMon').value,bee:()=>$('#gBee').checked,bild:gVoll,sel:()=>gSel,wahl:id=>{gSel=id;renderGes()}});
 let bluehRaster=null; // wie oft jede Vorlage im Gesamtbild vorkommt
 function bluehAnteil(m){
@@ -246,7 +251,7 @@ function renderInfo(){
   const b=$('#planHere');if(b)b.addEventListener('click',()=>{pickParcel(gSel);location.hash='planen'});
 }
 $('#gMon').addEventListener('input',e=>{$('#gMonOut').textContent=MONL[e.target.value-1];renderGes()});
-$('#gBee').addEventListener('change',renderGes);$('#gNur').addEventListener('change',renderGes);
+$('#gBee').addEventListener('change',renderGes);
 $('#play').addEventListener('click',()=>{
   const b=$('#play');if(playT){clearInterval(playT);playT=null;b.setAttribute('aria-pressed','false');b.textContent='Jahr abspielen';return}
   b.setAttribute('aria-pressed','true');b.textContent='Anhalten';

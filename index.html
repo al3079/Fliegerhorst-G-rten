@@ -112,7 +112,8 @@
       </div>
       <div class="bar month" id="monBar"><label for="mon" class="small mut">Monat</label><input type="range" id="mon" min="1" max="12" value="6"><output id="monOut" for="mon">Juni</output></div>
       <div class="canvasbox">
-        <canvas id="plan" role="img" aria-label="Pflanzplan der Parzelle, 8 mal 8 Felder"></canvas>
+        <div class="rahmen" id="planRahmen"><canvas id="plan" role="img" aria-label="Pflanzplan der Parzelle, 8 mal 8 Felder"></canvas>
+          <svg class="pinselz" id="pinselZ" viewBox="0 0 64 64" aria-hidden="true"><path d="M26 38 L46 18" stroke="#a8743f" stroke-width="9" stroke-linecap="round"/><path d="M30 34 L44 20" stroke="#c99560" stroke-width="3" stroke-linecap="round" opacity=".7"/><path d="M17 47 L27 37" stroke="#c4c0cf" stroke-width="12"/><path d="M13 44 C9 49 6 54 4 60 C10 58 15 55 20 51 Z" fill="var(--c,#4E3D80)" stroke="rgba(0,0,0,.3)" stroke-width="1"/></svg></div>
         <canvas id="scene" role="img" aria-label="Gartenansicht in 3D. Ziehen oder Pfeiltasten drehen, Mausrad, zwei Finger oder Plus und Minus zoomen"></canvas>
         <div class="kzoom" id="szBtns"><button type="button" id="szIn" aria-label="Hineinzoomen">+</button><button type="button" id="szOut" aria-label="Herauszoomen">−</button><button type="button" id="szReset" aria-label="Ganze Ansicht">⤢</button></div>
         <p id="szTipp" class="small mut" style="margin:8px 0 0;text-align:center">Ziehen zum Drehen und Kippen · Mausrad oder zwei Finger zum Hineinzoomen</p>
@@ -157,7 +158,6 @@
     <div class="bar month"><label for="gMon" class="small mut">Monat</label><input type="range" id="gMon" min="1" max="12" value="6"><output id="gMonOut" for="gMon">Juni</output></div>
     <button class="btn alt" type="button" id="play" aria-pressed="false">Jahr abspielen</button>
     <label class="tog"><input type="checkbox" id="gBee"> Bienenblick</label>
-    <label class="tog"><input type="checkbox" id="gNur"> Ohne Szenario</label>
   </div>
   <div class="ges">
     <div>
