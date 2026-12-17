@@ -22,10 +22,10 @@ const RAW=[
 ['hk','Gewöhnlicher Hornklee','Lotus corniculatus',6,8,20,'#f4be1e','#e0702a','SH','sl','schmetterling',[3,2,2,0],'',1,0,0,0,'Raupenfutter für Bläulinge; nur kräftige Bienen öffnen die Blüte.'],
 ['hn','Heide-Nelke','Dianthus deltoides',6,9,20,'#e0386f','','S','s','nelke',[0,0,3,1],'',1,1,0,0,'Wächst wild in der Alexanderheide auf dem Fliegerhorst.'],
 ['kn','Kartäuser-Nelke','Dianthus carthusianorum',6,9,40,'#c41e6a','','S','s','nelke',[0,0,3,0],'',1,1,0,0,'Lange Kelchröhre: Nur Falter erreichen den Nektar.'],
-['hs','Hasen-Klee','Trifolium arvense',6,9,20,'#e6c4cf','','S','s','koepfchen',[2,2,1,0],'',1,1,0,0,'Flauschige Köpfchen auf Sandmagerrasen, typisch für die Alexanderheide.'],
-['sf','Silber-Fingerkraut','Potentilla argentea',6,10,25,'#f2e070','','S','s','schale',[2,0,0,2],'',1,1,0,1,'Silbrige Blätter schützen vor Hitze und Trockenheit.'],
+['hs','Hasen-Klee','Trifolium arvense',6,9,20,'#e6c4cf','','S','s','koepfchen',[2,2,1,0],'',1,1,0,0,'Flauschige Köpfchen auf Sandmagerrasen, typisch für die Alexanderheide. Einjährig und meist selbstbestäubt, für Bestäuber eher wenig; steht in der Palette, weil er auf dem Fliegerhorst wächst.'],
+['sf','Silber-Fingerkraut','Potentilla argentea',6,10,25,'#f2e070','','S','s','schale',[2,0,0,2],'',1,1,0,1,'Silbrige Blätter schützen vor Hitze und Trockenheit. Bestäubt sich meist selbst, bietet aber Wildbienen und Schwebfliegen Pollen; wächst auf dem Fliegerhorst.'],
 ['mp','Scharfer Mauerpfeffer','Sedum acre',6,8,8,'#f6d21e','','S','s','schale',[2,1,1,2],'',1,1,0,0,'Wächst sogar auf Resten alter Betonflächen.'],
-['lk','Echtes Labkraut','Galium verum',6,9,50,'#f0d64a','','S','s','dolde',[1,0,2,2],'',1,1,0,0,'Duftet nach Honig; Raupen des Taubenschwänzchens fressen daran.'],
+['lk','Echtes Labkraut','Galium verum',6,9,50,'#f0d64a','','S','s','dolde',[1,0,2,2],'',1,0,0,0,'Duftet nach Honig; Raupen des Taubenschwänzchens fressen daran.'],
 ['bh','Besenheide','Calluna vulgaris',8,10,40,'#c98ad2','','S','s','heide',[3,2,2,1],'Heidekraut-Seidenbiene (Colletes succinctus)',1,0,1,0,'Die späte Heideblüte erinnert an den alten Namen Alexanderheide.'],
 ['th','Sand-Thymian','Thymus serpyllum',7,9,8,'#b46fc8','','SH','s','lippe',[2,2,3,1],'',1,0,0,0,'Duftende Polster für sonnige, sandige Ränder.'],
 ['sd','Berg-Sandglöckchen','Jasione montana',6,8,30,'#7e98e8','','SH','s','koepfchen',[3,1,2,1],'',1,0,0,0,'Typisch für Sandböden im Nordwesten.'],
@@ -60,7 +60,7 @@ const RAW=[
 // Typisch für Sandmagerrasen wie in der Alexanderheide, wichtig für Bestäuber. Werte nach FloraWeb (Rothmaler, Ellenberg)
 ['fe','Gewöhnliches Ferkelkraut','Hypochaeris radicata',6,9,40,'#f5d020','','S','s','korb',[3,1,2,2],'',1,0,0,0,'Gelbe Körbchen auf Sandrasen: von Juni bis September eine sichere Pollenquelle für Wildbienen.'],
 ['hb','Kleines Habichtskraut','Hieracium pilosella',5,10,15,'#f6e27a','#d84a2a','SH','s','korb',[3,1,1,2],'',1,0,0,0,'Flache Rosetten mit Ausläufern auf magerem Sand; blüht von Mai bis Oktober.'],
-['gn','Gewöhnliche Grasnelke','Armeria maritima',5,11,30,'#f0a6c8','','S','s','koepfchen',[2,2,3,1],'',1,0,0,0,'Rosa Köpfchen auf trockenem Sand bis in den November. Auf der Vorwarnliste der Roten Liste.'],
+['gn','Sand-Grasnelke','Armeria maritima subsp. elongata',5,11,30,'#f0a6c8','','S','s','koepfchen',[2,2,3,1],'',1,0,0,0,'Rosa Köpfchen auf trockenem Sand bis in den November. Auf der Vorwarnliste der Roten Liste.'],
 ['ss','Sand-Strohblume','Helichrysum arenarium',7,8,20,'#f2b81e','','S','s','koepfchen',[2,0,2,2],'',1,0,1,0,'Gefährdet (Rote Liste 3). Die goldgelben Strohblumen bleiben bis in den Winter stehen.'],
 // Nicht heimisch, aber nicht invasiv (wie bei Pollinator Pathmaker als Ausnahme): laut FloraWeb eingebürgert bzw. sich ansiedelnd
 ['ys','Echter Ysop','Hyssopus officinalis',7,10,40,'#4a5fd0','','S','s','lippe',[3,3,2,0],'',0,0,1,0,'Aus Südeuropa, bei uns eingebürgert, nicht invasiv. Blüht bis Oktober, wenn sonst wenig blüht.'],
@@ -81,24 +81,50 @@ const RAW=[
 ['wh','Wald-Habichtskraut','Hieracium murorum',5,8,40,'#f4cf3a','','HT','s','korb',[2,1,1,2],'',1,0,1,0,'Gelbe Körbchen auch im Schatten lichter Wälder.'],
 ['ps','Pillen-Segge','Carex pilulifera',5,6,20,'#8e9a6a','','SHT','s','gras',[0,0,0,0],'',1,0,1,0,'Kleine Horstsegge auf saurem Sand, auch im Schatten.'],
 ['ds','Draht-Schmiele','Avenella flexuosa',6,8,40,'#b59a8a','','SH','s','gras',[0,0,0,0],'',1,0,1,0,'Feines Gras der Kiefernwälder und Heiden; Raupenfutter für Augenfalter.'],
-['hh','Haar-Hainsimse','Luzula pilosa',4,5,20,'#7d8f62','','HT','s','gras',[0,0,0,0],'',1,0,1,0,'Bewimperte Hainsimse schattiger Wälder.']
+['hh','Haar-Hainsimse','Luzula pilosa',4,5,20,'#7d8f62','','HT','s','gras',[0,0,0,0],'',1,0,1,0,'Bewimperte Hainsimse schattiger Wälder.'],
+// Weitere Arten aus der Alexanderheide auf dem Fliegerhorst: laut NSG-Verordnung (§ 3, prägende Pflanzenarten) bzw. Stadt Oldenburg (Teufelsabbiss).
+// Werte nach FloraWeb (Blühmonate, Wuchshöhe nach Rothmaler, Zeigerwerte nach Ellenberg; Raue Nelke ohne Zeigerwerte, daher vereinfacht)
+['da','Raue Nelke','Dianthus armeria',6,8,45,'#d81b60','#ffffff','SH','s','nelke',[0,0,2,0],'',1,1,0,0,'Zweijährig, bestäubt sich meist selbst; Tagfalter besuchen die kleinen gepunkteten Blüten. Prägende Art der Alexanderheide.'],
+['lh','Rauer Löwenzahn','Leontodon hispidus',6,10,35,'#f2c12e','','S','sl','korb',[3,1,1,2],'Gewöhnliche Zottelbiene (Panurgus calcaratus)',1,1,0,0,'Gelbe Körbchen bis in den Oktober, Pollen für Wildbienen, die nur Korbblütler mit Zungenblüten sammeln.'],
+['ca','Acker-Hornkraut','Cerastium arvense',4,7,20,'#fbfbf2','#e8e2a0','S','s','schale',[2,0,1,3],'',1,1,0,0,'Weiße Polster im Frühjahr, wichtig für Schwebfliegen und kleine Wildbienen.'],
+['op','Mäusewicke','Ornithopus perpusillus',5,6,15,'#ffd6e0','#f2f2f2','S','s','schmetterling',[1,0,0,0],'',1,1,0,0,'Winziger einjähriger Schmetterlingsblütler auf offenem Sand; wird jedes Jahr nachgesät oder sät sich selbst aus.'],
+['ta','Teufelsabbiss','Succisa pratensis',7,9,50,'#5847c9','','SH','sl','koepfchen',[3,3,3,2],'Skabiosen-Sandbiene (Andrena marginata)',1,1,1,0,'Blauviolette Köpfchen im Spätsommer, Magnet für Falter und Hummeln. Laut Stadt Oldenburg auffällige Art der Alexanderheide.'],
+// Neuplanung Dezember 2026 (siehe Palette-Neuplanung.md): heimische, mehrjährige Arten für Heide, feuchte und schattige Parzellen auf Sand.
+// Werte nach FloraWeb (Blühmonate und Wuchshöhe nach Rothmaler, Zeigerwerte nach Ellenberg), Bestäuberwerte vereinfacht.
+['gt','Färber-Ginster','Genista tinctoria',5,8,40,'#f2c200','','S','s','schmetterling',[3,3,1,0],'',1,0,1,0,'Zwergstrauch der Heiden und Magerrasen; Hummeln und Bienen öffnen die Schmetterlingsblüten. Früher zum Gelbfärben genutzt.'],
+['gp','Behaarter Ginster','Genista pilosa',5,6,25,'#f4c430','','SH','s','schmetterling',[2,2,0,0],'',1,0,1,0,'Niedriger Zwergstrauch saurer Sandheiden, blüht im Frühsommer.'],
+['ga','Englischer Ginster','Genista anglica',4,6,50,'#f7d000','','S','s','schmetterling',[2,2,0,0],'',1,0,1,0,'Dorniger Zwergstrauch der atlantischen Heiden, blüht schon im April.'],
+['bz','Blutwurz','Potentilla erecta',5,8,25,'#f6d10f','','SH','sf','schale',[2,0,1,2],'Tormentill-Sandbiene (Andrena tarsata)',1,0,0,0,'Vier gelbe Blütenblätter statt fünf; der rote Wurzelstock gab den Namen. Einzige Pollenquelle der Tormentill-Sandbiene.'],
+['gh','Glockenheide','Erica tetralix',6,9,30,'#f1a7c3','','S','f','heide',[2,3,1,0],'',1,0,1,0,'Zwergstrauch der Feuchtheiden mit rosa Glöckchen, für feuchte Parzellen.'],
+['sa','Sumpf-Schafgarbe','Achillea ptarmica',7,9,60,'#ffffff','#e8e4c8','S','f','dolde',[2,0,1,3],'',1,0,0,0,'Weiße Blütenköpfchen für feuchte Parzellen, blüht bis in den September.'],
+['sk','Sumpf-Hornklee','Lotus pedunculatus',6,7,40,'#f4c20d','#e07a1f','SH','f','schmetterling',[2,3,1,0],'',1,0,0,0,'Wie der Hornklee, aber für feuchte Böden; Hummeln öffnen die Blüten.'],
+['hz','Harzer Labkraut','Galium saxatile',6,8,15,'#ffffff','','SH','s','dolde',[1,0,0,2],'',1,0,0,0,'Zartes, niedriges Labkraut saurer Magerrasen, Heiden und lichter Kiefernwälder.'],
+['sc','Schattenblümchen','Maianthemum bifolium',5,6,15,'#fbfbf2','','HT','s','aehre',[1,0,0,1],'',1,0,0,0,'Kleine Pflanze der Kiefernwälder auf Sand mit duftenden weißen Blütentrauben.'],
+['si','Siebenstern','Trientalis europaea',5,7,15,'#ffffff','','HT','sf','schale',[1,0,0,1],'',1,0,0,0,'Sternförmige weiße Blüten, meist mit sieben Blütenblättern; für schattige und feuchte Parzellen.'],
+['ft','Große Fetthenne','Hylotelephium telephium',7,9,50,'#c76b98','','S','s','dolde',[3,2,3,2],'',1,0,1,0,'Dickblättrige Staude, blüht spät im Sommer und bleibt im Winter stehen.']
 ];
 const LEAVES=['#5d8c44','#6c9b4e','#557f3e','#77a458','#4f7a47','#6a9256'];
 const P=RAW.map(a=>({k:a[0],n:a[1],l:a[2],b0:a[3],b1:a[4],h:a[5],c:a[6],c2:a[7],s:a[8],bo:a[9],t:a[10],p:a[11],sp:a[12],nat:a[13],lok:a[14],w:a[15],uv:a[16],x:a[17]}));
 const K=Object.fromEntries(P.map(p=>[p.k,p]));
+// Ausgeblendet nach der Neuplanung (Dezember 2026): passen auf keine Parzelle des Fliegerhorsts (brauchen Lehm, Kalk oder nährstoffreichen Boden),
+// wuchern oder sind nicht heimisch. Sie bleiben in RAW, damit gespeicherte Gärten und Teilen-Links weiter funktionieren,
+// werden aber nicht mehr vorgeschlagen, gemalt oder im Lexikon gezeigt. PA = aktive Palette.
+const AUSGEBLENDET=['pg','ws','gu','lu','tn','sb','ba','ak','wz','hl','sh','rb','rf','ys','la'];
+P.forEach(p=>{p.aus=AUSGEBLENDET.includes(p.k)});const PA=P.filter(p=>!p.aus);
 // Früchte, die bis in den Winter an der Pflanze bleiben: Nahrung und Lebensraum in der kalten Jahreszeit
 const FRUCHT={br:'schwarze Hagebutten',pb:'rote Beeren'};P.forEach(p=>{p.fr=FRUCHT[p.k]||''});
-// Typisch für Sandmagerrasen und Sandheiden (laut FloraWeb-Standortangabe), wie in der Alexanderheide. lok = laut NLWKN prägende Art der Alexanderheide.
-const SANDTYP=['fe','hb','gn','ss','sd','th','sz','fo','bh','se','hf','dz','rt'];P.forEach(p=>{p.sand=SANDTYP.includes(p.k)});
+// Typisch für Sandmagerrasen und Sandheiden (laut FloraWeb-Standortangabe), wie in der Alexanderheide. lok = belegt in der Alexanderheide (NSG-Verordnung § 3, Stadt Oldenburg).
+const SANDTYP=['gt','gp','ga','hz','fe','hb','gn','ss','sd','th','sz','fo','bh','se','hf','dz','rt'];P.forEach(p=>{p.sand=SANDTYP.includes(p.k)});
 // Planfarbe f: genau eine, klar unterscheidbare Farbe je Art für Pflanzpläne und Karten (angelehnt an die Blütenfarbe,
 // kräftiger als in echt). Nummer nr: Position in der Palette. Neue Arten brauchen hier auch einen Eintrag.
-const PF={ne:'#4b35ff',wi:'#a98bff',rg:'#7a86ff',pg:'#a9c2ff',ws:'#5a22c4',sg:'#f3e6bd',rf:'#ffcb00',wf:'#b81fd1',hk:'#ff9d00',hn:'#ff2f6d',kn:'#d6007f',hs:'#ffc2d9',sf:'#f6f58a',mp:'#e2ff00',lk:'#ffe94a',bh:'#dd8ce8',th:'#c45cff',sd:'#5c9dff',wm:'#dfe8c6',wg:'#38b6ff',mg:'#fbf4dc',fk:'#ffb300',do:'#e77ad0',bw:'#ff1fb4',wd:'#eaa6d6',gw:'#ffd91f',ms:'#ead9a0',gu:'#2b2fd6',lu:'#8d4bea',tn:'#cf4f9f',hl:'#ffdf00',sb:'#fff05c',mm:'#ff9ccc',jk:'#f5b800',ba:'#8f6bff',fh:'#ef6bff',ak:'#4a2d9c',wz:'#9c1f6b',sh:'#ff5f93',rb:'#ff7a1a',sz:'#b9f5c0',fo:'#97f584',rs:'#b4ea3c',br:'#ffc98a',pb:'#a3123a',fe:'#b8a000',hb:'#fff2b0',gn:'#ff8fc8',ss:'#e09a00',ys:'#2f4fd6',la:'#8f7bff',se:'#8f9a5a',rt:'#b5806a',ru:'#c9bd7a',hf:'#a3bfa0',dz:'#bdb58e',gm:'#d8cf6a',hd:'#3f4fa0',hv:'#6a4fd0',aw:'#eef0ff',gr:'#f0c000',ee:'#7f95ea',wh:'#e0a800',ps:'#7a8a50',ds:'#a08070',hh:'#5f7a48'};
+const PF={ne:'#4b35ff',wi:'#a98bff',rg:'#7a86ff',pg:'#a9c2ff',ws:'#5a22c4',sg:'#f3e6bd',rf:'#ffcb00',wf:'#b81fd1',hk:'#ff9d00',hn:'#ff2f6d',kn:'#d6007f',hs:'#ffc2d9',sf:'#f6f58a',mp:'#e2ff00',lk:'#ffe94a',bh:'#dd8ce8',th:'#c45cff',sd:'#5c9dff',wm:'#dfe8c6',wg:'#38b6ff',mg:'#fbf4dc',fk:'#ffb300',do:'#e77ad0',bw:'#ff1fb4',wd:'#eaa6d6',gw:'#ffd91f',ms:'#ead9a0',gu:'#2b2fd6',lu:'#8d4bea',tn:'#cf4f9f',hl:'#ffdf00',sb:'#fff05c',mm:'#ff9ccc',jk:'#f5b800',ba:'#8f6bff',fh:'#ef6bff',ak:'#4a2d9c',wz:'#9c1f6b',sh:'#ff5f93',rb:'#ff7a1a',sz:'#b9f5c0',fo:'#97f584',rs:'#b4ea3c',br:'#ffc98a',pb:'#a3123a',fe:'#b8a000',hb:'#fff2b0',gn:'#ff8fc8',ss:'#e09a00',ys:'#2f4fd6',la:'#8f7bff',se:'#8f9a5a',rt:'#b5806a',ru:'#c9bd7a',hf:'#a3bfa0',dz:'#bdb58e',gm:'#d8cf6a',hd:'#3f4fa0',hv:'#6a4fd0',aw:'#eef0ff',gr:'#f0c000',ee:'#7f95ea',wh:'#e0a800',ps:'#7a8a50',ds:'#a08070',hh:'#5f7a48',da:'#ff8fb3',lh:'#c9b200',ca:'#f8f8e8',op:'#ffd6e0',ta:'#3d2fa8'};
+Object.assign(PF,{gt:'#d9a400',gp:'#a6c400',ga:'#ffef99',bz:'#ff6a3d',gh:'#e0559a',sa:'#e6f2ff',sk:'#ff8c42',hz:'#d0f0e0',sc:'#cfe8a9',si:'#f2f7ff',ft:'#b03a7a'});
 P.forEach((p,i)=>{p.f=PF[p.k]||p.c;p.nr=i+1});
 // Standortansprüche je Art: [Bodenarten (K Kalk, L Lehm, S Sand, T Ton), pH (s sauer, n neutral, a alkalisch), Wasser (t trocken bis frisch, f feucht), verträgt Wind (u) oder nur geschützt ('')]
 // Standortansprüche: pH und Wasser aus den Ellenberg-Zeigerwerten (Reaktions- und Feuchtezahl) laut FloraWeb, Bodenart und Wind vereinfachte Einschätzung
-const ANSPRUCH={ne:['SLK','na','t','u'],wi:['SLK','sna','t','u'],rg:['SL','sna','tf','u'],pg:['LK','na','t',''],ws:['LK','na','t','u'],sg:['SLK','sna','t','u'],rf:['SLT','na','t','u'],wf:['SLK','sna','tf','u'],hk:['SLK','na','t','u'],hn:['S','sn','t','u'],kn:['SK','na','t','u'],hs:['S','s','t','u'],sf:['S','sn','t','u'],mp:['SK','sna','t','u'],lk:['SLK','na','t','u'],bh:['S','s','tf','u'],th:['S','sn','t','u'],sd:['S','sn','t','u'],wm:['SLK','sna','t','u'],wg:['SLK','na','t','u'],mg:['SLK','sna','t','u'],fk:['SK','sn','t','u'],do:['SLK','na','t','u'],bw:['SLT','sn','f','u'],wd:['SLT','na','f','u'],gw:['SLT','sna','f','u'],ms:['SLT','sna','f','u'],gu:['LT','sn','tf','u'],lu:['LK','na','t',''],tn:['LT','na','tf',''],hl:['LTK','na','tf','u'],sb:['LK','na','t','u'],mm:['SL','na','t','u'],jk:['SLK','sn','t','u'],ba:['LK','a','t','u'],fh:['SL','sn','t',''],ak:['LK','na','t',''],wz:['LT','na','f',''],sh:['L','n','t','u'],rb:['L','n','tf','u'],sz:['S','sn','t','u'],fo:['S','sn','tf','u'],rs:['SLT','sna','f','u'],br:['SLK','na','t','u'],pb:['S','s','t','u'],fe:['SL','sn','t','u'],hb:['SK','sna','t','u'],gn:['S','sn','t','u'],ss:['S','sn','t','u'],ys:['SK','na','t','u'],la:['SK','na','t','u'],se:['S','s','t','u'],rt:['SL','sn','tf','u'],ru:['SL','sn','tf','u'],hf:['S','sn','t','u'],dz:['S','sn','tf','u'],gm:['SL','s','t','u'],hd:['SL','s','t','u'],hv:['SL','sn','t','u'],aw:['SL','sna','tf',''],gr:['SL','sn','t','u'],ee:['SL','sn','t','u'],wh:['SL','sn','t','u'],ps:['S','sn','tf','u'],ds:['SL','s','t','u'],hh:['SL','sn','t','']};
+const ANSPRUCH={ne:['SLK','na','t','u'],wi:['SLK','sna','t','u'],rg:['SL','sna','tf','u'],pg:['LK','na','t',''],ws:['LK','na','t','u'],sg:['SLK','sna','t','u'],rf:['SLT','na','t','u'],wf:['SLK','sna','tf','u'],hk:['SLK','na','t','u'],hn:['S','sn','t','u'],kn:['SK','na','t','u'],hs:['S','s','t','u'],sf:['S','sn','t','u'],mp:['SK','sna','t','u'],lk:['SLK','na','t','u'],bh:['S','s','tf','u'],th:['S','sn','t','u'],sd:['S','sn','t','u'],wm:['SLK','sna','t','u'],wg:['SLK','na','t','u'],mg:['SLK','sna','t','u'],fk:['SK','sn','t','u'],do:['SLK','na','t','u'],bw:['SLT','sn','f','u'],wd:['SLT','na','f','u'],gw:['SLT','sna','f','u'],ms:['SLT','sna','f','u'],gu:['LT','sn','tf','u'],lu:['LK','na','t',''],tn:['LT','na','tf',''],hl:['LTK','na','tf','u'],sb:['LK','na','t','u'],mm:['SL','na','t','u'],jk:['SLK','sn','t','u'],ba:['LK','a','t','u'],fh:['SL','sn','t',''],ak:['LK','na','t',''],wz:['LT','na','f',''],sh:['L','n','t','u'],rb:['L','n','tf','u'],sz:['S','sn','t','u'],fo:['S','sn','tf','u'],rs:['SLT','sna','f','u'],br:['SLK','na','t','u'],pb:['S','s','t','u'],fe:['SL','sn','t','u'],hb:['SK','sna','t','u'],gn:['S','sn','t','u'],ss:['S','sn','t','u'],ys:['SK','na','t','u'],la:['SK','na','t','u'],se:['S','s','t','u'],rt:['SL','sn','tf','u'],ru:['SL','sn','tf','u'],hf:['S','sn','t','u'],dz:['S','sn','tf','u'],gm:['SL','s','t','u'],hd:['SL','s','t','u'],hv:['SL','sn','t','u'],aw:['SL','sna','tf',''],gr:['SL','sn','t','u'],ee:['SL','sn','t','u'],wh:['SL','sn','t','u'],ps:['S','sn','tf','u'],ds:['SL','s','t','u'],hh:['SL','sn','t',''],da:['S','sna','t','u'],lh:['SL','na','t','u'],ca:['SL','sn','t','u'],op:['S','s','t','u'],ta:['SL','sna','f','u'],gt:['SL','sn','tf','u'],gp:['S','s','tf','u'],ga:['S','s','t','u'],bz:['SL','sna','tf','u'],gh:['S','s','f','u'],sa:['SL','sn','f','u'],sk:['SL','sn','f','u'],hz:['S','s','t','u'],sc:['S','sn','t','u'],si:['S','sn','tf','u'],ft:['S','sn','t','u']};
 // Käfer (fünfte Gruppe): offene Dolden, Körbchen und Schalen sind für sie gut erreichbar. Vereinfachte Einschätzung.
-const KAEFER={gr:2,wh:1,aw:1,fe:2,hb:1,ss:1,br:3,sg:3,rf:3,wm:3,do:2,wd:2,ms:3,lk:2,mg:3,fk:3,wf:1,wg:1,hl:1,ba:1,sh:2,rb:2,sf:2,mp:1,gw:2,mm:2,jk:2,wi:2,sd:1,ne:1,bw:1,hk:1};
+const KAEFER={gr:2,wh:1,aw:1,fe:2,hb:1,ss:1,br:3,sg:3,rf:3,wm:3,do:2,wd:2,ms:3,lk:2,mg:3,fk:3,wf:1,wg:1,hl:1,ba:1,sh:2,rb:2,sf:2,mp:1,gw:2,mm:2,jk:2,wi:2,sd:1,ne:1,bw:1,hk:1,lh:1,ca:1,ta:1,sa:2,hz:1,ft:1,bz:1};
 P.forEach(p=>{if(p.p.length<5)p.p.push(p.t==='gras'?0:(KAEFER[p.k]||0))});
 // Insektenarten, die der Garten unterstützen soll. da = in Nordwestdeutschland auf Sandböden verbreitet, am Fliegerhorst zu erwarten;
 // neu = Zielart, die sich mit passenden Pflanzen ansiedeln könnte. Flugzeit in Monaten, Futter = Blüten für die Erwachsenen, raupe = Futter der Larven.
@@ -109,21 +135,23 @@ const SUCHE=['route','route','terrain','terrain','terrain'],SUCHE_N={route:'Flug
 // Alle Arten sind Fluginsekten (Pterygota). Ordnung je Gruppe: Wildbienen und Hummeln = Hautflügler, dann Schmetterlinge, Zweiflügler, Käfer.
 const ORDNUNG=[['Hautflügler','Hymenoptera'],['Schmetterlinge','Lepidoptera'],['Zweiflügler','Diptera'],['Käfer','Coleoptera']],ORD_VON_GR=[0,0,1,2,3];
 const INSEKTEN=[
- {n:'Ackerhummel',l:'Bombus pascuorum',g:1,st:'da',f:[4,10],futter:['ws','tn','gu','hk','wz','do','th','ak','fh','wf','bw','lu','ys','la','gm','hd','hv']},
- {n:'Dunkle Erdhummel',l:'Bombus terrestris',g:1,st:'da',f:[3,10],futter:['bh','wf','ne','bw','hk','th','mm','lu','gu','pb','ys','la','gn','hd','gm']},
- {n:'Gemeine Sandbiene',l:'Andrena flavipes',g:0,st:'da',f:[4,8],futter:['hl','sg','rf','mg','fk','wm','hk','sf','jk','br','fe','hb','aw','wh']},
+ {n:'Ackerhummel',l:'Bombus pascuorum',g:1,st:'da',f:[4,10],futter:['ws','tn','gu','hk','wz','do','th','ak','fh','wf','bw','lu','ys','la','gm','hd','hv','ta','gt','gp','ga','sk','gh']},
+ {n:'Dunkle Erdhummel',l:'Bombus terrestris',g:1,st:'da',f:[3,10],futter:['bh','wf','ne','bw','hk','th','mm','lu','gu','pb','ys','la','gn','hd','gm','gh','gt','ft']},
+ {n:'Gemeine Sandbiene',l:'Andrena flavipes',g:0,st:'da',f:[4,8],futter:['hl','sg','rf','mg','fk','wm','hk','sf','jk','br','fe','hb','aw','wh','lh','ca','bz','ft']},
  {n:'Hauhechel-Bläuling',l:'Polyommatus icarus',g:2,st:'da',f:[5,9],futter:['th','hk','do','wf','sd','fk','hb','gn'],raupe:['hk']},
- {n:'Kleiner Feuerfalter',l:'Lycaena phlaeas',g:2,st:'da',f:[4,10],futter:['th','sg','fk','hk','ba','bh','wg','hb','ss','fe']},
- {n:'Tagpfauenauge',l:'Aglais io',g:2,st:'da',f:[3,10],futter:['wd','do','bw','wf','sh','ba','hl','gr']},
- {n:'Hain-Schwebfliege',l:'Episyrphus balteatus',g:3,st:'da',f:[3,10],futter:['sg','wm','rf','mg','fk','sf','mp','jk','hl','fe','hb','aw','gr','wh','ee']},
+ {n:'Kleiner Feuerfalter',l:'Lycaena phlaeas',g:2,st:'da',f:[4,10],futter:['th','sg','fk','hk','ba','bh','wg','hb','ss','fe','lh','ta','ft','sa']},
+ {n:'Tagpfauenauge',l:'Aglais io',g:2,st:'da',f:[3,10],futter:['wd','do','bw','wf','sh','ba','hl','gr','ta','ft']},
+ {n:'Hain-Schwebfliege',l:'Episyrphus balteatus',g:3,st:'da',f:[3,10],futter:['sg','wm','rf','mg','fk','sf','mp','jk','hl','fe','hb','aw','gr','wh','ee','lh','ca','bz','sa','hz']},
  {n:'Kleiner Heufalter',l:'Coenonympha pamphilus',g:2,st:'da',f:[5,9],futter:['th','hk','sd','fk','sg','hs','hb','fe'],raupe:['fo','rs','hf','ru','rt','ds']},
- {n:'Mistbiene',l:'Eristalis tenax',g:3,st:'da',f:[3,10],futter:['sg','wm','rf','fk','mg','wd','do','hl']},
+ {n:'Mistbiene',l:'Eristalis tenax',g:3,st:'da',f:[3,10],futter:['sg','wm','rf','fk','mg','wd','do','hl','sa','ft']},
  {n:'Goldglänzender Rosenkäfer',l:'Cetonia aurata',g:4,st:'da',f:[5,8],futter:['wm','sg','rf','mg','ms','do','mm','br']},
- {n:'Roter Weichkäfer',l:'Rhagonycha fulva',g:4,st:'da',f:[6,8],futter:['wm','sg','rf','do','ms','wd']},
- {n:'Heidekraut-Seidenbiene',l:'Colletes succinctus',g:0,st:'neu',f:[8,9],futter:['bh'],sp:1},
+ {n:'Roter Weichkäfer',l:'Rhagonycha fulva',g:4,st:'da',f:[6,8],futter:['wm','sg','rf','do','ms','wd','sa']},
+ {n:'Heidekraut-Seidenbiene',l:'Colletes succinctus',g:0,st:'neu',f:[8,9],futter:['bh','gh'],sp:1},
  {n:'Glockenblumen-Scherenbiene',l:'Chelostoma rapunculi',g:0,st:'neu',f:[6,8],futter:['rg','pg'],sp:1},
  {n:'Natternkopf-Mauerbiene',l:'Osmia adunca',g:0,st:'neu',f:[6,7],futter:['ne'],sp:1},
  {n:'Knautien-Sandbiene',l:'Andrena hattorfiana',g:0,st:'neu',f:[6,8],futter:['wi'],sp:1},
+ {n:'Tormentill-Sandbiene',l:'Andrena tarsata',g:0,st:'neu',f:[6,8],futter:['bz'],sp:1},
+ {n:'Skabiosen-Sandbiene',l:'Andrena marginata',g:0,st:'neu',f:[7,9],futter:['ta','wi'],sp:1},
  {n:'Ockerbindiger Samtfalter',l:'Hipparchia semele',g:2,st:'neu',f:[7,9],futter:['bh','th','do'],raupe:['fo','sz','hf','rt']},
  {n:'Sechsfleck-Widderchen',l:'Zygaena filipendulae',g:2,st:'neu',f:[6,8],futter:['wf','wi','th','do'],raupe:['hk']},
  {n:'Gemeiner Bienenkäfer',l:'Trichodes apiarius',g:4,st:'neu',f:[5,7],futter:['wm','sg','do','ms','rf']}

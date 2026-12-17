@@ -64,7 +64,7 @@ function popZeigen(b){const k=b.dataset.k,p=K[k],pop=$('#swPop');pop.dataset.k=k
   pop.hidden=false;const r=b.getBoundingClientRect(),pr=$('#malen').getBoundingClientRect();pop.style.left=Math.max(0,Math.min(pr.width-pop.offsetWidth,r.left-pr.left+r.width/2-pop.offsetWidth/2))+'px';pop.style.top=(r.top-pr.top-pop.offsetHeight-8)+'px';
   pflanzenBild(pop.querySelector('canvas'),p)}
 function addZeigen(){const a=$('#swAdd');a.hidden=!a.hidden;if(a.hidden){renderPalette();return}
-  const l=P.filter(p=>!cur.pal.includes(p.k)&&p.t!=='gras').sort((x,y)=>(passtHier(y)-passtHier(x))||x.n.localeCompare(y.n,'de'));
+  const l=PA.filter(p=>!cur.pal.includes(p.k)&&p.t!=='gras').sort((x,y)=>(passtHier(y)-passtHier(x))||x.n.localeCompare(y.n,'de'));
   a.innerHTML=`<p class="small mut" style="margin:0 0 8px">Pflanze antippen, um sie zur Palette hinzuzufügen.</p><div class="addgrid">${l.map(p=>`<button type="button" data-k="${p.k}"><canvas aria-hidden="true"></canvas><span><i style="background:${p.f}"></i>${esc(p.n)}</span>${passtHier(p)?'':'<small class="mut">passt nicht ideal</small>'}</button>`).join('')}</div>`;
   a.querySelectorAll('button[data-k]').forEach(b=>pflanzenBild(b.querySelector('canvas'),K[b.dataset.k]));renderPalette()}
 // Futtermenge im Kalender in vier deutlich getrennten Stufen, einheitlich in Lila, damit die Stufen gut lesbar sind
@@ -107,9 +107,9 @@ function pdfHtml(d){
   // Pflanzliste mit Gras: Felder, Pflanzen je Feld (50 × 50 cm, aus der Dichte je m²) und Anzahl insgesamt
   const jeFeld=p=>Math.ceil(dens(p)*.25),halb=p=>Math.ceil(jeFeld(p)/2); // feste Stückzahl je Feld (50 × 50 cm), aufgerundet; im geteilten Feld die Hälfte, aufgerundet
   const felderVon=p=>p.t==='gras'&&!s.cnt[p.k]?s.unter:s.cnt[p.k]||0,flaecheVon=p=>p.t==='gras'&&!s.cnt[p.k]?s.unter:s.flaeche[p.k]||0;
-  const pv=d.ort===st?pmGarten():pmVorbilder([...d.cells,...(d.zwei||[])].filter(k=>k&&K[k].t!=='gras'),d.ort||pc,d.id),arten=s.sp.slice().sort((a,b)=>a.nr-b.nr);let summe=0;
+  const lokArten=s.sp.filter(p=>p.lok),pv=d.ort===st?pmGarten():pmVorbilder([...d.cells,...(d.zwei||[])].filter(k=>k&&K[k].t!=='gras'),d.ort||pc,d.id),arten=s.sp.slice().sort((a,b)=>a.nr-b.nr);let summe=0;
   const liste=arten.map(p=>{const us=p.t==='gras'&&!s.cnt[p.k],geteilt=d.zwei?d.zwei.filter(k=>k===p.k).length+d.cells.filter((k,i)=>k===p.k&&d.zwei[i]).length:0,an=Math.max(0,felderVon(p)-geteilt)*jeFeld(p)+geteilt*halb(p);summe+=an;
-    return`<tr><td class="nr">${p.nr}</td><td><span class="dot" style="background:${p.f}"></span>${esc(p.n)} <i>${esc(p.l)}</i>${us?'<br><small>Gras zwischen den Pflanzen der Grasmatrix</small>':''}${geteilt?'<br><small>davon '+geteilt+(geteilt===1?' geteiltes Feld':' geteilte Felder')+': dort je '+halb(p)+' '+(halb(p)===1?'Pflanze':'Pflanzen')+'</small>':''}${p.fr?'<br><small>Früchte im Winter: '+p.fr+'</small>':''}${pv[p.k]?'<br><small>statt Pathmaker: '+esc(pv[p.k][1])+'</small>':''}</td><td>${felderVon(p)}</td><td><b>${jeFeld(p)}</b><br><small>${jeFeld(p)*4} je m²</small></td><td><b>${an}</b></td><td>${MON[p.b0-1]}–${MON[p.b1-1]}</td><td>${p.h} cm</td></tr>`}).join('');
+    return`<tr><td class="nr">${p.nr}</td><td><span class="dot" style="background:${p.f}"></span>${esc(p.n)} <i>${esc(p.l)}</i>${us?'<br><small>Gras zwischen den Pflanzen der Grasmatrix</small>':''}${p.lok?'<br><small class="lok"><svg class=\"rt\" viewBox=\"0 0 10 10\"><path d=\"M5 0 L10 5 L5 10 L0 5 Z\" fill=\"#4E3D80\"/></svg> wächst auf dem Fliegerhorst (Alexanderheide)</small>':''}${geteilt?'<br><small>davon '+geteilt+(geteilt===1?' geteiltes Feld':' geteilte Felder')+': dort je '+halb(p)+' '+(halb(p)===1?'Pflanze':'Pflanzen')+'</small>':''}${p.fr?'<br><small>Früchte im Winter: '+p.fr+'</small>':''}${pv[p.k]?'<br><small>'+esc(pmText(p,pv[p.k]))+'</small>':''}</td><td>${felderVon(p)}</td><td><b>${jeFeld(p)}</b><br><small>${jeFeld(p)*4} je m²</small></td><td><b>${an}</b></td><td>${MON[p.b0-1]}–${MON[p.b1-1]}</td><td>${p.h} cm</td></tr>`}).join('');
   const schluessel=arten.filter(p=>p.t!=='gras').map(p=>`<span><b>${p.nr}</b> <span class="dot" style="background:${p.f}"></span>${esc(p.n)}</span>`).join('');
   const ins=ORDNUNG.map(([de,la],oi)=>{const l=s.ins.liste.filter(z=>ORD_VON_GR[z.g]===oi).sort((x,y)=>(x.st>y.st)-(x.st<y.st));if(!l.length)return'';
     return`<tr class="ord"><th colspan="15">${de} <i>${la}</i></th></tr>`+l.map(z=>{const g=GR[z.g],t=z.ok?'versorgt':z.anteil>0?'teilweise':'kein Futter';
@@ -117,7 +117,7 @@ function pdfHtml(d){
       return`<tr><td class="l"><b>${esc(z.n)}</b> <i>${esc(z.l)}</i><br><small>${esc(info)}</small></td>${MON.map((_,m)=>{const fl=z.fm.includes(m+1),gu=z.gut.includes(m+1);return fl?zelle(g.c,gu?1:.22):'<td></td>'}).join('')}<td class="st">${t}</td></tr>`}).join('')}).join('');
   const ort=`${TEX[pc.tex]}, pH ${PH[pc.ph]}, ${SUN[pc.sun]}, Wind ${WIND[pc.wind]}, ${FEU[pc.fe]} · Bodentyp ${pc.z}`;
   const gName=s.gras&&K[s.gras]?K[s.gras]:null,kz=t=>`<div class="kz"><span>Fliegerhorstgärten · ${esc(name)}</span><span>${t}</span></div>`;
-  const legende=`<div class="legende"><span><svg viewBox="0 0 20 20"><rect x="1" y="1" width="18" height="18" fill="#fff" stroke="#1f1a2e" stroke-width="1.5"/></svg>1 blühende Art</span><span><svg viewBox="0 0 20 20"><rect x="1" y="1" width="18" height="18" fill="#fff" stroke="#1f1a2e" stroke-width="1.5"/><circle cx="14" cy="6" r="2.6" fill="#3f9a3a"/></svg>1 blühende Art + Gras</span><span><svg viewBox="0 0 20 20"><rect x="1" y="1" width="18" height="18" fill="#fff" stroke="#1f1a2e" stroke-width="1.5"/><path d="M1 1 L1 19 L19 19 Z" fill="#1f1a2e"/></svg>2 blühende Arten</span><span><svg viewBox="0 0 20 20"><rect x="1" y="1" width="18" height="18" fill="#fff" stroke="#1f1a2e" stroke-width="1.5"/><path d="M1 1 L1 19 L19 19 Z" fill="#1f1a2e"/><circle cx="14" cy="6" r="2.6" fill="#3f9a3a"/></svg>2 blühende Arten + Gras</span>${(d.paths||[]).length?'<span><svg viewBox="0 0 20 20"><path d="M1 15 Q10 2 19 8" fill="none" stroke="#1f1a2e" stroke-width="1.6" stroke-dasharray="3 2.5"/></svg>Flugroute</span>':''}</div>`;
+  const legende=`<div class="legende"><span><svg viewBox="0 0 20 20"><rect x="1" y="1" width="18" height="18" fill="#fff" stroke="#1f1a2e" stroke-width="1.5"/></svg>1 blühende Art</span><span><svg viewBox="0 0 20 20"><rect x="1" y="1" width="18" height="18" fill="#fff" stroke="#1f1a2e" stroke-width="1.5"/><circle cx="14" cy="6" r="2.6" fill="#3f9a3a"/></svg>1 blühende Art + Gras</span><span><svg viewBox="0 0 20 20"><rect x="1" y="1" width="18" height="18" fill="#fff" stroke="#1f1a2e" stroke-width="1.5"/><path d="M1 1 L1 19 L19 19 Z" fill="#1f1a2e"/></svg>2 blühende Arten</span><span><svg viewBox="0 0 20 20"><rect x="1" y="1" width="18" height="18" fill="#fff" stroke="#1f1a2e" stroke-width="1.5"/><path d="M1 1 L1 19 L19 19 Z" fill="#1f1a2e"/><circle cx="14" cy="6" r="2.6" fill="#3f9a3a"/></svg>2 blühende Arten + Gras</span><span><svg viewBox="0 0 20 20"><rect x="1" y="1" width="18" height="18" fill="#fff" stroke="#1f1a2e" stroke-width="1.5"/><path d="M15 11.5 L18.5 15 L15 18.5 L11.5 15 Z" fill="#1f1a2e"/></svg>Art vom Fliegerhorst (Alexanderheide)</span>${(d.paths||[]).length?'<span><svg viewBox="0 0 20 20"><path d="M1 15 Q10 2 19 8" fill="none" stroke="#1f1a2e" stroke-width="1.6" stroke-dasharray="3 2.5"/></svg>Flugroute</span>':''}</div>`;
   const html=`<!DOCTYPE html><html lang="de"><head><meta charset="utf-8"><title>${esc(name)} · Pflanzanleitung · Fliegerhorstgärten</title><style>
 @page{size:A4;margin:14mm}*{-webkit-print-color-adjust:exact;print-color-adjust:exact;box-sizing:border-box}
 body{font:10.5pt/1.45 Inter,Arial,sans-serif;color:#2a2340;margin:0}h1{font:400 30pt/1 'Bebas Neue',Impact,sans-serif;color:#4E3D80;margin:0 0 4px}h2{font:400 22pt/1 'Bebas Neue',Impact,sans-serif;color:#4E3D80;margin:0 0 10px}h3{font:400 14pt/1 'Bebas Neue',Impact,sans-serif;color:#4E3D80;margin:14px 0 4px;letter-spacing:.02em}
@@ -126,7 +126,7 @@ body{font:10.5pt/1.45 Inter,Arial,sans-serif;color:#2a2340;margin:0}h1{font:400 
 .werk{height:268mm;display:flex;flex-direction:column;align-items:center;justify-content:center}.rahmen{width:150mm;margin:4px auto 6px;padding:9mm;background:#fbf8f1;border:5mm solid #2b2433;box-shadow:inset 0 0 0 .3mm rgba(0,0,0,.1)}.rahmen img{display:block;width:100%}
 .schild{margin-top:10mm;width:150mm;border-left:3px solid #2b2433;padding:2mm 0 2mm 5mm;font-size:10.5pt}.schild b{font:400 20pt/1.05 'Bebas Neue',Impact,sans-serif;color:#2a2340;letter-spacing:.02em;display:block}
 .szene{width:100%;border-radius:6px;background:#f4f0ff;display:block}.zeiten{display:grid;grid-template-columns:1fr 1fr;gap:6mm 5mm}.zeiten figure{margin:0}.zeiten figcaption{font-size:9.5pt;margin-top:2mm}.zeiten figcaption b{font:400 13pt/1 'Bebas Neue',Impact,sans-serif;color:#4E3D80;margin-right:6px}
-table{width:100%;border-collapse:collapse}td,th{padding:3px 5px;text-align:left;vertical-align:middle}.liste td{border-bottom:1px solid #e4def2;vertical-align:top}.liste th{font-size:8.5pt;color:#6b6480;border-bottom:2px solid #B49CFC}.liste td.nr{font-weight:700;width:7mm}.liste td:nth-child(n+3){white-space:nowrap}.liste small{color:#6b6480;font-size:8pt}.liste tr.summe td{border-bottom:0;border-top:2px solid #B49CFC;font-weight:600}
+table{width:100%;border-collapse:collapse}td,th{padding:3px 5px;text-align:left;vertical-align:middle}.liste td{border-bottom:1px solid #e4def2;vertical-align:top}.liste th{font-size:8.5pt;color:#6b6480;border-bottom:2px solid #B49CFC}.liste td.nr{font-weight:700;width:7mm}.rt{width:8px;height:8px;vertical-align:-1px;margin-right:3px}.liste small.lok{color:#4E3D80;font-weight:600}.liste td:nth-child(n+3){white-space:nowrap}.liste small{color:#6b6480;font-size:8pt}.liste tr.summe td{border-bottom:0;border-top:2px solid #B49CFC;font-weight:600}
 .kal td,.ins td{border:1px solid #fff;height:14px;background:#efeaf8}.kal th,.ins th{font-size:8pt;color:#6b6480;text-align:center;font-weight:600}.kal th.l,.ins td.l{text-align:left;width:auto}
 .kal td{width:6.5%}.ins td:not(.l):not(.st){width:3.6%}.ins td.l{width:44%}.ins td.st{font-size:8.5pt;font-weight:600;text-align:center;background:none;width:9%}
 .ins tr.ord th{text-align:left;font-size:10pt;color:#2a2340;padding-top:10px}.ins small{color:#6b6480;font-size:8pt}
@@ -163,9 +163,10 @@ table{width:100%;border-collapse:collapse}td,th{padding:3px 5px;text-align:left;
 <section class="seite">${kz('Das Projekt')}<h2>Ein Garten aus vielen Gärten</h2>
 <p>Fliegerhorstgärten überträgt die Idee von Pollinator Pathmaker der Künstlerin Alexandra Daisy Ginsberg auf einen konkreten Ort: den ehemaligen Fliegerhorst in Oldenburg. Wie bei Pathmaker entscheidet nicht der menschliche Geschmack, sondern das, was Bestäuber brauchen: Pflanzen, die von März bis Oktober blühen, mit vielen verschiedenen Blütenformen, und Flugrouten, an denen sich Wildbienen orientieren.</p>
 <p>Ein Raster überzieht alle freien Flächen des Geländes. Bebauung, Wald und Schutzgebiete bleiben ausgespart. Jeder Garten misst 4 × 4 Meter und ist in 64 Felder zu je 50 × 50 cm geteilt, dazwischen liegen 2 Meter breite Wege. Jede Parzelle wird von einer anderen Person geplant. Erst von oben wird sichtbar, dass alle Gärten zusammen ein gemeinsames, lebendes Bild ergeben, das sich mit den Jahreszeiten verändert.</p>
-<p>Der Boden ist sandig und nährstoffarm. Die Alexanderheide auf dem Gelände ist auf ehemaligen Flugsanddünen entstanden und hat einen Sandmagerrasen, der im Stadtgebiet einzigartig ist. Deshalb besteht die Palette fast nur aus heimischen Wildstauden, Zwergsträuchern und Gräsern, die auf diesem Boden wachsen, darunter Heide-Nelke, Hasen-Klee, Silber-Fingerkraut, Scharfer Mauerpfeffer und Kartäuser-Nelke aus der Alexanderheide.</p>
+<p>Der Boden ist sandig und nährstoffarm. Die Alexanderheide auf dem Gelände ist auf ehemaligen Flugsanddünen entstanden und hat einen Sandmagerrasen, der im Stadtgebiet einzigartig ist. Deshalb besteht die Palette fast nur aus heimischen Wildstauden, Zwergsträuchern und Gräsern, die auf diesem Boden wachsen, darunter zehn Arten, die in der Alexanderheide auf dem Gelände wachsen.</p>
+<p><b>Pflanzen vom Fliegerhorst.</b> Heide-Nelke, Kartäuser-Nelke, Raue Nelke, Hasen-Klee, Silber-Fingerkraut, Scharfer Mauerpfeffer, Rauer Löwenzahn, Acker-Hornkraut, Mäusewicke und Teufelsabbiss wachsen laut Schutzgebietsverordnung und Stadt Oldenburg in der Alexanderheide auf dem Gelände. Der Algorithmus nimmt mindestens zwei davon in jeden Garten auf, in dem sie wachsen können. So trägt jeder Garten ein Stück Fliegerhorst in sich und verbindet die Parzellen mit der Heide nebenan. Im Plan, im Kunstwerk und in der Pflanzliste sind sie mit einer Raute markiert. ${lokArten.length?`In diesem Garten: <b>${lokArten.map(p=>esc(p.n)).join(', ')}</b>.`:'In diesem Garten wächst keine davon, weil der Standort nicht passt.'}</p>
 <p>Der Algorithmus wählt für den Standort jeder Parzelle passende Arten, ordnet sie in Flächen und Bändern an und berechnet einen Empathie-Wert: wie gut der Garten Wildbienen, Hummeln, Falter, Schwebfliegen und Käfer über das Jahr versorgt. Jede Person kann den Plan danach selbst weitermalen.</p>
-<div class="zahlen"><div><b>308 ha</b>Gesamtfläche des Fliegerhorsts</div><div><b>39 ha</b>Naturschutzgebiet Alexanderheide</div><div><b>${P.length} Arten</b>in der Pflanzenpalette</div></div>
+<div class="zahlen"><div><b>308 ha</b>Gesamtfläche des Fliegerhorsts</div><div><b>39 ha</b>Naturschutzgebiet Alexanderheide</div><div><b>${PA.length} Arten</b>in der Pflanzenpalette</div></div>
 <h3>Dieser Garten</h3><p style="margin:0 0 6px"><b>Standort:</b> ${esc(ort)}</p>
 <div class="teile">${s.teile.map(t=>`<span>${t[0]}: <b>${Math.round(t[1]*t[2])}/${t[2]}</b></span>`).join('')}</div>
 </section>
@@ -197,7 +198,7 @@ ${gName?`<p>Pro Garten gibt es genau ein Gras: <b>${esc(gName.n)}</b> <i>${esc(g
 </section>
 
 <section class="seite">${kz('Pflanzliste')}<h2>Pflanzliste</h2>
-<table class="liste"><tr><th>Nr.</th><th>Art</th><th>Felder</th><th>Pflanzen je Feld</th><th>Anzahl</th><th>Blüte</th><th>Höhe</th></tr>${liste}<tr class="summe"><td></td><td>Zusammen ${arten.length} Arten</td><td></td><td></td><td>${summe}</td><td></td><td></td></tr></table>
+<table class="liste"><tr><th>Nr.</th><th>Art</th><th>Felder</th><th>Pflanzen je Feld</th><th>Anzahl</th><th>Blüte</th><th>Höhe</th></tr>${liste}<tr class="summe"><td></td><td>Zusammen ${arten.length} Arten${lokArten.length?', davon '+lokArten.length+' vom Fliegerhorst':''}</td><td></td><td></td><td>${summe}</td><td></td><td></td></tr></table>
 <p class="mut" style="font-size:8.5pt">Ein Feld ist 50 × 50 cm groß. Pflanzen je Feld: niedrige Arten dichter, hohe weiter. In geteilten Feldern kommt von jeder Art die Hälfte, aufgerundet. Die Anzahl ist Felder × Pflanzen je Feld.</p>
 </section>
 
@@ -254,7 +255,7 @@ function paint(i){if(i<0||!brush)return;
 $('#plan').addEventListener('pointerdown',ev=>{
   const i=cellAt(ev);if(i<0)return;
   if(brush){hist.push({c:cur.cells.slice(),z:cur.zwei.slice()});if(hist.length>60)hist.shift();$('#undo').disabled=false;painting=true;$('#plan').setPointerCapture(ev.pointerId);paint(i);pinselZeiger(ev)}
-  else{hlCell=i;const p=K[cur.cells[i]],q=K[cur.zwei[i]],pv=pmGarten(),bes=p=>`${p.nr} · ${p.n} (${p.l}) · blüht ${MON[p.b0-1]}–${MON[p.b1-1]} · ${p.h} cm${pv[p.k]?' · statt Pathmaker: '+pv[p.k][1]:''}`;$('#cellinfo').textContent=`Feld ${String.fromCharCode(97+i%N)}${Math.floor(i/N)+1}: ${bes(p)}${q?' + später blühend: '+bes(q):''}`;drawStage()}
+  else{hlCell=i;const p=K[cur.cells[i]],q=K[cur.zwei[i]],pv=pmGarten(),bes=p=>`${p.nr} · ${p.n} (${p.l}) · blüht ${MON[p.b0-1]}–${MON[p.b1-1]} · ${p.h} cm${pv[p.k]?' · '+pmText(p,pv[p.k]):''}`;$('#cellinfo').textContent=`Feld ${String.fromCharCode(97+i%N)}${Math.floor(i/N)+1}: ${bes(p)}${q?' + später blühend: '+bes(q):''}`;drawStage()}
 });
 $('#plan').addEventListener('pointermove',ev=>{if(painting)paint(cellAt(ev));pinselZeiger(ev)});
 // Pinsel als Mauszeiger: folgt dem Zeiger, solange ein Pinsel gewählt ist, und streicht beim Malen hin und her
@@ -409,8 +410,8 @@ $('#fG').innerHTML='<option value="">Alle</option>'+GR.map((g,i)=>`<option value
 $('#fM').innerHTML='<option value="">Jeder Monat</option>'+MONL.map((m,i)=>`<option value="${i+1}">${m}</option>`).join('');
 function renderCards(){
   const q=$('#q').value.trim().toLowerCase(),g=$('#fG').value,s=$('#fS').value,b=$('#fB').value,m=+$('#fM').value;
-  const list=P.filter(p=>(!q||(p.n+' '+p.l).toLowerCase().includes(q))&&(g===''||p.p[+g]>=2)&&(!s||p.s.includes(s))&&(!b||p.bo.includes(b))&&(!m||blooms(p,m)));
-  $('#count').textContent=`${list.length} von ${P.length} Arten`;
+  const list=PA.filter(p=>(!q||(p.n+' '+p.l).toLowerCase().includes(q))&&(g===''||p.p[+g]>=2)&&(!s||p.s.includes(s))&&(!b||p.bo.includes(b))&&(!m||blooms(p,m)));
+  $('#count').textContent=`${list.length} von ${PA.length} Arten`;
   $('#cards').innerHTML=list.map(p=>`<article class="card"><canvas data-k="${p.k}" role="img" aria-label="Zeichnung: ${esc(p.n)}"></canvas><h3>${esc(p.n)}</h3><div class="lat">${esc(p.l)} · ${FORM[p.t]}</div>
 <div><div class="bl">${MON.map((_,i)=>`<i style="${blooms(p,i+1)?'background:'+p.c+';box-shadow:inset 0 0 0 1px rgba(0,0,0,.12)':''}"></i>`).join('')}</div><div class="ms">${MON.map(x=>`<span>${x[0]}</span>`).join('')}</div></div>
 <div class="small">ca. ${p.h} cm · ${p.s.split('').map(c=>SUN[c]).join(', ')} · ${p.bo.split('').map(c=>SOIL[c]).join(', ')}</div>
@@ -486,7 +487,7 @@ setTimeout(renderPodest,50);
     const l=weg[weg.length-1];if(!l||Math.hypot(l[0]-x,l[1]-y)>6){weg.push([x,y]);if(weg.length>70)weg.shift();spur.setAttribute('d','M'+weg.map(q=>q[0].toFixed(1)+' '+q[1].toFixed(1)).join('L'))}}
   requestAnimationFrame(schritt)})();
 // Garten teilen: Link mit Parzelle, Pflanzen (ein Zeichen je Feld) und Untersaat. Öffnet den Garten im Gesamtbild.
-const ZEI='0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz._*ÄÖÜäöüßÉé'; // ein Zeichen je Art, Platz für 74 Arten
+const ZEI='0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz._*ÄÖÜäöüßÉéÀàÈèÌìÒòÙùÂâÊêÎîÔôÛû'; // ein Zeichen je Art, Platz für 94 Arten (nur hinten verlängern)
 function teilLink(d){const q=new URLSearchParams({p:d.p,z:d.cells.map(k=>ZEI[K[k].nr-1]).join(''),g:d.gras?ZEI[K[d.gras].nr-1]:''});if(d.zwei&&d.zwei.some(Boolean))q.set('w',d.zwei.map(k=>K[k]?ZEI[K[k].nr-1]:'-').join(''));if(d.name)q.set('n',d.name);if(d.by)q.set('v',d.by);
   return location.href.split('#')[0]+'#gesamtbild?'+q.toString()}
 function ausLink(q){const p=q.get('p'),z=q.get('z')||'';if(!parz(p))return null;const cells=[...z].map(c=>P[ZEI.indexOf(c)]&&P[ZEI.indexOf(c)].k);if(cells.length!==N*N||cells.some(k=>!k))return null;
@@ -525,8 +526,8 @@ if(document.fonts&&document.fonts.ready)document.fonts.ready.then(redraw);
 setView(view);
 show();
 
-// Projektseite: Tabelle Pathmaker-Pflanze → Fliegerhorst-Art
+// Projektseite: Tabelle Pathmaker-Pflanze → Art unserer Palette
 (function(){const tb=document.querySelector('#pmTabelle tbody');if(!tb)return;const g=['ähnlich','gleiche Gattung','gleiche Art'];
   const by={};PM_ZU.forEach(z=>(by[z[2]]=by[z[2]]||[]).push(z));
   tb.innerHTML=Object.keys(by).sort((a,b)=>K[a].n.localeCompare(K[b].n,'de')).map(k=>`<tr><td><span class="dot" style="background:${K[k].f}"></span>${esc(K[k].n)}</td><td>${by[k].map(z=>`${esc(z[1])} <i>${esc(z[0])}</i> <span class="mut">(${g[z[3]]})</span>`).join('<br>')}</td></tr>`).join('');
-  $('#pmZahl').textContent=`So haben ${PM_ZU.length} von 151 Pathmaker-Pflanzen einen Ersatz durch ${Object.keys(by).length} Fliegerhorst-Arten; die übrigen ${151-PM_ZU.length}, vor allem Zuchtsorten und Gartenstauden ohne heimisches Gegenstück, werden nicht übernommen.`})();
+  $('#pmZahl').textContent=`So haben ${PM_ZU.length} von 151 Pathmaker-Pflanzen einen Ersatz durch ${Object.keys(by).length} Arten unserer Palette; die übrigen ${151-PM_ZU.length}, vor allem Zuchtsorten und Gartenstauden ohne heimisches Gegenstück, werden nicht übernommen.`})();

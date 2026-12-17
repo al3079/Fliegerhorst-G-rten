@@ -8,7 +8,7 @@ const MW=[.3,.4,1.4,1.4,1.1,.9,.9,.9,1.2,1.2,.4,.3];
 // Zuerst nur Arten, die überall passen; sind es zu wenige, kommen Arten mit einer, dann zwei Abweichungen dazu,
 // zuletzt Arten des Nachbar-Lichts. relaxed: Kürzel → was nicht ganz passt.
 function candidates(o,want,aus){want=Math.max(6,want||9);aus=aus||[];
-  const pool=P.filter(p=>!aus.includes(p.k)),relaxed=new Map(),list=[];
+  const pool=PA.filter(p=>!aus.includes(p.k)),relaxed=new Map(),list=[];
   const nf=()=>list.filter(p=>p.t!=='gras').length;
   const add=(f,grund)=>{for(const p of pool)if(!list.includes(p)&&f(p)){list.push(p);if(grund)relaxed.set(p.k,grund(p))}};
   add(p=>p.s.includes(o.sun)&&!passt(p,o).length);

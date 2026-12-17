@@ -37,16 +37,19 @@ function drawPlan(cv,cells,o){
   if(!o.mini&&!o.ohneZahl)x.fillText('N ↑',pad*.45,pad*.5);
   x.font=`500 ${Math.max(11,Math.min(17,s*.28))}px Inter, Arial, sans-serif`;
   const zw=zweiVon(o.zwei),usG=o.nurGras?untersaat(cells,o.gras,o.zwei):null,tf=c=>{const v=rgb(c);return .3*v[0]+.59*v[1]+.11*v[2]>.52?'#1f1a2e':'#ffffff'},gross=x.font;
+  // Raute: Art wächst auf dem Fliegerhorst selbst (lok, belegt in der Alexanderheide), auch im Kunstwerk ohne Zahlen
+  const raute=(cx,cy,col)=>{const r=Math.max(3,s*.09);x.beginPath();x.moveTo(cx,cy-r);x.lineTo(cx+r,cy);x.lineTo(cx,cy+r);x.lineTo(cx-r,cy);x.closePath();x.fillStyle=col;x.fill()};
   for(let i=0;i<N*N;i++){
     if(usG){const X=pad+(i%N)*s,Y=pad+Math.floor(i/N)*s,g=K[o.gras],gc=g&&usG[i]?cellCol(g,0,bee):'#f4f1ea';x.fillStyle=gc;x.fillRect(X,Y,s+.5,s+.5);if(g&&usG[i]){x.fillStyle=tf(gc);x.fillText(String(g.nr),X+s/2,Y+s/2+1)}continue}
     const p=K[cells[i]],X=pad+(i%N)*s,Y=pad+Math.floor(i/N)*s,c=cellCol(p,0,bee);
     x.fillStyle=c;x.fillRect(X,Y,s+.5,s+.5);if(!p)continue;
     const p2=K[zw[i]];
-    if(!p2){if(!o.ohneZahl){x.fillStyle=tf(c);x.fillText(String(p.nr),X+s/2,Y+s/2+1)}continue}
+    if(!p2){if(!o.ohneZahl){x.fillStyle=tf(c);x.fillText(String(p.nr),X+s/2,Y+s/2+1)}if(p.lok)raute(X+s*.84,Y+s*.84,tf(c));continue}
     // zwei blühende Arten: unteres linkes Dreieck in der Farbe der zweiten Art (wie die Legende bei Pollinator Pathmaker)
     const c2=cellCol(p2,0,bee);x.fillStyle=c2;x.beginPath();x.moveTo(X,Y);x.lineTo(X,Y+s+.5);x.lineTo(X+s+.5,Y+s+.5);x.closePath();x.fill();
     x.font=`500 ${Math.max(9,Math.min(14,s*.22))}px Inter, Arial, sans-serif`;
     if(!o.ohneZahl){x.fillStyle=tf(c);x.fillText(String(p.nr),X+s*.66,Y+s*.36);x.fillStyle=tf(c2);x.fillText(String(p2.nr),X+s*.32,Y+s*.7)}x.font=gross;
+    if(p.lok)raute(X+s*.86,Y+s*.6,tf(c));if(p2.lok)raute(X+s*.14,Y+s*.88,tf(c2));
   }
   // Gras als Untersaat: ein grüner Punkt in jedem Feld, unter dem es gesät wird (wie bei Pollinator Pathmaker), oben rechts neben der Nummer
   if(o.gras&&K[o.gras]&&!o.ohneZahl&&!usG){const us=untersaat(cells,o.gras,o.zwei),gc=C('#3f9a3a',bee),r=Math.max(2,s*.065);
