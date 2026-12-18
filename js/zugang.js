@@ -7,8 +7,9 @@ const ZUGANG_HASH='a52afb5ded2b62f02235cdc21e7cd7765d5c37fc323e89a2e98890a148773
 (function(){
   const lokal=/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname)||location.protocol==='file:';
   if(!ZUGANG_HASH||lokal)return;
-  const KEY='fliegerhorst-zugang';
-  try{if(localStorage.getItem(KEY)===ZUGANG_HASH)return}catch(e){}
+  // Der Code wird bei jedem Öffnen und Neuladen gefragt, nichts wird gemerkt (alten Merker aus der ersten Fassung löschen)
+  try{localStorage.removeItem('fliegerhorst-zugang')}catch(e){}
+  addEventListener('pageshow',e=>{if(e.persisted)location.reload()}); // auch beim Zurückblättern neu fragen
   const root=document.documentElement;root.classList.add('gesperrt');
   const st=document.createElement('style');
   st.textContent=`.gesperrt body{overflow:hidden}
@@ -26,12 +27,12 @@ const ZUGANG_HASH='a52afb5ded2b62f02235cdc21e7cd7765d5c37fc323e89a2e98890a148773
   addEventListener('DOMContentLoaded',()=>{
     const d=document.createElement('div');d.id='zugang';
     d.innerHTML=`<form><h1>Fliegerhorstgärten</h1><p>Diese Seite ist noch in Arbeit. Bitte gib den Zugangscode ein.</p>
-<label for="zugangCode">Zugangscode</label><input id="zugangCode" type="password" autocomplete="current-password" required>
+<label for="zugangCode">Zugangscode</label><input id="zugangCode" type="password" autocomplete="off" required>
 <button class="btn" type="submit">Öffnen</button><p class="fehler" role="alert"></p></form>`;
     document.body.prepend(d);
     const f=d.querySelector('form'),i=d.querySelector('input'),e=d.querySelector('.fehler');i.focus();
     f.addEventListener('submit',async ev=>{ev.preventDefault();
-      if(await pruefwert(i.value.trim())===ZUGANG_HASH){try{localStorage.setItem(KEY,ZUGANG_HASH)}catch(x){}
+      if(await pruefwert(i.value.trim())===ZUGANG_HASH){
         d.remove();root.classList.remove('gesperrt');dispatchEvent(new Event('resize'))}
       else{e.textContent='Der Code stimmt nicht.';i.select()}});
   });
